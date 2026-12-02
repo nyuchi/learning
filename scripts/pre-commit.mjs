@@ -1,25 +1,26 @@
 #!/usr/bin/env node
 /**
- * The pre-commit hook (.githooks/pre-commit, turned on by `npm ci`):
+ * The pre-commit hook (.githooks/pre-commit, turned on by `vp install`):
  * the fast local copy of what CI and the org gates fail on, run before a
  * change enters Git.
  *
- *  1. both formatters, as the org gates run them, when a file they format
- *     is staged: `vp fmt --check` (the `vite-plus` gate) and Prettier with
- *     .prettierrc and .prettierignore (the lint gate);
- *  2. the lint (`vp lint --deny-warnings`, type-aware), when a script (or
- *     how scripts are linted) is staged, with any warning a failure;
+ *  1. `vp check --deny-warnings` (Vite+: format, lint and type check in
+ *     one pass over the whole repository, issue 152), when a file it
+ *     formats or lints is staged, with any warning a failure;
+ *  2. Prettier with .prettierrc and .prettierignore, when a file it
+ *     formats is staged: the org lint gate runs Prettier on this
+ *     repository, so files must pass it too;
  *  3. Semgrep on the staged files, when `semgrep` is installed, failing
  *     on findings on the lines the commit adds or changes; without it, or
  *     when it cannot run (offline, say), a one-line note.
  *
  * It reads the files as they are in the working tree, so a file staged in
  * part is checked as it is on disk; the hook names any such file. CI
- * checks the commit itself again. A few seconds in all; `npm run check`,
- * `npm test` (the build, the tests and the CSP check) stay in CI.
+ * checks the commit itself again. A few seconds in all; `vp run check`,
+ * `vp run test` (the build, the tests and the CSP check) stay in CI.
  *
  * The same hook as nyuchi/toddle-enhancement-extension's, with that repo's
- * static security tests swapped for this repo's two formatters.
+ * static security tests swapped for this repo's Vite+ check and Prettier.
  */
 import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
@@ -81,21 +82,27 @@ const vp = join(root, "node_modules", "vite-plus", "bin", "vp");
 const prettier = join(root, "node_modules", "prettier", "bin", "prettier.cjs");
 if (!existsSync(vp) || !existsSync(prettier)) {
   console.error(
-    "pre-commit: Vite+ or Prettier is not installed. Run `npm ci` first.",
+    "pre-commit: Vite+ or Prettier is not installed. Run `vp install` first.",
   );
   process.exit(1);
 }
 
-/* 1. both formatters, over the whole repository exactly as the gates run
-   them (under a second each), when anything they format is staged, or how
-   they format it. Vite+'s command and Prettier are Node scripts, run with
-   this Node, so they work the same on every system. */
+/* 1. Vite+: format, lint and type check, over the whole repository as
+   `vp check` runs in CI (a few seconds), when anything it formats or lints
+   is staged, or how it does so. The whole repository, not the named
+   files: named files are linted with different type information, so the
+   hook and a full run could disagree. Vite+'s command is a Node script,
+   run with this Node, so it works the same on every system. */
 const FORMATTED =
   /(\.([cm]?[jt]sx?|css|json|jsonc|md|mdx)$|^\.prettier(rc|ignore)$|^vite\.config\.ts$)/;
-if (changed.some((f) => FORMATTED.test(f))) {
-  must("vp fmt --check", process.execPath, [vp, "fmt", "--check"], {
-    quiet: true,
-  });
+const LINTED =
+  /(\.([cm]?[jt]sx?|astro)$|^tsconfig\.json$|^package(-lock)?\.json$|^vite\.config\.ts$|^\.?oxlintrc)/;
+if (changed.some((f) => FORMATTED.test(f) || LINTED.test(f)))
+  must("vp check", process.execPath, [vp, "check", "--deny-warnings"]);
+
+/* 2. Prettier, as the org lint gate runs it, when anything it formats is
+   staged, or how it formats it. */
+if (changed.some((f) => FORMATTED.test(f)))
   must(
     "prettier --check",
     process.execPath,
@@ -110,16 +117,6 @@ if (changed.some((f) => FORMATTED.test(f))) {
     ],
     { quiet: true },
   );
-}
-
-/* 2. the lint, when a script (or how scripts are linted) is staged. The
-   whole repository, as `npm run lint` runs it: a second or two, and the
-   same answer. Named files alone are linted with different type
-   information, so the hook and a full run could disagree. */
-const LINTED =
-  /(\.([cm]?[jt]sx?|astro)$|^tsconfig\.json$|^package(-lock)?\.json$|^vite\.config\.ts$|^\.?oxlintrc)/;
-if (changed.some((f) => LINTED.test(f)))
-  must("lint", process.execPath, [vp, "lint", "--deny-warnings"]);
 
 /* 3. Semgrep, when it is installed, on the staged files as they are on
    disk. A finding fails the commit only when it is on a line that is new

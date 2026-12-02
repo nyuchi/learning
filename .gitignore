@@ -33,3 +33,4 @@ qa-report.json
 .claude/settings.local.json
 .claude/worktrees/
 .claude/.cc-writes/
+.vitest/

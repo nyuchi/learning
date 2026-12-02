@@ -27,7 +27,7 @@ export const MIRROR_PATH = join(ROOT, "vercel.json");
 const PREAMBLE = `# Every response header of learning.nyuchi.com, for Cloudflare's static
 # assets (https://developers.cloudflare.com/workers/static-assets/headers/).
 # The source: scripts/check-csp.mjs keeps the CSP's script hashes current
-# (npm run csp:fix) and mirrors these into vercel.json while Vercel still
+# (vp run csp:fix) and mirrors these into vercel.json while Vercel still
 # serves the site. Edit headers here, nowhere else.
 `;
 

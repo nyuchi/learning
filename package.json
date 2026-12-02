@@ -6,24 +6,23 @@
   "type": "module",
   "description": "learning.nyuchi.com — the Nyuchi Learning surface and the home of the Toddle Enhancement Extension.",
   "scripts": {
-    "clean": "node scripts/clean.mjs",
-    "prepare": "node scripts/install-hooks.mjs",
+    "clean": "vpx scripts/clean.mjs",
+    "prepare": "vpx scripts/install-hooks.mjs",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check",
-    "format": "prettier --write \"src/**/*.{ts,js,css}\" \"tests/**/*.ts\" \"scripts/**/*.mjs\" \"*.{json,mjs}\"",
-    "format:check": "prettier --check \"src/**/*.{ts,js,css}\" \"tests/**/*.ts\" \"scripts/**/*.mjs\" \"*.{json,mjs}\"",
-    "test": "npm run build && vp test run && npm run csp",
-    "csp": "node scripts/check-csp.mjs",
-    "csp:fix": "node scripts/check-csp.mjs --fix",
-    "qa": "npm run build && node scripts/serve-and-qa.mjs",
-    "csp:probe": "npm run build && node scripts/serve-and-qa.mjs probe-intercom-csp.mjs",
-    "consent:probe": "npm run build && node scripts/serve-and-qa.mjs probe-consent.mjs",
+    "check": "vp check && astro check",
     "lint": "vp lint",
     "fmt": "vp fmt",
+    "test": "vp run build && vp test run && vp run csp",
+    "csp": "vpx scripts/check-csp.mjs",
+    "csp:fix": "vpx scripts/check-csp.mjs --fix",
+    "qa": "vp run build && vpx scripts/serve-and-qa.mjs",
+    "csp:probe": "vp run build && vpx scripts/serve-and-qa.mjs probe-intercom-csp.mjs",
+    "consent:probe": "vp run build && vpx scripts/serve-and-qa.mjs probe-consent.mjs",
+    "audit": "vpx scripts/audit.mjs",
     "ci:prepare": "astro sync",
-    "ci:check": "astro check && vp fmt --check"
+    "ci:check": "vp check && astro check"
   },
   "dependencies": {
     "@bundu/ui": "^0.9.0",
@@ -40,7 +39,7 @@
     "prettier": "3.3.3",
     "tailwindcss": "^4.1.18",
     "typescript": "^6.0.3",
-    "vite-plus": "^1.4.0",
+    "vite-plus": "1.7.0",
     "wrangler": "^4.170.0"
   },
   "overrides": {
@@ -48,7 +47,8 @@
     "postcss-selector-parser": "^7.1.6",
     "tar": "^8.0.5",
     "ws": "^8.23.0",
-    "zod": "^4.6.6"
+    "zod": "^4.6.6",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8000"
   },
   "packageManager": "npm@11.12.1",
   "engines": {

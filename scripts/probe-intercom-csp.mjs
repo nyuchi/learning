@@ -11,7 +11,7 @@
  * Getting it wrong means a support widget that silently does nothing in
  * production while every check stays green.
  *
- *   npm run csp:probe                            # builds, serves, probes
+ *   vp run csp:probe                            # builds, serves, probes
  *   PROBE_BASE_URL=https://… node scripts/probe-intercom-csp.mjs
  */
 import { chromium } from "playwright";

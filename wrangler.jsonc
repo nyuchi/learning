@@ -4,7 +4,7 @@
  * is a file, its headers from dist/_headers (public/_headers).
  *
  * Built and deployed by Cloudflare Workers Builds, connected to this
- * repository on the Worker (build command `npm run build`, deploy command
+ * repository on the Worker (build command `npx vp run build`, deploy command
  * `npx wrangler deploy`); GitHub Actions only test the build.
  */
 {

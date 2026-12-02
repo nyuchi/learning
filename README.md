@@ -61,7 +61,7 @@ page is known at build time, so nothing renders per request: Astro builds
 `dist/`, and a Cloudflare Worker serves it as static assets (`wrangler.jsonc`;
 no Worker code). Cloudflare Workers Builds is connected to this repository on
 the Worker and builds and deploys every push to `main` (build command
-`npm run build`, deploy command `npx wrangler deploy`); GitHub Actions only
+`npx vp run build`, deploy command `npx wrangler deploy`); GitHub Actions only
 test the build. Cloudflare Web Analytics counts visits, cookieless, for every
 visitor (the privacy policy says what it records).
 
@@ -73,24 +73,22 @@ tagged as the next minor with a GitHub release
 
 Response headers, including the CSP, are declared in `public/_headers`
 (Cloudflare's format). `vercel.json` mirrors them only until the Vercel
-project is removed; `npm run csp:fix` writes both and a test holds them
+project is removed; `vp run csp:fix` writes both and a test holds them
 identical.
 
 ## Local workflow
 
 ```sh
-npm install
-npm run dev            # http://localhost:4321 — hot reload
-npm run check          # astro check (TypeScript across .astro files)
-npm test               # build, then the tests (vp test), then the CSP hash check
-npm run lint           # vp lint (oxlint, type-aware)
-npm run format         # prettier --write; format:check is what CI runs
-npm run fmt            # vp fmt; `vp fmt --check` is the org's vite-plus gate
-npm run qa             # drive a real browser: accessibility + layout, 18 combinations
-npm run consent:probe  # drive a real browser through the cookie banner
-npm run csp:probe      # check the Intercom messenger against the CSP in a browser
-npm run build          # produces dist/, which the Worker serves (npx wrangler dev to try it)
-npm run clean          # remove build output, caches and finished branches
+vp install            # Node 26 (.node-version) and the dependencies
+vp run dev            # http://localhost:4321 — hot reload
+vp run check          # vp check (format, lint, type check), then astro check for .astro
+vp run test           # build, then the tests (vp test), then the CSP hash check
+vp check --fix        # format and apply lint fixes
+vp run qa             # drive a real browser: accessibility + layout, 18 combinations
+vp run consent:probe  # drive a real browser through the cookie banner
+vp run csp:probe      # check the Intercom messenger against the CSP in a browser
+vp run build          # produces dist/, which the Worker serves (npx wrangler dev to try it)
+vp run clean          # remove build output, caches and finished branches
 ```
 
 ## Security headers
@@ -105,11 +103,11 @@ The inline scripts are the theme bootstrap, which has to run before the first
 paint or the page flashes light before going dark; the analytics consent check
 in `Analytics.astro`, which loads Google's tag only after the visitor agrees;
 and the small modules Astro inlines. A hash allowlist is only worth something
-if it cannot silently fall out of date, so `npm test` verifies it:
+if it cannot silently fall out of date, so `vp run test` verifies it:
 
 ```sh
-npm run csp        # fail if a built inline script is not in the CSP
-npm run csp:fix    # rewrite public/_headers with the current hashes, then review
+vp run csp        # fail if a built inline script is not in the CSP
+vp run csp:fix    # rewrite public/_headers with the current hashes, then review
 ```
 
 Edit an inline script without running `csp:fix` and CI fails with the missing
@@ -138,16 +136,16 @@ More in [docs/toolchain.md](docs/toolchain.md).
   the same settings, and `tests/toolchain.test.ts` fails if they drift.
 - **`*.astro` is in `.prettierignore`.** The org lint gate runs Prettier from
   `nyuchi/.github`, which has no `prettier-plugin-astro`, so it cannot parse
-  those files. They are still type-checked by `npm run check`.
+  those files. They are still type-checked by `vp run check`.
 
 ## Browser QA
 
-`npm run qa` builds the site, serves it, and drives Chromium over every page at
+`vp run qa` builds the site, serves it, and drives Chromium over every page at
 phone, tablet and desktop width in both colour schemes. It runs axe-core
 against WCAG 2.1 AA and checks for horizontal overflow, which is the classic
 small-screen bug and is invisible in a desktop screenshot.
 
-It is not in `npm test` because it needs a browser; run it before shipping a
+It is not in `vp run test` because it needs a browser; run it before shipping a
 visual change. A sandboxed browser that does not trust the local TLS proxy
 fails the Google Fonts request — console errors are reported but do not fail
 the run, for that reason. Overflow and accessibility violations do.

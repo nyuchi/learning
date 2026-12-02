@@ -8,7 +8,7 @@
  * banner. The script is run as built, in a small fake browser, so a change to
  * the check itself is caught here and not in production.
  *
- * Needs dist/ — `npm test` builds first.
+ * Needs dist/ — `vp run test` builds first.
  */
 import { describe, expect, it } from "vite-plus/test";
 import { readFileSync, readdirSync, statSync } from "node:fs";
