@@ -109,6 +109,83 @@ export const taggedTestBuilds: readonly string[] = [
 /** Newest first. */
 export const releases: Release[] = [
   {
+    /* On the Chrome Web Store 2 December 2026. 0.24.0 (the email sign-up)
+       arrives with it. */
+    version: "0.25.0",
+    label: "0.25.0 and 0.24.0",
+    status: "store",
+    date: "2026-12-02",
+    summary:
+      "Icons on the sidebar's tabs, more room around every button, and a steadier gradebook: its column arrows, Expand all and export all work as they should. And a way to hear from us, only if you ask.",
+    sections: [
+      {
+        heading: "Added",
+        items: [
+          "Icons on the sidebar's tabs: Student, Family, Timetable and Teachers, and a teacher's Teaches this student and Class lists, each with an icon above its word, so a tab is known at a glance.",
+          "Stay in touch, on the welcome page and in Settings: choose the updates you want (the extension, Nyuchi Learning news, Nyuchi CampusPass) and sign up with your email. Nothing is sent unless you type your email, tick the consent box and press Sign up, and every email lets you unsubscribe.",
+        ],
+      },
+      {
+        heading: "Changed",
+        items: [
+          "One look for every icon button: round, with room around the icon, so each is easier to see and to hit.",
+          "More room throughout: space between neighbouring buttons, every button and link easy to click, and cards with room inside them, in the sidebar, the gradebook, the menu and the extension's pages.",
+        ],
+      },
+      {
+        heading: "Fixed",
+        items: [
+          "“Not marked” in the timetable no longer runs under the class's teachers icon.",
+          "The gradebook's column arrows answer every click, where some went unnoticed.",
+          "Expand all, and an assessment's double arrow, open every column the assessment has, including the ones that appear once its results arrive.",
+          "Export to Excel or CSV holds every assessment in view, whatever is expanded on screen: no need to press Expand all first.",
+          "The sidebar's tabs for screen readers and the keyboard: the tab row says whose details they are, and the open tab's content is reached with Tab.",
+        ],
+      },
+      {
+        heading: "Security",
+        items: [
+          "Nothing from Toddle is sent anywhere. The only things that leave your browser are feedback you choose to send and, if you sign up, your email and the updates you chose.",
+          "Export asks Toddle for the results of the assessments in view that are not loaded yet, with the same read-only question a column arrow asks; the file is made in your browser.",
+        ],
+      },
+    ],
+    alsoIds: ["0.24.0"],
+  },
+  {
+    /* On the Chrome Web Store 2 December 2026. */
+    version: "0.23.0",
+    status: "store",
+    date: "2026-12-02",
+    summary:
+      "The student's whole week in the Timetable tab, a switch for every part of the sidebar, and a settings page that needs no scrolling.",
+    sections: [
+      {
+        heading: "Added",
+        items: [
+          "This week, in the Timetable tab: under today's blocks, the student's week, Monday to Sunday, each day with its blocks, times, classes and rooms, today marked. A class opens from its name.",
+          "A switch for every part: the Family tab, Timetable, Class lists and Flags in the sidebar, and primary teacher names on the home page and on student profiles, each on its own. A school can set any of them for every teacher.",
+          "A class's room and timetable: a class opened from a student shows the room it meets in and each time it meets this week.",
+        ],
+      },
+      {
+        heading: "Changed",
+        items: [
+          "Class lists show their students straight away, each class with the students on it, and the sidebar widens to fit them.",
+          "A settings page with a sidebar of pages (General, Features, Toddle compatibility, About), each split into tabs, so nothing needs a long scroll.",
+          "Quicker to open, and light on the network: the sidebar asks Toddle a moment early for what you are about to open, and never for more than that.",
+          "Homeroom advisors are a section of their own, each at full width under the heading.",
+        ],
+      },
+      {
+        heading: "Security",
+        items: [
+          "One new read-only question to Toddle, for the student's week, asked only when the Timetable tab is opened, with what you are already allowed to see. Nothing from Toddle is sent anywhere.",
+        ],
+      },
+    ],
+  },
+  {
     /* On the Chrome Web Store 2 December 2026. 0.19.0 to 0.21.0 changed
        only the build tools and never reached the store: they arrive with
        this release. */
