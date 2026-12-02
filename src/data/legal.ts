@@ -106,7 +106,7 @@ export const updatedLabel = new Date(
  * wording again.
  */
 export const extensionVersions = {
-  current: "0.16.0",
+  current: "0.18.0",
   previous: "0.8.2",
   /** The release that moved the licence host and renamed the flags key. */
   changedIn: "0.9.0",
