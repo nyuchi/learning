@@ -128,6 +128,10 @@ More in [docs/toolchain.md](docs/toolchain.md).
   a version with a high-severity advisory and there is no fixed release
   upstream; the override is within the same major, so it is a patch rather than
   a behaviour change.
+- **`overrides` pins `ws` to `^8.23.0`.** `wrangler`'s local server
+  (`miniflare`) pulls in `ws` 8.22, under a high-severity advisory
+  (GHSA-37g9-w4hg-h9qr, memory exhaustion); 8.23 is fixed and within the same
+  major. Only `wrangler dev` uses it, never the site.
 - **Two formatters, one set of settings.** The org runs two required gates:
   a lint gate that runs Prettier, and `vite-plus / check`, which runs
   `vp fmt --check`. `.prettierrc` and the `fmt` block in `vite.config.ts` hold
