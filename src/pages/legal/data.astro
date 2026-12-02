@@ -53,6 +53,12 @@ const held = [
       "What the person typed (topic, message, an email address if they gave one), plus the extension's version number, or the website page they came from. A Toddle compatibility report from the extension: the masked structure of Toddle's page, never student data.",
   },
   {
+    what: "Email updates, if you sign up",
+    where: "Formspree, then our mailing list in Resend",
+    fields:
+      "From the extension's opt-in Stay in touch form only: the email address typed, which updates were chosen (the extension, Nyuchi Learning, Nyuchi CampusPass), whether the person teaches or deploys it for a school, their consent, and the extension's version number. Nothing from Toddle.",
+  },
+  {
     what: "Support",
     where: "Intercom",
     fields: "Conversations and emails people send us.",
@@ -69,14 +75,17 @@ const subprocessors = [
     name: "Cloudflare",
     role: "Runs the licence server and its database, which hold the records of past licence purchases. The extension no longer contacts it.",
   },
-  { name: "Resend", role: "Sent licence emails, while licences were sold." },
+  {
+    name: "Resend",
+    role: "Holds the mailing list of people who signed up for updates, and sends those emails (each with an unsubscribe link). Sent licence emails, while licences were sold.",
+  },
   {
     name: "Buy Me a Coffee",
     role: "Checkout for past licences, and for optional coffees in support of the project. Stripe processes cards on its behalf.",
   },
   {
     name: "Formspree",
-    role: "Receives feedback forms from the website and the extension, and the extension's Toddle compatibility reports.",
+    role: "Receives feedback forms from the website and the extension, the extension's Toddle compatibility reports, and its opt-in email sign-ups.",
   },
   { name: "GitHub", role: "Holds feedback as issues in a private repository." },
   { name: "Intercom", role: "Support messenger and support conversations." },
