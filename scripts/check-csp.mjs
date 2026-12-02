@@ -6,20 +6,16 @@
  * the first paint — so the CSP allows it by hash rather than by opening
  * script-src to all inline code. A hash allowlist is only worth anything if it
  * cannot silently fall out of date, hence this check: edit the bootstrap
- * without updating vercel.json and the build fails here, loudly, instead of
+ * without updating public/_headers and the build fails here, loudly, instead of
  * the theme quietly breaking in production.
  *
  *   node scripts/check-csp.mjs        # verify
- *   node scripts/check-csp.mjs --fix  # rewrite vercel.json with current hashes
+ *   node scripts/check-csp.mjs --fix  # rewrite public/_headers (and Vercel's mirror) with current hashes
  */
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import {
-  findCspHeader,
-  readVercelConfig,
-  writeVercelConfig,
-} from "./lib/csp.mjs";
+import { findCspHeader, readHeaders, writeHeaders } from "./lib/csp.mjs";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -68,10 +64,10 @@ for (const page of pages) {
   }
 }
 
-const vercel = readVercelConfig();
-const csp = findCspHeader(vercel);
+const blocks = readHeaders();
+const csp = findCspHeader(blocks);
 if (!csp) {
-  console.error("vercel.json declares no Content-Security-Policy");
+  console.error("public/_headers declares no Content-Security-Policy");
   process.exit(1);
 }
 
@@ -92,10 +88,10 @@ if (missing.length === 0) {
 }
 
 if (!fix) {
-  console.error("inline scripts not allowed by the CSP in vercel.json:");
+  console.error("inline scripts not allowed by the CSP in public/_headers:");
   for (const hash of missing) console.error(`  ${hash}`);
   console.error(
-    "\nRun `npm run csp:fix` to update vercel.json, then review the diff.",
+    "\nRun `npm run csp:fix` to update public/_headers, then review the diff.",
   );
   process.exit(1);
 }
@@ -117,5 +113,7 @@ csp.value = directives
     return ["script-src", ...kept, ...hashes].join(" ");
   })
   .join("; ");
-writeVercelConfig(vercel);
-console.log(`updated vercel.json with ${hashes.size} inline script hash(es)`);
+writeHeaders(blocks);
+console.log(
+  `updated public/_headers (and Vercel's mirror) with ${hashes.size} inline script hash(es)`,
+);

@@ -23,7 +23,7 @@ const PAGE = "/toddle-enhancement-extension/";
 const SETTLE_TIMEOUT = 12_000;
 
 /* A static file server does not send the production headers, so lift the policy
-   out of vercel.json and attach it to the document response. Injecting the real
+   out of public/_headers and attach it to the document response. Injecting the real
    header rather than a <meta> tag matters twice over: it does not depend on the
    built HTML containing a literal <head> to patch (a variation there would
    apply no policy at all, and the probe would then cheerfully report "no
@@ -151,7 +151,7 @@ if (blocked.size === 0 && refused.length === 0) {
     "\nno CSP violations — every host the messenger needs is allowed",
   );
 } else {
-  console.log("\nBLOCKED — add these to the policy in vercel.json:");
+  console.log("\nBLOCKED — add these to the policy in public/_headers:");
   for (const entry of [...blocked].sort((a, b) => a.localeCompare(b)))
     console.log(`  ${entry}`);
   for (const entry of refused) console.log(`  ${entry}`);

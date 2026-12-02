@@ -6,9 +6,9 @@
 
 [![build](https://github.com/nyuchi/learning/actions/workflows/build.yml/badge.svg)](https://github.com/nyuchi/learning/actions/workflows/build.yml)
 ![Astro](https://img.shields.io/badge/Astro-7-BC52EE?style=flat-square&logo=astro&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-deployed-000000?style=flat-square&logo=vercel&logoColor=white)
+![Cloudflare](https://img.shields.io/badge/Cloudflare-Workers-F38020?style=flat-square&logo=cloudflare&logoColor=white)
 
-**Version:** the latest git tag (see [CHANGELOG.md](CHANGELOG.md)) | **Live:** [learning.nyuchi.com](https://learning.nyuchi.com) | **Work lands on:** `staging` | **Production:** `main` | **Deploy:** Vercel
+**Version:** the latest git tag (see [CHANGELOG.md](CHANGELOG.md)) | **Live:** [learning.nyuchi.com](https://learning.nyuchi.com) | **Work lands on:** `staging` | **Production:** `main` | **Deploy:** Cloudflare Workers Builds
 
 ---
 
@@ -56,8 +56,14 @@ every Nyuchi surface at once.
 
 ## Hosting
 
-Vercel. The site is fully static — every page is known at build time, so
-nothing renders per request.
+Cloudflare (moved from Vercel, issue 145). The site is fully static — every
+page is known at build time, so nothing renders per request: Astro builds
+`dist/`, and a Cloudflare Worker serves it as static assets (`wrangler.jsonc`;
+no Worker code). Cloudflare Workers Builds is connected to this repository on
+the Worker and builds and deploys every push to `main` (build command
+`npm run build`, deploy command `npx wrangler deploy`); GitHub Actions only
+test the build. Cloudflare Web Analytics counts visits, cookieless, for every
+visitor (the privacy policy says what it records).
 
 Work goes to `staging` by pull request, and each merge there is tagged as the
 next patch (`.github/workflows/staging-version.yml`). A release is a pull
@@ -65,7 +71,10 @@ request from `staging` to `main`; production deploys from `main`, which is
 tagged as the next minor with a GitHub release
 (`.github/workflows/main-version.yml`). See [CHANGELOG.md](CHANGELOG.md).
 
-Response headers, including the CSP, are declared in `vercel.json`.
+Response headers, including the CSP, are declared in `public/_headers`
+(Cloudflare's format). `vercel.json` mirrors them only until the Vercel
+project is removed; `npm run csp:fix` writes both and a test holds them
+identical.
 
 ## Local workflow
 
@@ -80,16 +89,16 @@ npm run fmt            # vp fmt; `vp fmt --check` is the org's vite-plus gate
 npm run qa             # drive a real browser: accessibility + layout, 18 combinations
 npm run consent:probe  # drive a real browser through the cookie banner
 npm run csp:probe      # check the Intercom messenger against the CSP in a browser
-npm run build          # produces .vercel/output for the Vercel adapter
+npm run build          # produces dist/, which the Worker serves (npx wrangler dev to try it)
 npm run clean          # remove build output, caches and finished branches
 ```
 
 ## Security headers
 
-`vercel.json` carries a real Content-Security-Policy, not just the framing and
+`public/_headers` carries a real Content-Security-Policy, not just the framing and
 sniffing headers. `script-src` is `'self'`, the hosts of the two third parties
-(Google's analytics tag, after consent, and the Intercom messenger, when asked
-for), and a hash for each inline script, so nothing inline runs unless it was
+(Google's analytics tag, after consent, the Intercom messenger, when asked
+for, and Cloudflare's cookieless analytics beacon), and a hash for each inline script, so nothing inline runs unless it was
 in the build that was reviewed.
 
 The inline scripts are the theme bootstrap, which has to run before the first
@@ -100,7 +109,7 @@ if it cannot silently fall out of date, so `npm test` verifies it:
 
 ```sh
 npm run csp        # fail if a built inline script is not in the CSP
-npm run csp:fix    # rewrite vercel.json with the current hashes, then review
+npm run csp:fix    # rewrite public/_headers with the current hashes, then review
 ```
 
 Edit an inline script without running `csp:fix` and CI fails with the missing
@@ -115,10 +124,14 @@ More in [docs/toolchain.md](docs/toolchain.md).
   which Tailwind 4 consumes through `@config` — that is what makes `text-h2`,
   `ease-soft`, `max-w-narrow` and the mineral colours resolve, both as
   utilities here and inside the kit's own `@apply` rules.
-- **`overrides` pins `path-to-regexp` to `^6.3.0`.** `@astrojs/vercel` pulls in
+- **`overrides` pins `path-to-regexp` to `^6.3.0`.** `wrangler` pulls in
   a version with a high-severity advisory and there is no fixed release
   upstream; the override is within the same major, so it is a patch rather than
   a behaviour change.
+- **`overrides` pins `ws` to `^8.23.0`.** `wrangler`'s local server
+  (`miniflare`) pulls in `ws` 8.22, under a high-severity advisory
+  (GHSA-37g9-w4hg-h9qr, memory exhaustion); 8.23 is fixed and within the same
+  major. Only `wrangler dev` uses it, never the site.
 - **Two formatters, one set of settings.** The org runs two required gates:
   a lint gate that runs Prettier, and `vite-plus / check`, which runs
   `vp fmt --check`. `.prettierrc` and the `fmt` block in `vite.config.ts` hold

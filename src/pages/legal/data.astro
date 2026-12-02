@@ -65,15 +65,17 @@ const held = [
   },
   {
     what: "Website analytics",
-    where: "Google Analytics, only with the visitor's consent",
-    fields: "Pages viewed, approximate location and device, on this website only.",
+    where:
+      "Cloudflare Web Analytics, cookieless, for every visitor; Google Analytics, only with the visitor's consent",
+    fields:
+      "Pages viewed, the linking page, country, device and page speed, as totals (Cloudflare); pages viewed, approximate location and device (Google). On this website only.",
   },
 ];
 
 const subprocessors = [
   {
     name: "Cloudflare",
-    role: "Runs the licence server and its database, which hold the records of past licence purchases. The extension no longer contacts it.",
+    role: "Hosts this website and counts its visits (Web Analytics, cookieless). Runs the licence server and its database, which hold the records of past licence purchases; the extension no longer contacts it.",
   },
   {
     name: "Resend",
@@ -90,7 +92,6 @@ const subprocessors = [
   { name: "GitHub", role: "Holds feedback as issues in a private repository." },
   { name: "Intercom", role: "Support messenger and support conversations." },
   { name: "Google", role: "Website analytics, with consent; website fonts." },
-  { name: "Vercel", role: "Hosts this website." },
 ];
 ---
 

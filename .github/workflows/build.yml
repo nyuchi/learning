@@ -39,7 +39,7 @@ jobs:
 
       # `npm test` builds the site, runs the tests (vp test), and then verifies
       # that every inline script in the build is covered by the CSP hash
-      # allowlist in vercel.json — so an edit to an inline script cannot ship
+      # allowlist in public/_headers — so an edit to an inline script cannot ship
       # a page the browser will refuse to run.
       - name: Tests, build, and CSP check
         run: npm test

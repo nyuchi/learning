@@ -37,6 +37,7 @@ const GENERATED = [
   "dist",
   ".astro",
   ".vercel/output",
+  ".wrangler",
   "qa-report.json",
   "node_modules/.cache",
   "node_modules/.vite",

@@ -309,8 +309,18 @@ const description =
 
     <h2 class="font-serif text-h3 text-foreground mt-12">This website</h2>
     <p class="mt-4 text-body text-muted-foreground text-pretty">
-      It is a set of static pages served by Vercel. Vercel processes the request in order
-      to serve it and keeps operational logs, as any host must.
+      It is a set of static pages served by Cloudflare. Cloudflare processes the request
+      in order to serve it and keeps operational logs, as any host must.
+    </p>
+    <p id="visit-counts" class="mt-4 text-body text-muted-foreground text-pretty scroll-mt-24">
+      <strong class="text-foreground">We count visits with Cloudflare Web Analytics, for
+      every visitor.</strong> It sets no cookie, stores nothing in your browser and builds
+      no profile of you: it counts page views, the page that linked to this one, your
+      country, the kind of device and browser, and how fast the page loaded, and we see
+      only those totals. Cloudflare sees your IP address in serving the page, as above,
+      and does not use it to follow you across sites. It is not a choice in the cookie
+      banner, because it uses no cookie and identifies no one; Google Analytics, below,
+      still waits for your consent.
     </p>
     <p class="mt-4 text-body text-muted-foreground text-pretty">
       If you use the <a class="link" href="/feedback">feedback form</a> on this website,
@@ -329,7 +339,9 @@ const description =
     <p class="mt-4 text-body text-muted-foreground text-pretty">
       The first time you visit, a banner asks. Nothing optional is switched on until you
       switch it on, and you can take all of it, some of it, or none. Ignoring the banner
-      leaves you exactly where refusing does.
+      leaves you exactly where refusing does. The visit counts
+      (<a class="link" href="#visit-counts">above</a>) are not one of these choices: they
+      set no cookie and identify no one.
     </p>
     <div class="mt-6 space-y-5">
       {
@@ -483,6 +495,11 @@ const description =
         6(1)(b)), and
         <strong class="text-foreground">the law</strong> for the records a business must
         keep (Article 6(1)(c));
+      </li>
+      <li>
+        <strong class="text-foreground">our legitimate interest</strong> in knowing how many
+        people visit this website, from where and on what, to make it better: the visit
+        counts, which set no cookie and identify no one (Article 6(1)(f));
       </li>
       <li>
         <strong class="text-foreground">your request</strong> when you send feedback or write
