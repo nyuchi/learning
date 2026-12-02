@@ -26,23 +26,25 @@ jobs:
           # every later step (and every npm install script) to read.
           persist-credentials: false
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      # Vite+ (issue 152): Node from .node-version, the package manager,
+      # `vp install` (npm ci from package-lock.json) and its cache.
+      - uses: voidzero-dev/setup-vp@cab1ab9eaff52d4857875f4f2c016e36af8f2c76 # v1.22.0
         with:
-          node-version: "22"
-          cache: "npm"
+          node-version-file: ".node-version"
+          cache: true
 
-      - name: Install dependencies
-        run: npm ci
+      # `vp check`: format, lint and type check in one pass; then
+      # `astro check` for the .astro files, which oxc does not type-check.
+      - name: Format, lint and type-check
+        run: vp run check
 
-      - name: Type-check
-        run: npm run check
-
-      # `npm test` builds the site, runs the tests (vp test), and then verifies
-      # that every inline script in the build is covered by the CSP hash
-      # allowlist in public/_headers — so an edit to an inline script cannot ship
-      # a page the browser will refuse to run.
+      # `vp run test` builds the site (Astro, bundled by Vite+'s Vite), runs
+      # the tests (vp test), and then verifies that every inline script in
+      # the build is covered by the CSP hash allowlist in public/_headers — so
+      # an edit to an inline script cannot ship a page the browser will
+      # refuse to run.
       - name: Tests, build, and CSP check
-        run: npm test
+        run: vp run test
 
   audit:
     name: npm audit
@@ -56,13 +58,12 @@ jobs:
           # every later step (and every npm install script) to read.
           persist-credentials: false
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      # Vite+ (issue 152): Node from .node-version, the package manager,
+      # `vp install` (npm ci from package-lock.json) and its cache.
+      - uses: voidzero-dev/setup-vp@cab1ab9eaff52d4857875f4f2c016e36af8f2c76 # v1.22.0
         with:
-          node-version: "22"
-          cache: "npm"
-
-      - name: Install dependencies
-        run: npm ci
+          node-version-file: ".node-version"
+          cache: true
 
       # The blocking gate. This site compiles to static HTML, so "what ships"
       # is a small tree, and it is expected to stay at zero.
@@ -73,7 +74,7 @@ jobs:
       # step fails again. Today the list is empty: GHSA-ch52-4w7c-c8xp
       # (http-cache-semantics) was fixed upstream and its entry removed.
       - name: Audit what ships
-        run: node scripts/audit.mjs
+        run: vp run audit
 
       # Build and test tooling, reported but not blocking. None of it ships:
       # the site is static HTML. Blocking on an advisory in a build tool with

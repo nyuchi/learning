@@ -39,26 +39,24 @@ lowercase spelling anywhere in `src/` fails that test too.
 ## Local workflow
 
 ```sh
-npm install
-npm run dev          # http://localhost:4321 — hot reload
-npm run check        # astro check
-npm test             # build, then the tests (vp test), then the CSP hash check
-npm run lint         # vp lint
-npm run format       # prettier --write
-npm run format:check # the org lint gate runs this
-npm run fmt          # vp fmt; the org vite-plus gate runs `vp fmt --check`
+vp install           # Node 26 (.node-version) and the dependencies
+vp run dev           # http://localhost:4321 — hot reload
+vp run check         # vp check (format, lint, type check), then astro check
+vp run test          # build, then the tests (vp test), then the CSP hash check
+vp check --fix       # format and apply lint fixes
+npx prettier --check . # the org lint gate runs Prettier too; the hook checks it
 ```
 
 ## Before a commit
 
-`npm ci` turns on `.githooks/pre-commit`, which checks both formatters and the
-lint, and runs Semgrep on the staged files if you have it installed. It takes a
+`vp install` turns on `.githooks/pre-commit`, which runs `vp check` and
+Prettier, and runs Semgrep on the staged files if you have it installed. It takes a
 few seconds. `docs/toolchain.md` says what it runs; your editor can show the
 same problems as you type with the extensions in `.vscode/extensions.json`.
 
 ## Keeping the clone light
 
-`npm run clean` (`scripts/clean.mjs`) removes what the build and the tools
+`vp run clean` (`scripts/clean.mjs`) removes what the build and the tools
 generate (`dist/`, `.astro/`, `.vercel/output/`, `.wrangler/`, `qa-report.json`, the tools' caches), Claude Code worktrees with nothing uncommitted, and local
 branches that are done: everything on them is already in `origin/main` or
 `origin/staging` (a squash merge included), or their remote branch was
@@ -69,7 +67,7 @@ out or one in a worktree, and names anything it leaves. `--dry-run` lists,
 offline.
 
 It runs on its own after a `git pull` that merges (`.githooks/post-merge`,
-turned on by `npm ci`), and after Claude Code merges a pull request
+turned on by `vp install`), and after Claude Code merges a pull request
 (`.claude/settings.json`, a `PostToolUse` hook) in whichever of the three
 clones (`toddle-enhancement-extension`, `learning`, `nyuchi-licence-server`)
 the pull request belongs to. The same script is in all three; only its list
@@ -83,16 +81,16 @@ hashes in the Content-Security-Policy in `public/_headers`. Change one and its h
 no longer matches, so:
 
 ```sh
-npm run build
-npm run csp:fix      # rewrite public/_headers with the new hashes
+vp run build
+vp run csp:fix      # rewrite public/_headers with the new hashes
 ```
 
 Then review the diff — a changed hash should correspond to a change you meant
-to make. `npm test` fails if you skip this, which is the point: a stale hash
+to make. `vp run test` fails if you skip this, which is the point: a stale hash
 would mean the browser refuses to run the script and it silently breaks in
 production.
 
-If you touch the consent banner or analytics, run `npm run consent:probe` too:
+If you touch the consent banner or analytics, run `vp run consent:probe` too:
 Google's tag must not be requested before the visitor agrees, and the privacy
 policy says so.
 
@@ -101,7 +99,7 @@ policy says so.
 1. Create `src/pages/<slug>.astro`.
 2. Wrap it in `BaseLayout`, passing `title`, `description` and `canonical`.
 3. Add it to the nav or footer in `src/data/site.ts` if it should be findable.
-4. Run `npm test` — the sitemap, the link checks and the CSP check all run.
+4. Run `vp run test` — the sitemap, the link checks and the CSP check all run.
 
 ## Pull requests
 

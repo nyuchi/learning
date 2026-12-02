@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
  * Turns on this repository's Git hooks (`.githooks/`) in this clone.
- * `npm ci` and `npm install` run it, as `prepare`.
+ * `vp install` (and `vp install`) runs it, as `prepare`.
  *
  * All it does is set `core.hooksPath` to `.githooks` in this clone's own
  * `.git/config`: it enables hooks and bypasses nothing. Because the hooks
  * are tracked files, Git runs the version on the branch you have
- * checked out, as `npm test` and `npm ci` already run that branch's code:
+ * checked out, as `vp run test` and `vp install` already run that branch's code:
  * check out a branch you don't trust only in a clone you'd run its tests
  * in (CONTRIBUTING.md). It changes nothing,
  * and says so, where that would silence hooks a developer already has:

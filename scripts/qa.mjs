@@ -11,7 +11,7 @@ import { findChromium } from "./lib/browser.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 
-/** Where the built site is being served. `npm run qa` starts one for you. */
+/** Where the built site is being served. `vp run qa` starts one for you. */
 const BASE = process.env.QA_BASE_URL || "http://127.0.0.1:4173";
 
 const EXECUTABLE = findChromium();

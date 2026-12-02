@@ -1,18 +1,25 @@
 # Toolchain
 
-npm, Astro 7, Tailwind 4, Vite+ and Prettier. Deploys to Cloudflare (Workers Builds; issue 145).
+Vite+, Astro 7, Tailwind 4 and npm, on Node 26. Deploys to Cloudflare
+(Workers Builds; issue 145).
+
+Vite+ runs everything it can (issue 152): the bundler, the task runner, the
+checks, the tests and CI's setup. Astro's own CLI still builds and serves
+the site, because `vp build` and `vp dev` start plain Vite, not Astro, so
+those run as tasks through `vp run`.
 
 ## What runs what
 
-| Command                 | Tool                               | Where it runs                      |
-| ----------------------- | ---------------------------------- | ---------------------------------- |
-| `npm run check`         | `astro check`                      | `build` workflow, `vite-plus` gate |
-| `npm test`              | `astro build`, `vp test run`, CSP  | `build` workflow                   |
-| `npm run lint`          | `vp lint` (oxlint, type-aware)     | locally                            |
-| `npm run format:check`  | Prettier with `.prettierrc`        | the org lint gate                  |
-| `npm run ci:check`      | `astro check` and `vp fmt --check` | the org `vite-plus / check` gate   |
-| `npm run qa`            | Playwright and axe-core, Chromium  | locally, before a visual change    |
-| `npm run consent:probe` | Playwright, Chromium               | locally, before a consent change   |
+| Command                | Tool                                                  | Where it runs                    |
+| ---------------------- | ----------------------------------------------------- | -------------------------------- |
+| `vp install`           | npm, from `package-lock.json`, on `.node-version`     | locally, CI (`setup-vp`)         |
+| `vp run check`         | `vp check` (Oxfmt, Oxlint, type check), `astro check` | `build` workflow, locally        |
+| `vp run test`          | `astro build`, `vp test run`, the CSP check           | `build` workflow, locally        |
+| `vp run ci:check`      | the same as `vp run check`                            | the org `vite-plus / check` gate |
+| `vp run build`         | `astro build`, bundled by Vite+'s Vite (Rolldown)     | Cloudflare Workers Builds        |
+| `prettier --check`     | Prettier with `.prettierrc`                           | the org lint gate, the hook      |
+| `vp run qa`            | Playwright and axe-core, Chromium                     | locally, before a visual change  |
+| `vp run consent:probe` | Playwright, Chromium                                  | locally, before a consent change |
 
 The `build` workflow is this repo's own (`.github/workflows/build.yml`). The
 lint gate and the `vite-plus` gate are reusable workflows in `nyuchi/.github`
@@ -20,17 +27,24 @@ that this repo does not control.
 
 ## Vite+
 
-`vite-plus` 1.4 is a dev dependency and npm installs it; CI and Cloudflare's build both
-install with `npm ci`. It replaced `vitest` (tests import from
-`vite-plus/test`), and `vite.config.ts` carries the test settings, type-aware
-linting and the org's format settings. Astro does not read `vite.config.ts`;
-it builds with its own Vite config from `astro.config.mjs`, so nothing there
-can change the site.
+`vite-plus` is a dev dependency, pinned to the release `vp migrate` set up.
 
-`vp check` would run lint, format and type checks in one, but the
-`vite-plus / check` gate runs the transitional `ci:check` instead, because
-`vp check` reports one type error in `astro.config.mjs` (a `Date` assigned to
-the sitemap's string `lastmod`). That is site config, left for its own change.
+- **The bundler.** `package.json` overrides `vite` with
+  `npm:@voidzero-dev/vite-plus-core`, so Astro, its Vite plugin and
+  `@tailwindcss/vite` all build with Vite+'s Vite (Vite 8 on Rolldown). There
+  is one Vite in the tree, not two.
+- **Tasks.** Every `package.json` script is run with `vp run`. The repo's Node
+  scripts run with `vpx`.
+- **Checks.** `vp check` formats, lints and type-checks the TypeScript in one
+  pass (`lint.options.typeAware` and `typeCheck` in `vite.config.ts`).
+  `astro check` follows it for `.astro` files, which oxc does not type-check.
+- **Tests.** `vp test` (Vitest 5). Tests import from `vite-plus/test`, and
+  `vite.config.ts` carries their settings.
+- **CI.** `voidzero-dev/setup-vp`, pinned to a commit, installs Node from
+  `.node-version` and the dependencies, with its cache.
+
+Astro does not read `vite.config.ts`; it takes its Vite settings from
+`astro.config.mjs`. The override is what puts it on Vite+'s Vite.
 
 ## Two formatters
 
@@ -48,14 +62,15 @@ Edit one, edit the other in the same change. If the org retires either gate,
 remove that formatter's config and the test with it.
 
 `*.astro` stays in `.prettierignore`: the org lint gate runs Prettier without
-`prettier-plugin-astro`, so it cannot parse those files. `npm run check`
+`prettier-plugin-astro`, so it cannot parse those files. `vp run check`
 type-checks them.
 
 ## Before a commit, and in the editor
 
-`.githooks/pre-commit` (turned on by `npm ci`, through `prepare`) runs
-`scripts/pre-commit.mjs`: both formatters as the org gates run them, when a
-file they format is staged; `vp lint --deny-warnings` when a script is staged;
+`.githooks/pre-commit` (turned on by `vp install`, through `prepare`) runs
+`scripts/pre-commit.mjs`: `vp check --deny-warnings` over the whole
+repository when a file it formats or lints is staged; Prettier as the org
+lint gate runs it when a file it formats is staged;
 and Semgrep (`p/default`) on the staged files when `semgrep` is installed,
 failing only on findings on lines the commit changes. Without Semgrep, or
 offline, the hook says so and carries on. It is the same hook as

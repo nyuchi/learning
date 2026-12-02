@@ -33,7 +33,7 @@ let pages;
 try {
   pages = walk(dist).filter((file) => file.endsWith(".html"));
 } catch {
-  console.error("no dist/ — run `npm run build` first");
+  console.error("no dist/ — run `vp run build` first");
   process.exit(1);
 }
 
@@ -91,7 +91,7 @@ if (!fix) {
   console.error("inline scripts not allowed by the CSP in public/_headers:");
   for (const hash of missing) console.error(`  ${hash}`);
   console.error(
-    "\nRun `npm run csp:fix` to update public/_headers, then review the diff.",
+    "\nRun `vp run csp:fix` to update public/_headers, then review the diff.",
   );
   process.exit(1);
 }

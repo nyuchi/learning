@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Keeps this clone light: `npm run clean`, and run on its own after a pull
+ * Keeps this clone light: `vp run clean`, and run on its own after a pull
  * request merges (the Claude Code hook in .claude/settings.json) and after
  * every `git pull` that merges (.githooks/post-merge).
  *
@@ -19,7 +19,7 @@
  *     while the local branch held nothing that had not been pushed. main, staging, the branch
  *     checked out and any branch in a worktree stay.
  *
- * --deep also removes node_modules and empties npm's cache (`npm ci` brings
+ * --deep also removes node_modules and empties npm's cache (`vp install` brings
  * both back). --dry-run lists what it would remove. --no-fetch skips
  * `git fetch --prune` (offline). --quiet prints the summary line only.
  * --hook is for Claude Code's PostToolUse hook: it reads the hook's JSON on

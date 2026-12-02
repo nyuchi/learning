@@ -1,0 +1,15 @@
+---
+/**
+ * Cloudflare Web Analytics (issue 149): counts visits without cookies and
+ * without storing anything on the device, so it runs for every visitor and
+ * needs no consent (privacy policy, "visit counts"). An external script only:
+ * no inline code, so the CSP's hashes are unchanged, and the policy allows
+ * this host and where it reports (static.cloudflareinsights.com,
+ * cloudflareinsights.com).
+ */
+import { cloudflareAnalytics } from "../data/site";
+
+const beacon = JSON.stringify({ token: cloudflareAnalytics.token });
+---
+
+<script is:inline defer src={cloudflareAnalytics.beacon} data-cf-beacon={beacon}></script>

@@ -417,3 +417,29 @@ describe("consent", () => {
     expect(banner).toContain("reopen");
   });
 });
+
+/* Cloudflare Web Analytics (issue 149). The zone's auto-install never put the
+   beacon on these pages, so the site loads it itself: on every page, from
+   Cloudflare's one host, with the site's token, and as a file, not inline
+   code. */
+describe("Cloudflare Web Analytics", () => {
+  const dist = join(root, "dist");
+  const pages = readdirSync(dist, { recursive: true })
+    .map(String)
+    .filter((file) => file.endsWith(".html"));
+
+  it("loads the beacon on every page, with the site's token", () => {
+    expect(pages.length).toBeGreaterThan(0);
+    for (const page of pages) {
+      const html = readFileSync(join(dist, page), "utf8");
+      const tags = [
+        ...html.matchAll(/<script\b[^>]*cloudflareinsights[^>]*>/g),
+      ].map((match) => match[0]);
+      expect(tags, page).toHaveLength(1);
+      expect(tags[0], page).toContain(
+        'src="https://static.cloudflareinsights.com/beacon.min.js"',
+      );
+      expect(tags[0], page).toContain("83198844e80c44048f098d7ab6912a72");
+    }
+  });
+});

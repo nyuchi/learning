@@ -15,7 +15,7 @@
  * and assert Google's tag is requested and the cookie appears. A record from an
  * older banner version is planted too, and must load nothing.
  *
- *   npm run consent:probe
+ *   vp run consent:probe
  */
 import { chromium } from "playwright";
 import { findChromium } from "./lib/browser.mjs";
