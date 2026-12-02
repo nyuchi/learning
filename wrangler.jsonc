@@ -1,0 +1,26 @@
+/*
+ * learning.nyuchi.com on Cloudflare (issue 145): Astro's static build in
+ * dist/, served as a Worker's static assets. No Worker code: every request
+ * is a file, its headers from dist/_headers (public/_headers).
+ *
+ * Built and deployed by Cloudflare Workers Builds, connected to this
+ * repository on the Worker (build command `npm run build`, deploy command
+ * `npx wrangler deploy`); GitHub Actions only test the build.
+ */
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "nyuchi-learning",
+  "compatibility_date": "2026-11-20",
+  "assets": {
+    "directory": "./dist",
+    /* the site's canonical URLs have no trailing slash (astro.config.mjs's
+       sitemap): /page serves page/index.html, /page/ redirects to /page */
+    "html_handling": "drop-trailing-slash",
+    /* dist/404.html for a page that does not exist */
+    "not_found_handling": "404-page",
+  },
+  /* the Worker's own address, for checking a deploy before learning.nyuchi.com
+     points at it; the custom domain is added at the cutover */
+  "workers_dev": true,
+  "observability": { "enabled": true },
+}

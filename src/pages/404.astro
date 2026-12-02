@@ -1,0 +1,27 @@
+---
+/**
+ * The page for an address that does not exist (dist/404.html): Cloudflare
+ * serves it with status 404 (wrangler.jsonc, not_found_handling). noindex,
+ * and left out of the sitemap.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const title = "Page not found — Nyuchi Learning";
+const description = "This page does not exist on learning.nyuchi.com.";
+---
+
+<BaseLayout title={title} description={description} canonical="/404" noindex>
+  <article class="container-prose section">
+    <p class="eyebrow">Page not found</p>
+    <h1 class="font-serif text-h1 text-foreground text-balance">
+      There is nothing at this address
+    </h1>
+    <p class="mt-4 text-body text-muted-foreground text-pretty">
+      The page may have moved, or the link may have a typing mistake in it.
+    </p>
+    <div class="mt-10 flex flex-wrap gap-4">
+      <a class="btn-primary" href="/toddle-enhancement-extension">The Toddle extension</a>
+      <a class="btn-ghost" href="/">Home</a>
+    </div>
+  </article>
+</BaseLayout>

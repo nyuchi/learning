@@ -4,6 +4,7 @@ dist
 
 # Vercel adapter output
 .vercel
+.wrangler
 
 # Dependencies
 node_modules

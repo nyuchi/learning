@@ -1,6 +1,5 @@
 // @ts-check
 import { defineConfig } from "astro/config";
-import vercel from "@astrojs/vercel";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 
@@ -10,7 +9,6 @@ export default defineConfig({
      text and an inline tag ("Applies to<strong>…"), across the legal pages.
      The pages are small; correct words matter more than a few bytes. */
   compressHTML: false,
-  adapter: vercel(),
 
   // Fully static: every page is known at build time, so there is nothing to
   // render per request.
@@ -20,7 +18,8 @@ export default defineConfig({
     sitemap({
       /* The thank-you page is where the feedback form lands; it is noindex and
          has nothing to find. */
-      filter: (page) => !page.includes("/feedback/thanks"),
+      filter: (page) =>
+        !page.includes("/feedback/thanks") && !page.includes("/404"),
       /* Make the sitemap agree with the pages' own canonical tags.
        *
        * The build emits directory-style output, so this integration listed

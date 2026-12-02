@@ -1,6 +1,6 @@
 # Toolchain
 
-npm, Astro 7, Tailwind 4, Vite+ and Prettier. Deploys to Vercel.
+npm, Astro 7, Tailwind 4, Vite+ and Prettier. Deploys to Cloudflare (Workers Builds; issue 145).
 
 ## What runs what
 
@@ -20,7 +20,7 @@ that this repo does not control.
 
 ## Vite+
 
-`vite-plus` 1.4 is a dev dependency and npm installs it; CI and Vercel both
+`vite-plus` 1.4 is a dev dependency and npm installs it; CI and Cloudflare's build both
 install with `npm ci`. It replaced `vitest` (tests import from
 `vite-plus/test`), and `vite.config.ts` carries the test settings, type-aware
 linting and the org's format settings. Astro does not read `vite.config.ts`;

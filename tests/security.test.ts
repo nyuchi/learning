@@ -11,8 +11,9 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   policyHosts,
+  readHeaders,
+  readMirror,
   readPolicy,
-  readVercelConfig,
 } from "../scripts/lib/csp.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -88,12 +89,12 @@ describe("app shell", () => {
     }
   });
 
-  it("declares the security headers via vercel.json", () => {
-    const vercel = readVercelConfig();
-    const keys =
-      vercel.headers?.[0]?.headers?.map(
-        (header: { key: string }) => header.key,
-      ) ?? [];
+  it("declares the security headers in public/_headers, for every path", () => {
+    const blocks = readHeaders();
+    expect(blocks[0]?.source).toBe("/*");
+    const keys = blocks[0]!.headers.map(
+      (header: { key: string }) => header.key,
+    );
     for (const key of [
       "X-Content-Type-Options",
       "X-Frame-Options",
@@ -103,6 +104,32 @@ describe("app shell", () => {
     ]) {
       expect(keys, `missing ${key}`).toContain(key);
     }
+  });
+
+  /* Vercel's copy, while Vercel still serves the site (issue 145): the
+     same headers, so neither host can serve a page without the CSP. Delete
+     with vercel.json once the Vercel project is removed. */
+  it("keeps Vercel's mirror of the headers identical until Vercel is removed", () => {
+    const mirror = readMirror();
+    if (mirror) expect(mirror).toEqual(readHeaders());
+  });
+
+  /* Cloudflare Web Analytics, cookieless, for every visitor (owner, 2
+     December 2026): its beacon and where it reports, nothing wider */
+  it("lets Cloudflare's analytics beacon load and report, and nothing else of Cloudflare's", () => {
+    const policy = readPolicy();
+    const directive = (name: string) =>
+      policy
+        .split(";")
+        .map((d: string) => d.trim())
+        .find((d: string) => d.startsWith(name + " ")) ?? "";
+    expect(directive("script-src")).toContain(
+      "https://static.cloudflareinsights.com",
+    );
+    expect(directive("connect-src")).toContain(
+      "https://cloudflareinsights.com",
+    );
+    expect(policy).not.toMatch(/\*\.cloudflareinsights\.com/);
   });
 
   it("has a skip link ahead of the header", () => {
@@ -221,8 +248,9 @@ describe("support messenger", () => {
        one alternation regex, because a missing (^|\.) in that regex silently
        widens the check it exists to narrow.
 
-       Three groups, and each one earned its place in a commit: Google Fonts,
-       the Intercom messenger, and Google Analytics. */
+       Four groups, and each one earned its place in a commit: Google Fonts,
+       the Intercom messenger, Google Analytics, and Cloudflare Web Analytics
+       (cookieless, issue 145). */
     const ALLOWED = [
       "googletagmanager.com",
       "google-analytics.com",
@@ -238,6 +266,7 @@ describe("support messenger", () => {
       "gstatic.com",
       "googleapis.com",
       "formspree.io",
+      "cloudflareinsights.com",
     ];
     const hosts = policyHosts(readPolicy());
     expect(hosts.length).toBeGreaterThan(0);

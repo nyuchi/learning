@@ -59,7 +59,7 @@ same problems as you type with the extensions in `.vscode/extensions.json`.
 ## Keeping the clone light
 
 `npm run clean` (`scripts/clean.mjs`) removes what the build and the tools
-generate (`dist/`, `.astro/`, `.vercel/output/`, `qa-report.json`, the tools' caches), Claude Code worktrees with nothing uncommitted, and local
+generate (`dist/`, `.astro/`, `.vercel/output/`, `.wrangler/`, `qa-report.json`, the tools' caches), Claude Code worktrees with nothing uncommitted, and local
 branches that are done: everything on them is already in `origin/main` or
 `origin/staging` (a squash merge included), or their remote branch was
 deleted after the pull request merged while they held nothing unpushed. It
@@ -79,12 +79,12 @@ of generated paths differs.
 
 The inline scripts (the theme bootstrap in `BaseLayout.astro`, the consent
 check in `Analytics.astro`, and the small modules Astro inlines) are allowed by
-hashes in the Content-Security-Policy in `vercel.json`. Change one and its hash
+hashes in the Content-Security-Policy in `public/_headers`. Change one and its hash
 no longer matches, so:
 
 ```sh
 npm run build
-npm run csp:fix      # rewrite vercel.json with the new hashes
+npm run csp:fix      # rewrite public/_headers with the new hashes
 ```
 
 Then review the diff — a changed hash should correspond to a change you meant
