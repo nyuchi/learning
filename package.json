@@ -50,5 +50,8 @@
     "ws": "^8.23.0",
     "zod": "^4.6.6"
   },
-  "packageManager": "npm@11.12.1"
+  "packageManager": "npm@11.12.1",
+  "engines": {
+    "node": ">=26"
+  }
 }
