@@ -22,7 +22,7 @@ import { toddleExtension } from "../../data/site";
 
 const title = "Privacy policy — Nyuchi Learning";
 const description =
-  "What the Toddle Enhancement Extension and learning.nyuchi.com do with data. In short: nothing the extension reads leaves your browser — it sends only feedback (and Toddle compatibility reports) you choose to send, and it no longer has licences or contacts a licence server; the website asks before it measures anything, and lets you take all, some or none of it.";
+  "What the Toddle Enhancement Extension and learning.nyuchi.com do with data. In short: nothing the extension reads leaves your browser — it sends only feedback (and Toddle compatibility reports) you choose to send, and your email if you sign up for updates, and it no longer has licences or contacts a licence server; the website asks before it measures anything, and lets you take all, some or none of it.";
 ---
 
 <BaseLayout title={title} description={description} canonical="/legal/privacy">
@@ -39,10 +39,11 @@ const description =
       <p class="text-body text-pretty">
         <strong>The short version.</strong> The extension reads Toddle inside your own
         browser, for you at the screen, and sends it nowhere. It is free and open source:
-        there is no account, no licence, no analytics and no tracking. It makes one kind of
-        connection outside Toddle: feedback you write in its menu and choose to send (and
-        Toddle compatibility reports, which go the same way, only when you send them or
-        switch that on). That never includes student data or anything else the extension
+        there is no account, no licence, no analytics and no tracking. It makes two kinds of
+        connection outside Toddle, both only when you choose: feedback you write in its
+        menu and send (and Toddle compatibility reports, which go the same way, only when
+        you send them or switch that on), and your email address if you sign up for
+        updates. That never includes student data or anything else the extension
         reads from Toddle. It no longer contacts our licence server and no longer keeps your
         Toddle account's email address. If you bought a licence before it became free, we
         still hold the record of that purchase, the way any shop does. This website asks before it measures anything and lets you take
@@ -164,6 +165,44 @@ const description =
         feedback form, processed by Formspree, so we can see what Toddle changed and fix the
         feature it affects. Nothing probes Toddle from our servers: every check is made in
         your own session.
+      </li>
+    </ul>
+
+    <h2 id="stay-in-touch" class="font-serif text-h3 text-foreground mt-12 scroll-mt-24">
+      Email updates, if you sign up
+    </h2>
+    <p class="mt-4 text-body text-muted-foreground text-pretty">
+      From version 0.24.0 the extension's welcome page and settings page have an optional
+      <strong class="text-foreground">Stay in touch</strong> form, for news by email.
+    </p>
+    <ul
+      class="mt-4 space-y-2 text-body text-muted-foreground list-disc list-outside pl-5 marker:text-foreground/40"
+    >
+      <li>
+        <strong class="text-foreground">When.</strong> Only when you type your email, choose
+        what you would like, tick the box that says we may email you and press Sign up.
+        Nothing is sent otherwise, and the extension never shares who you are on its own.
+      </li>
+      <li>
+        <strong class="text-foreground">What.</strong> Your email address, the updates you
+        chose (Toddle Enhancement Extension updates, Nyuchi Learning news, Nyuchi CampusPass
+        updates), whether you teach or deploy the extension for a school, your consent, and
+        the extension's version number. Nothing from Toddle.
+      </li>
+      <li>
+        <strong class="text-foreground">Where it goes.</strong> To Nyuchi's sign-up form,
+        processed by Formspree, and from there to our mailing list in Resend, which sends the
+        emails.
+      </li>
+      <li>
+        <strong class="text-foreground">Why, and on what basis.</strong> To send you the
+        updates you chose, and nothing else, on the basis of your consent. We do not sell or
+        share the list.
+      </li>
+      <li>
+        <strong class="text-foreground">Stopping.</strong> Every email has an unsubscribe
+        link, and you can also ask us to remove you, and delete your address, by writing to
+        <a class="link" href={`mailto:${legal.privacyEmail}`}>{legal.privacyEmail}</a>.
       </li>
     </ul>
 
