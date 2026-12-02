@@ -332,9 +332,15 @@ describe("the releases page", () => {
       ).toBe(true);
   });
 
-  it("lists 0.16.0 first, and nothing as coming", () => {
-    expect(page.search(/<li id="v\d/)).toBe(page.search(/<li id="v0\.16\.0"/));
-    expect(page).not.toContain("Coming soon to the Chrome Web Store");
+  it("lists 0.22.0 first, as coming (in the stores' review), then 0.18.0 on the store", () => {
+    expect(page.search(/<li id="v\d/)).toBe(page.search(/<li id="v0\.22\.0"/));
+    expect(release("0.22.0")).toContain("Coming soon to the Chrome Web Store");
+    expect(release("0.22.0")).toContain("Free for everyone");
+    expect(release("0.18.0")).toContain("On the Chrome Web Store");
+    expect(release("0.18.0")).toContain('datetime="2026-12-02"');
+    /* the versions that reached no store arrive with 0.22.0 */
+    expect(page).toContain('id="v0.21.0"');
+    expect(page).toContain('id="v0.17.0"');
   });
 
   it("links to no GitHub release and offers no download", () => {
