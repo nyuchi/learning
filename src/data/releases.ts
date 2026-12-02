@@ -109,11 +109,12 @@ export const taggedTestBuilds: readonly string[] = [
 /** Newest first. */
 export const releases: Release[] = [
   {
-    /* Released 2 December 2026; in the Chrome Web Store's and Firefox
-       Add-ons' review. 0.19.0 to 0.21.0 changed only the build tools and
-       never reached the store: they arrive with this release. */
+    /* On the Chrome Web Store 2 December 2026. 0.19.0 to 0.21.0 changed
+       only the build tools and never reached the store: they arrive with
+       this release. */
     version: "0.22.0",
-    status: "coming",
+    status: "store",
+    date: "2026-12-02",
     summary:
       "Free and open source, for every teacher and every school. The student sidebar opens in tabs, a teacher's class lists are a click away, and a whole group can be emailed at once. The extension now wears Nyuchi Learning's own look.",
     sections: [

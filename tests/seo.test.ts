@@ -332,9 +332,10 @@ describe("the releases page", () => {
       ).toBe(true);
   });
 
-  it("lists 0.22.0 first, as coming (in the stores' review), then 0.18.0 on the store", () => {
+  it("lists 0.22.0 first, on the store, then 0.18.0 on the store", () => {
     expect(page.search(/<li id="v\d/)).toBe(page.search(/<li id="v0\.22\.0"/));
-    expect(release("0.22.0")).toContain("Coming soon to the Chrome Web Store");
+    expect(release("0.22.0")).toContain("On the Chrome Web Store");
+    expect(release("0.22.0")).toContain('datetime="2026-12-02"');
     expect(release("0.22.0")).toContain("Free for everyone");
     expect(release("0.18.0")).toContain("On the Chrome Web Store");
     expect(release("0.18.0")).toContain('datetime="2026-12-02"');
