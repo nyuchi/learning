@@ -14,7 +14,7 @@
  * has it. `alsoIds` gives older or test versions an anchor of their own, so
  * a link from any version's menu lands somewhere sensible.
  *
- * Prices are not repeated here; they live in `pricing` (src/data/legal.ts).
+ * There are no prices: the extension is free and open source (Apache-2.0).
  */
 
 /** coming: not yet on the store; store: on the Chrome Web Store; early: before it. */

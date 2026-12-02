@@ -11,7 +11,7 @@
  * document for their own products; they set them, and they can change them.
  */
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { extensionVersions, legal, licenceSync, updatedLabel } from "../../data/legal";
+import { extensionVersions, legal, updatedLabel } from "../../data/legal";
 import { CONSENT_KEY } from "../../data/consent";
 import { analytics, toddleExtension } from "../../data/site";
 
@@ -194,10 +194,7 @@ const rows = [
     </h2>
     <p class="mt-4 text-body text-muted-foreground text-pretty">
       The {toddleExtension.name} sets no cookies and contains no analytics. In Chrome's
-      storage for the extension, on your own device, it keeps your switch settings, your
-      licence key if you have one (a school's, set through Chrome policy, is read from the
-      policy instead), the result of its last check for cancelled keys, the email address of
-      the Toddle account last seen signed in, so it can check who a licence is for, and its
+      storage for the extension, on your own device, it keeps your switch settings and its
       Toddle compatibility record, masked, with your choice about sending reports. On
       Toddle's own site it keeps three small values in the browser's storage:
       <code>tee-blur-flags</code> (<code
@@ -207,7 +204,8 @@ const rows = [
       home page filter; and <code>tee-academic-year</code>, the number of the academic year
       Toddle is showing. None of it is about a student, and the extension sends none of it
       anywhere, except that a Toddle compatibility report, when you send one or have
-      switched that on, is made from the masked compatibility record. {licenceSync.short}
+      switched that on, is made from the masked compatibility record. It keeps no licence
+      key and no email address: there are no licences any more.
       Uninstalling the extension deletes its own storage on that computer; the three values on Toddle's site
       stay until you clear the browser's data for Toddle's site. The
       <a class="link" href="/legal/data">data handling</a> and

@@ -1,0 +1,85 @@
+---
+/**
+ * Support the project. The extension is free and open source (Apache-2.0,
+ * owner's decision of 2 December 2026): every feature is free for everyone,
+ * with no licences, no keys and nothing to buy. This replaces the old price
+ * cards with the three things a teacher or a school can do instead: install
+ * it, read the code, and, if they want to, chip in. No prices, and nothing
+ * here is unlocked by paying. The links come from `toddleExtension` in
+ * src/data/site.ts and nowhere else.
+ */
+import Icon from "@bundu/ui/Icon.astro";
+import type { IconName } from "@bundu/ui/Icon.astro";
+import { openSource, refunds } from "../data/legal";
+import { toddleExtension } from "../data/site";
+
+const install = toddleExtension.webStore ?? toddleExtension.enquiry;
+
+const cards: {
+  icon: IconName;
+  title: string;
+  body: string;
+  cta: string;
+  href: string;
+  featured: boolean;
+}[] = [
+  {
+    icon: "check",
+    title: "Free for everyone",
+    body: "Every feature, for every teacher and every school: the per-criterion columns, the exports, the student sidebar, the flag switch, all of it. No licence, no key, no account.",
+    cta: toddleExtension.webStore ? "Add to Chrome" : "Talk to us",
+    href: install,
+    featured: false,
+  },
+  {
+    icon: "code",
+    title: "Open source",
+    body: `Every line is public, under the ${openSource.licenceName}. Read it, check what it does with your school's data, report an issue, or send a fix.`,
+    cta: "View the source on GitHub",
+    href: toddleExtension.source,
+    featured: true,
+  },
+  {
+    icon: "heart",
+    title: "Chip in, if you like",
+    body: "It is built in Zimbabwe, by Nyuchi Web Services, for teachers everywhere. If it saves you time, a coffee helps keep it going. Entirely optional: it unlocks nothing, because there is nothing to unlock.",
+    cta: "Buy us a coffee",
+    href: toddleExtension.donate,
+    featured: false,
+  },
+];
+---
+
+<div class="grid gap-6 md:grid-cols-3 md:gap-6 lg:gap-8">
+  {
+    cards.map((card) => (
+      <article
+        class:list={[
+          "card relative flex flex-col overflow-hidden p-6 md:p-7 lg:p-8",
+          card.featured && "ring-2 ring-primary",
+        ]}
+      >
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-malachite-container text-malachite-on-container">
+          <Icon name={card.icon} class="h-5 w-5" />
+        </span>
+        <h3 class="mt-4 font-serif text-h4 text-foreground">{card.title}</h3>
+        <p class="mt-3 flex-1 text-body-sm text-muted-foreground text-pretty">{card.body}</p>
+        <a
+          href={card.href}
+          id={card.href === toddleExtension.source ? "source" : undefined}
+          rel="noopener noreferrer"
+          class:list={[card.featured ? "btn-primary" : "btn-outline", "mt-6 w-full"]}
+        >
+          {card.cta}
+        </a>
+      </article>
+    ))
+  }
+</div>
+<p class="mx-auto mt-6 max-w-2xl text-center text-caption text-muted-foreground text-pretty">
+  Found a bug, or have an idea?
+  <a href={toddleExtension.issues} rel="noopener noreferrer" class="link">Open an issue on GitHub</a>,
+  or use the Send feedback form in the extension's menu. Bought a licence before it became
+  free? {refunds.rule}
+  <a href={`mailto:${toddleExtension.supportEmail}`} class="link">{toddleExtension.supportEmail}</a>.
+</p>

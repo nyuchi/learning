@@ -12,9 +12,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import {
   dataProtection,
   extensionDataFacts,
-  extensionVersions,
   legal,
-  licenceSync,
+  licencesRemoved,
   security,
   updatedLabel,
 } from "../../data/legal";
@@ -23,7 +22,7 @@ import { toddleExtension } from "../../data/site";
 
 const title = "Privacy policy — Nyuchi Learning";
 const description =
-  "What the Toddle Enhancement Extension and learning.nyuchi.com do with data. In short: nothing the extension reads leaves your browser — it sends only feedback (and Toddle compatibility reports) you choose to send, a daily check for cancelled keys that carries no data while there is a licence, and a licence email's one-time link when you use it; the website asks before it measures anything, and lets you take all, some or none of it.";
+  "What the Toddle Enhancement Extension and learning.nyuchi.com do with data. In short: nothing the extension reads leaves your browser — it sends only feedback (and Toddle compatibility reports) you choose to send, and it no longer has licences or contacts a licence server; the website asks before it measures anything, and lets you take all, some or none of it.";
 ---
 
 <BaseLayout title={title} description={description} canonical="/legal/privacy">
@@ -39,16 +38,14 @@ const description =
     <div class="mt-10 ubuntu-quote">
       <p class="text-body text-pretty">
         <strong>The short version.</strong> The extension reads Toddle inside your own
-        browser, for you at the screen, and sends it nowhere. There is no account, no
-        analytics and no tracking, and your licence key is checked on your own machine. The
-        extension makes only three connections outside Toddle: feedback you write in its menu
-        and choose to send (and Toddle compatibility reports, which go the same way, only
-        when you send them or switch that on); while there is a licence, a once-a-day
-        download of a signed list of cancelled keys that sends nothing about you; and, when
-        you use the one-time link from your licence email, one request that exchanges it for
-        your key. None of them ever includes student data or anything else the extension
-        reads from Toddle. {licenceSync.short} We do hold your email address if you bought something, the
-        way any shop does. This website asks before it measures anything and lets you take
+        browser, for you at the screen, and sends it nowhere. It is free and open source:
+        there is no account, no licence, no analytics and no tracking. It makes one kind of
+        connection outside Toddle: feedback you write in its menu and choose to send (and
+        Toddle compatibility reports, which go the same way, only when you send them or
+        switch that on). That never includes student data or anything else the extension
+        reads from Toddle. It no longer contacts our licence server and no longer keeps your
+        Toddle account's email address. If you bought a licence before it became free, we
+        still hold the record of that purchase, the way any shop does. This website asks before it measures anything and lets you take
         all, some or none of it; the extension measures nothing at all, and never will.
       </p>
     </div>
@@ -86,10 +83,9 @@ const description =
       The extension's feedback form
     </h2>
     <p class="mt-4 text-body text-muted-foreground text-pretty">
-      This is one of the extension's three connections outside Toddle (the others are the
-      <a class="link" href="#revocation-check">daily check for cancelled keys</a> and
-      <a class="link" href="#claim-link">adding your licence from a claim link</a>), and it
-      only happens when you make it happen. Since version 0.8.1 the extension's toolbar menu has a
+      This is the extension's one connection outside Toddle (see
+      <a class="link" href="#licences">no licences, no licence server</a>), and it only
+      happens when you make it happen. Since version 0.8.1 the extension's toolbar menu has a
       <strong class="text-foreground">Send feedback</strong> form.
     </p>
     <ul
@@ -107,8 +103,7 @@ const description =
       </li>
       <li>
         <strong class="text-foreground">What it never includes.</strong> Nothing from
-        Toddle: no student data, no page address, no class or school details, and not your
-        licence key. Please leave student names out of what you type, too.
+        Toddle: no student data, no page address, and no class or school details. Please leave student names out of what you type, too.
       </li>
       <li>
         <strong class="text-foreground">Where it goes.</strong> To Nyuchi's feedback form,
@@ -135,7 +130,7 @@ const description =
     </h3>
     <p class="mt-4 text-body text-muted-foreground text-pretty">
       Since version 0.12.0 the extension checks, in your own Toddle tab as you use it, that
-      each feature still finds what it relies on in Toddle's page, and the licence page's
+      each feature still finds what it relies on in Toddle's page, and the extension's
       <strong class="text-foreground">Toddle compatibility</strong> card shows the result.
       A report of what changed goes to us through the same feedback form, and only this
       way:
@@ -145,7 +140,7 @@ const description =
     >
       <li>
         <strong class="text-foreground">When.</strong> Only when you press
-        <strong class="text-foreground">Send report</strong> on the licence page, or, if you
+        <strong class="text-foreground">Send report</strong>, or, if you
         switch on <strong class="text-foreground">Automatically send compatibility
         reports</strong> (off unless you switch it on), by itself when something changes, at
         most once an hour. It is never sent from a Toddle page or by the background worker.
@@ -161,8 +156,8 @@ const description =
       </li>
       <li>
         <strong class="text-foreground">What it never includes.</strong> Student data: no
-        names, emails, marks, comments, ids or free text. No account, no school, no licence,
-        and no email address.
+        names, emails, marks, comments, ids or free text. No account, no school and no
+        email address.
       </li>
       <li>
         <strong class="text-foreground">Where it goes, and why.</strong> To the same
@@ -172,89 +167,37 @@ const description =
       </li>
     </ul>
 
-    <h2 id="revocation-check" class="font-serif text-h3 text-foreground mt-12 scroll-mt-24">
-      The daily check for cancelled keys
+    <h2 id="licences" class="font-serif text-h3 text-foreground mt-12 scroll-mt-24">
+      No licences, no licence server
     </h2>
     <p class="mt-4 text-body text-muted-foreground text-pretty">
-      The extension's second connection outside Toddle, from version 0.8.2.
+      The extension is free and open source, under the Apache License 2.0, and every
+      feature is free for everyone. So it has no licence keys, no licence check and no
+      claim links, and it never contacts our licence server at
+      <code>licenses.nyuchi.com</code>. Two connections described here before are gone:
     </p>
     <ul
       class="mt-4 space-y-2 text-body text-muted-foreground list-disc list-outside pl-5 marker:text-foreground/40"
     >
-      <li>
-        <strong class="text-foreground">When.</strong> At most once a day, and only while
-        there is a licence key: one you entered, or your school's, set through Chrome policy.
-        A key just entered is checked within 5 minutes. Without a licence it never happens.
+      <li id="revocation-check" class="scroll-mt-24">
+        <strong class="text-foreground">The daily check for cancelled keys.</strong> While
+        there was a licence key, earlier versions downloaded a signed list of cancelled keys
+        from <code class="break-all">https://licenses.nyuchi.com/v1/revocations</code> once
+        a day. That request is no longer made.
       </li>
-      <li>
-        <strong class="text-foreground">What is sent.</strong> One plain request to
-        <code class="break-all">https://licenses.nyuchi.com/v1/revocations</code>, from the extension's
-        background worker (versions before {extensionVersions.changedIn} asked
-        <code>licences.nyuchi.dev</code>, the same server). It carries no licence key, no identifiers, no cookies and no
-        Toddle data.
-      </li>
-      <li>
-        <strong class="text-foreground">What comes back.</strong> A list, signed by Nyuchi,
-        of the fingerprints (SHA-256 hashes) of cancelled keys. The extension checks its own
-        key against the list on your machine, and keeps only the result.
-      </li>
-      <li>
-        <strong class="text-foreground">Who sees what.</strong> Cloudflare, which runs the
-        server, sees your IP address, as with any web request. Nyuchi does not log it.
-      </li>
-      <li>
-        <strong class="text-foreground">If it fails.</strong> The last result stands, so a
-        network outage never switches a licence off.
-      </li>
-    </ul>
-
-    <h2 id="claim-link" class="font-serif text-h3 text-foreground mt-12 scroll-mt-24">
-      Adding your licence from a claim link
-    </h2>
-    <p class="mt-4 text-body text-muted-foreground text-pretty">
-      The extension's third connection outside Toddle, from version 0.12.0. Your licence
-      email carries a one-time link, never the key.
-    </p>
-    <ul
-      class="mt-4 space-y-2 text-body text-muted-foreground list-disc list-outside pl-5 marker:text-foreground/40"
-    >
-      <li>
-        <strong class="text-foreground">When.</strong> Only when you open that link in
-        Chrome and click <strong class="text-foreground">Add it to Chrome</strong> on our
-        licence claim page, or paste the link into the extension's licence page.
-      </li>
-      <li>
-        <strong class="text-foreground">Who can hand it over.</strong> Only that page,
-        <code class="break-all">https://licenses.nyuchi.com/claim</code>. It is the one page
-        the extension lets message it, and no other website or extension can. The extension
-        checks where the message came from and that the link's code has exactly the right
-        shape, and all it does with it is open its own licence page.
-      </li>
-      <li>
-        <strong class="text-foreground">What is sent.</strong> The licence page sends the
-        link's code, and nothing else (no email, no cookies, no other key, no Toddle data), in
-        one request to
-        <code class="break-all">https://licenses.nyuchi.com/v1/claims/redeem</code>.
-      </li>
-      <li>
-        <strong class="text-foreground">What comes back.</strong> Your licence key, once. It
-        is checked and stored on your machine exactly as a typed key is, and then follows your
-        Chrome account like one.
-      </li>
-      <li>
-        <strong class="text-foreground">How long the link works.</strong> Once, for 72
-        hours. Our licence server keeps only a fingerprint (hash) of the link's code. Keys
-        from earlier emails can still be pasted.
-      </li>
-      <li>
-        <strong class="text-foreground">Who sees what.</strong> Cloudflare, which runs the
-        server, sees your IP address, as with any web request.
+      <li id="claim-link" class="scroll-mt-24">
+        <strong class="text-foreground">Adding a licence from a claim link.</strong> Earlier
+        versions exchanged the one-time link from a licence email for a key at
+        <code class="break-all">https://licenses.nyuchi.com/v1/claims/redeem</code>, and let
+        our licence claim page send that link to the extension. The extension no longer
+        accepts messages from that page or makes that request.
       </li>
     </ul>
     <p class="mt-4 text-body text-muted-foreground text-pretty">
-      A school's organisation licence does not come this way. Its IT sets it as Chrome
-      policy for the extension, the extension reads it from that policy, and a teacher never
-      sees or pastes it; an organisation key typed into the extension is refused.
+      It also no longer reads or keeps the email address of the Toddle account signed in,
+      which earlier versions kept only to check who a licence was for.
+      {licencesRemoved.cleanup} A school licence set through Chrome policy is no longer
+      used, and the school's IT can remove that policy.
     </p>
 
     <h2 id="firefox" class="font-serif text-h3 text-foreground mt-12 scroll-mt-24">
@@ -271,20 +214,12 @@ const description =
       class="mt-4 space-y-2 text-body text-muted-foreground list-disc list-outside pl-5 marker:text-foreground/40"
     >
       <li>
-        <strong class="text-foreground">Claim links.</strong> The licence claim page cannot
-        hand a link to the extension in Firefox, so you paste the link from your licence
-        email into the extension's licence page. The request it makes is the same one,
-        carrying the link's code and nothing else.
+        <strong class="text-foreground">Storage.</strong> Where this page says Chrome's
+        storage, in Firefox it is Firefox's storage for the extension.
       </li>
       <li>
-        <strong class="text-foreground">Storage and sync.</strong> Where this page says
-        Chrome's storage, in Firefox it is Firefox's storage for the extension. If you use
-        Firefox Sync, Firefox may carry your licence key to your other computers through
-        your own Firefox account; the extension never sends it anywhere.
-      </li>
-      <li>
-        <strong class="text-foreground">Schools.</strong> A school's IT sets the licence and
-        the modules for every teacher through Firefox enterprise policy
+        <strong class="text-foreground">Schools.</strong> A school's IT sets the modules for
+        every teacher through Firefox enterprise policy
         (<code>policies.json</code>) instead of Chrome policy. The extension reads it on the
         computer, and nothing about it is sent anywhere.
       </li>
@@ -321,9 +256,8 @@ const description =
       already loaded from Toddle, renders it differently on that same screen, and
       transmits none of it. Feedback a teacher chooses to send from the extension's menu
       carries only what they typed, never anything from Toddle; a Toddle compatibility
-      report carries only the masked structure of Toddle's page, never student data; the
-      daily licence check sends nothing at all; and redeeming a claim link sends only the
-      link's code. Your school remains the controller of its data, and Toddle
+      report carries only the masked structure of Toddle's page, never student data; and
+      there is no licence check at all. Your school remains the controller of its data, and Toddle
       remains its processor, exactly as before the extension was installed.
     </p>
     <p class="mt-4 text-body text-muted-foreground text-pretty">
@@ -344,8 +278,8 @@ const description =
       what you type —
       the topic, your message, your email address if you give one, and the page you came
       from — is sent through Formspree, a form service, and recorded as an issue in
-      {legal.shortEntity}'s private GitHub repository for the extension, where only our
-      team can see it. We use it to reply to you and to decide what to build; we do not
+      a private GitHub repository of {legal.shortEntity}'s, where only our team can see
+      it. We use it to reply to you and to decide what to build; we do not
       add you to a mailing list or share it. Feedback is kept only as long as we need it to
       act on it; ask us at
       <a class="link" href={`mailto:${legal.privacyEmail}`}>{legal.privacyEmail}</a> and
@@ -411,9 +345,8 @@ const description =
       <strong class="text-foreground"
         >None of that is true of the extension.</strong
       > It contains no analytics, and nothing it reads leaves your browser; its only outside
-      connections are the feedback form, when you press Send (and compatibility reports, the
-      same way), the daily licence check, and redeeming a claim link, all described
-      above. This is the website measuring
+      connection is the feedback form, when you press Send (and compatibility reports, the
+      same way), described above. This is the website measuring
       the website. If the distinction matters to you — and for anyone assessing the
       software for a school, it is the part that matters — the extension section above is
       the one to read.
@@ -434,40 +367,49 @@ const description =
       nothing.
     </p>
 
-    <h2 class="font-serif text-h3 text-foreground mt-12">If you buy a licence</h2>
+    <h2 id="purchases" class="font-serif text-h3 text-foreground mt-12 scroll-mt-24">
+      If you bought a licence, or support the project
+    </h2>
     <p class="mt-4 text-body text-muted-foreground text-pretty">
-      This is the one place we hold personal data about you, and it is worth being exact
-      about it, because it is easy to confuse with what the extension does.
+      Licences are no longer sold. If you bought one before the extension became free,
+      this is where we hold personal data about you, and it is worth being exact about it,
+      because it is easy to confuse with what the extension does.
     </p>
     <ul
       class="mt-4 space-y-2 text-body text-muted-foreground list-disc list-outside pl-5 marker:text-foreground/40"
     >
       <li>
-        <strong class="text-foreground">We hold your email address and your order.</strong>
-        We need them to issue your licence, to let you renew, and to give you an invoice.
+        <strong class="text-foreground">We keep the record of your purchase.</strong> Your
+        email address and what you bought, with the other details listed on the
+        <a class="link" href="/legal/data">data handling</a> page. We keep them for our
+        accounts and to refund you if you ask; we no longer use them to issue or renew
+        anything.
       </li>
       <li>
-        <strong class="text-foreground">Your payment goes to Buy Me a Coffee, not to us.</strong>
-        It processes the order, with Stripe handling the card, and passes us your email
-        address and what you bought so we can issue your licence. We never see your card
-        details.
+        <strong class="text-foreground">Refunds are on request.</strong> Email
+        <a class="link" href={`mailto:${legal.supportEmail}`}>{legal.supportEmail}</a>, from
+        the address you bought with if you can.
       </li>
       <li>
-        <strong class="text-foreground">Your key contains your email.</strong> A key may also
-        name who it is for: your email address, or for an organisation licence the school's
-        email domain. Where it does, the extension compares that with the Toddle account
-        signed in, inside your browser only. The key is stored in your own browser (or, for
-        a school, read from its Chrome policy) and checked there — the extension does not
-        send it to us or to anyone else, not even in the daily check for cancelled keys.
+        <strong class="text-foreground">Your key is gone from your browser.</strong>
+        {licencesRemoved.cleanup}
+      </li>
+      <li>
+        <strong class="text-foreground">If you buy us a coffee.</strong> Supporting the
+        project is optional and goes through Buy Me a Coffee, which processes the payment
+        under its own privacy policy, with Stripe handling the card, and shows us what it
+        shows any creator about a supporter. We never see your card details, we use what it
+        shows us only to thank you and for our accounts, and it unlocks nothing in the
+        extension.
       </li>
       <li>
         <strong class="text-foreground">We do not market to you off the back of it.</strong>
-        Buying a licence does not put you on a mailing list.
+        A purchase or a coffee does not put you on a mailing list.
       </li>
     </ul>
     <p class="mt-4 text-body text-muted-foreground text-pretty">
-      We keep order records for as long as tax law requires us to, and no longer for any
-      other purpose.
+      We keep these records for as long as tax and accounting law requires us to, and no
+      longer for any other purpose.
     </p>
 
     <h2 class="font-serif text-h3 text-foreground mt-12">Email</h2>
@@ -483,7 +425,7 @@ const description =
       Who is responsible, and on what basis
     </h2>
     <p class="mt-4 text-body text-muted-foreground text-pretty">
-      For the personal data Nyuchi holds — licence purchases, feedback, support
+      For the personal data Nyuchi holds — past licence purchases, coffees bought through Buy Me a Coffee, feedback, support
       conversations and this website's analytics — {legal.entity} is the data controller,
       under {legal.country}'s {dataProtection.home.law} and under the EU and UK GDPR. Our
       legal basis for each use is:
@@ -497,8 +439,9 @@ const description =
         6(1)(a));
       </li>
       <li>
-        <strong class="text-foreground">the contract with you</strong> to issue, deliver and
-        support a licence you buy (Article 6(1)(b)), and
+        <strong class="text-foreground">the contract with you</strong> to deal with a
+        licence you bought before the extension became free, including a refund (Article
+        6(1)(b)), and
         <strong class="text-foreground">the law</strong> for the records a business must
         keep (Article 6(1)(c));
       </li>

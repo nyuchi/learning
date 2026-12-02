@@ -159,9 +159,10 @@ export const MINERALS = [
 /**
  * The Toddle Enhancement Extension, described once.
  *
- * The source repository is private, so nothing here links to GitHub — a
- * private repo returns 404 to the public, and a dead "Download" is worse than
- * an honest "not yet".
+ * Free and open source, under Apache-2.0 (owner, 2 December 2026). `source`
+ * is its public repository, and the only GitHub link tests/links.test.ts
+ * allows on the extension's pages. It is for reading the code, reporting an
+ * issue and contributing, never a download: installs come from the stores.
  *
  * `webStore` is the single switch: the Chrome Web Store listing. With it set,
  * every call to action is "Add to Chrome". (Set it back to null and the pages
@@ -205,8 +206,16 @@ export const toddleExtension = {
   /** The Chrome Web Store's update URL, for force-install policies set
       outside the Google Admin console. */
   storeUpdateUrl: "https://clients2.google.com/service/update2/crx",
-  /** The licence server's host, which a school's network should allow. */
-  licenceHost: "licenses.nyuchi.com",
+  /** The public source repository (Apache-2.0). */
+  source: "https://github.com/nyuchi/toddle-enhancement-extension",
+  /** The LICENSE file in it. */
+  sourceLicence:
+    "https://github.com/nyuchi/toddle-enhancement-extension/blob/main/LICENSE",
+  /** Where to report an issue. */
+  issues: "https://github.com/nyuchi/toddle-enhancement-extension/issues",
+  /** An optional way to support the project: Buy Me a Coffee, the page
+      licences used to be sold from. Nothing is unlocked by it. */
+  donate: "https://buymeacoffee.com/bryany",
 } as const;
 
 /** The browsers it runs in, in words, for every page that says so. */
@@ -224,8 +233,7 @@ export const browsersLine = toddleExtension.firefoxStore
  * repository does not say. In particular there is no app store link and no
  * school price here, because the repository has neither; add them when they
  * exist. The source link lives on the page itself (src/pages/mukoko-lingo.astro):
- * tests/links.test.ts keeps GitHub links out of this file, because the
- * extension's repository is private.
+ * tests/links.test.ts allows only the extension's own repository in this file.
  *
  * Positioning (owner, 2026-10-15): Nyuchi Learning leads with organisations,
  * business (B2B) and government (B2G) as well as schools, so the page and

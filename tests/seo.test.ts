@@ -352,27 +352,42 @@ describe("the releases page", () => {
   });
 });
 
-describe("prices", () => {
-  /* The organisation licence is US$149.99 a year, confirmed by the founder.
-     Any other figure for it anywhere on the site is a mistake. The one other
-     figure allowed is the upgrade code's discount, "US$7 off" (`upgrade` in
-     src/data/legal.ts). */
-  it("states the organisation price as US$149.99 everywhere", () => {
+describe("free and open source", () => {
+  /* Since 2 December 2026 the extension is free and open source
+     (Apache-2.0): no licence is sold, so no built page that describes it may
+     name a price, and none may still call it proprietary. */
+  it("names no price for the extension anywhere", () => {
+    for (const file of [
+      "index.html",
+      "toddle-enhancement-extension/index.html",
+      "legal/terms/index.html",
+      "llms.txt",
+    ]) {
+      const text = built(file);
+      expect(text, file).not.toMatch(/US\$\s?\d/);
+      expect(text, file).not.toContain("BXXF20VA");
+    }
+  });
+
+  it("says it is open source, under Apache-2.0, with the source linked", () => {
     for (const file of [
       "toddle-enhancement-extension/index.html",
       "legal/terms/index.html",
       "llms.txt",
     ]) {
       const text = built(file);
-      expect(text, file).toContain("US$149.99");
-      expect(text, file).not.toMatch(/US\$\s?(?!149\.99\b|5\b|7 off\b)\d/);
+      expect(text, file).toContain("Apache License 2.0");
+      expect(text, file).toContain(
+        "https://github.com/nyuchi/toddle-enhancement-extension",
+      );
+      expect(text, file).not.toMatch(/not open source|proprietary/i);
     }
   });
 
-  it("shows individual licence holders the upgrade to the school's licence", () => {
-    const page = built("toddle-enhancement-extension/index.html");
-    expect(page).toContain("BXXF20VA");
-    expect(page).toContain("US$7 off the organisation licence");
+  it("describes no licence server connection in the privacy policy", () => {
+    const privacy = built("legal/privacy/index.html");
+    expect(privacy).toContain("No licences, no licence server");
+    expect(privacy).not.toMatch(/three connections|second connection/);
   });
 });
 
