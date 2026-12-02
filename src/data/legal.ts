@@ -79,9 +79,11 @@ export const updatedLabel = new Date(
  * (0.9.0, …) is released from the extension's `main` branch and published to
  * the store. Teachers get minors.
  *
- * `current` is what teachers have from the Chrome Web Store: 0.22.0
- * (2 December 2026), free and open source, with the sidebar's tabs and
- * class lists; 0.18.0 before it (also 2 December 2026); 0.16.0
+ * `current` is what teachers have from the Chrome Web Store: 0.25.0
+ * (2 December 2026: tab icons, one icon-button standard, the gradebook's
+ * toggles and export), after 0.23.0 the same day (the week's timetable,
+ * finer switches, the settings page); 0.22.0 (2 December 2026), free and
+ * open source, with the sidebar's tabs and class lists; 0.18.0 before it (also 2 December 2026); 0.16.0
  * (published 3 November 2026), which makes every feature a module a
  * teacher or a school can switch on or off. 0.15.0 before it (2 November
  * 2026) lined expanded gradebook columns up with their labels. 0.14.0
@@ -99,7 +101,7 @@ export const updatedLabel = new Date(
  * and renamed the flags storage key: "versions before `changedIn`" asked the
  * old host and used the old key. It stays 0.9.0 when `current` moves.
  * The free, open-source release (no licences, no licence server) is
- * 0.22.0, on the store since 2 December 2026: `current`.
+ * 0.22.0, on the store since 2 December 2026; `current` is 0.25.0.
  * There is no `next` while no minor is reviewed and waiting for the
  * store. When one is, add `next` here, say "from version <next>" and what
  * `current` does wherever the two differ, so each claim stays true on both
@@ -107,7 +109,7 @@ export const updatedLabel = new Date(
  * wording again.
  */
 export const extensionVersions = {
-  current: "0.22.0",
+  current: "0.25.0",
   previous: "0.8.2",
   /** The release that moved the licence host and renamed the flags key. */
   changedIn: "0.9.0",
