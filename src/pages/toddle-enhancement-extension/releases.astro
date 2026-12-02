@@ -2,10 +2,11 @@
 /**
  * Releases — what changed in each version of the Toddle Enhancement Extension.
  *
- * The public home of the extension's release notes. The extension's source
- * repository is private and its GitHub releases are internal test builds, so
- * this page has no downloads and no GitHub links: teachers install and update
- * from the Chrome Web Store. The extension's toolbar menu links here, to
+ * The public home of the extension's release notes. Teachers install and
+ * update from the Chrome Web Store or Firefox Add-ons; the repository is
+ * public (Apache-2.0), so each release also links to its own page on GitHub,
+ * with its source and packages, for IT teams who check or build it
+ * themselves. The extension's toolbar menu links here, to
  * `#v<its version>`, so every version keeps an element with that id.
  *
  * The notes live in src/data/releases.ts; adding a release is one edit there.
@@ -75,9 +76,10 @@ const statusClass = {
     <h1 class="font-serif text-h1 text-foreground text-balance">Releases</h1>
     <p class="mt-4 text-body text-muted-foreground text-pretty">
       What changed in each version, newest first. You install and update the extension
-      from the Chrome Web Store, and Chrome keeps it up to date on its own: there is
-      nothing to download here. To see which version you have, open the extension's menu
-      from Chrome's toolbar.
+      from the Chrome Web Store or Firefox Add-ons, and your browser keeps it up to date
+      on its own. To see which version you have, open the extension's menu from the
+      toolbar. Each release is also on GitHub, with its source code, for IT teams who want
+      to check or build it themselves.
     </p>
     <div class="mt-6 flex flex-wrap gap-3">
       <a href={storeCta.href} rel="noopener noreferrer" class="btn-primary"
@@ -85,6 +87,9 @@ const statusClass = {
       >
       <a href={toddleExtension.help} rel="noopener noreferrer" class="btn-outline"
         >How to use it</a
+      >
+      <a href={toddleExtension.releases} rel="noopener noreferrer" class="btn-outline"
+        >Releases on GitHub</a
       >
     </div>
 
@@ -120,6 +125,14 @@ const statusClass = {
                     <time datetime={release.date}>{releaseDate(release.date)}</time>
                   </span>
                 )}
+                <a
+                  href={`${toddleExtension.releases}/tag/v${release.version}`}
+                  rel="noopener noreferrer"
+                  class="link text-caption"
+                  aria-label={`Version ${release.version} on GitHub`}
+                >
+                  On GitHub
+                </a>
               </p>
               <h2
                 id={`h-v${release.version}`}

@@ -67,8 +67,9 @@ describe("the extension page", () => {
   const sources = [siteData, home, extensionPage].join("\n");
 
   /* The extension is open source (Apache-2.0) and its repository is public,
-     so its own repository is the one GitHub link allowed here. Any other
-     (another repository, a release, a download) is a mistake. */
+     so its own repository (its code, issues, licence and releases page) is
+     the one GitHub link allowed here. Any other (another repository, a
+     download) is a mistake. */
   it("links to GitHub only for the extension's own public repository", () => {
     const repo = "https://github.com/nyuchi/toddle-enhancement-extension";
     const links = [
@@ -79,6 +80,7 @@ describe("the extension page", () => {
       (link) =>
         link !== repo &&
         link !== `${repo}/issues` &&
+        link !== `${repo}/releases` &&
         link !== `${repo}/blob/main/LICENSE`,
     );
     expect(others, `remove these: ${others.join(", ")}`).toEqual([]);

@@ -103,6 +103,11 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
         label: "Extension releases",
         href: "/toddle-enhancement-extension/releases",
       },
+      {
+        label: "Extension source on GitHub",
+        href: "https://github.com/nyuchi/toddle-enhancement-extension",
+        external: true,
+      },
       { label: "Mukoko Lingo", href: "/mukoko-lingo" },
       { label: "Send feedback", href: "/feedback" },
       { label: "Get in touch", href: "mailto:support@nyuchi.com" },
@@ -213,6 +218,10 @@ export const toddleExtension = {
     "https://github.com/nyuchi/toddle-enhancement-extension/blob/main/LICENSE",
   /** Where to report an issue. */
   issues: "https://github.com/nyuchi/toddle-enhancement-extension/issues",
+  /** Every release on GitHub: its notes, its source and its packages, for
+      IT teams who check or build it themselves. Teachers install from the
+      stores. A version's own page is `${releases}/tag/v<version>`. */
+  releases: "https://github.com/nyuchi/toddle-enhancement-extension/releases",
   /** An optional way to support the project: Buy Me a Coffee, the page
       licences used to be sold from. Nothing is unlocked by it. */
   donate: "https://buymeacoffee.com/bryany",

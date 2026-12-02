@@ -344,8 +344,18 @@ describe("the releases page", () => {
     expect(page).toContain('id="v0.17.0"');
   });
 
-  it("links to no GitHub release and offers no download", () => {
-    expect(page).not.toMatch(/github\.com/i);
+  it("links each release to its own page on GitHub, and offers no file to download", () => {
+    expect(release("0.22.0")).toContain(
+      'href="https://github.com/nyuchi/toddle-enhancement-extension/releases/tag/v0.22.0"',
+    );
+    expect(page).toContain(
+      'href="https://github.com/nyuchi/toddle-enhancement-extension/releases"',
+    );
+    /* GitHub links go to the extension's own repository only */
+    for (const m of page.matchAll(/https:\/\/github\.com\/[^"'\s]+/g))
+      expect(m[0]).toMatch(
+        /^https:\/\/github\.com\/nyuchi\/toddle-enhancement-extension(\/|$)/,
+      );
     expect(page).not.toMatch(/\.zip\b|\.crx\b/i);
   });
 
