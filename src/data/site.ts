@@ -29,6 +29,17 @@ export const analytics = {
   cookieless: false,
 } as const;
 
+/**
+ * Cloudflare Web Analytics (issue 149): cookieless, for every visitor, with
+ * nothing stored on the device. The zone's auto-install does not reach this
+ * site's pages, so the layout loads the beacon itself. The token is public by
+ * design: it ships in every page that uses the beacon.
+ */
+export const cloudflareAnalytics = {
+  beacon: "https://static.cloudflareinsights.com/beacon.min.js",
+  token: "83198844e80c44048f098d7ab6912a72",
+} as const;
+
 export type NavLink = { label: string; href: string; external?: boolean };
 
 /**

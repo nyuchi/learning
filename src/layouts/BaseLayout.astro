@@ -11,6 +11,7 @@ import MineralStrip from "@bundu/ui/MineralStrip.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SupportWidget from "../components/SupportWidget.astro";
 import Analytics from "../components/Analytics.astro";
+import CloudflareAnalytics from "../components/CloudflareAnalytics.astro";
 import CookieBanner from "../components/CookieBanner.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import { site, type HeaderAction } from "../data/site";
@@ -133,6 +134,7 @@ const schemaGraph = {
     />
 
     <Analytics />
+    <CloudflareAnalytics />
 
     <!--
       Theme bootstrap. This has to run before the first paint or the page
