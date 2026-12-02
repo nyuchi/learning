@@ -13,7 +13,9 @@ community-based platforms. Nyuchi Web Services is its development division.
 - [Toddle Enhancement Extension](https://learning.nyuchi.com/toddle-enhancement-extension):
   Install it from the Chrome Web Store: https://chromewebstore.google.com/detail/ofliokikjmkkdkinbdnadbjjdmkjdjfi (extension ID
   ofliokikjmkkdkinbdnadbjjdmkjdjfi).
-  A Chrome extension for the Toddle gradebook (web.toddleapp.com). It expands
+  A free, open-source Chrome and Firefox extension for the Toddle gradebook
+  (web.toddleapp.com), under the Apache License 2.0; source:
+  https://github.com/nyuchi/toddle-enhancement-extension. It expands
   every assessment tool — standards-based rubrics, criterion rubrics,
   score-based rubrics, single-point rubrics, checklists, scores, comments,
   grade scales, learning goals — into one column per standard, criterion or
@@ -28,13 +30,14 @@ community-based platforms. Nyuchi Web Services is its development division.
   can still show that a student has a flag. A teacher who updated from
   0.8.2, where flags were hidden by default, or who had hidden them, has
   them concealed until they choose to show them.
-  It conceals flags, not names. Free: the flag switch and a "My classes"
-  filter on the Toddle home page. With a licence (US$5 a year for one
-  teacher, US$149.99 a year for a school's email domain): the per-criterion
-  gradebook columns, Excel or CSV export, primary teacher names, the Attendance
-  dashboard's details, and the student sidebar. An individual
-  licence holder is offered the upgrade to their school's licence, with the
-  code BXXF20VA, which takes US$7 off the organisation licence only. The sidebar works anywhere a
+  It conceals flags, not names. Every feature is free for everyone: the
+  flag switch, a "My classes" filter on the Toddle home page, the
+  per-criterion gradebook columns, Excel or CSV export, primary teacher
+  names, the Attendance dashboard's details, and the student sidebar. There
+  are no licences, keys or claim links, and nothing to buy; an optional
+  donation (https://buymeacoffee.com/bryany) unlocks nothing. People who
+  bought a licence before it became free can ask support@nyuchi.com for a
+  refund. The sidebar works anywhere a
   student appears in Toddle (class pages, the Attendance dashboard's Periods,
   Students and Excusals tabs, name links, gradebook student cells), except
   in School setup, Toddle's admin portal, where it steps aside. It shows a
@@ -66,66 +69,41 @@ community-based platforms. Nyuchi Web Services is its development division.
   teacher; it never asks for a password. Nothing it reads leaves the browser
   except back to Toddle; it transmits nothing from Toddle to anyone else: no
   account, no analytics, no tracking. Student photos load from wherever
-  Toddle serves them, as on Toddle's own page. Licence keys are checked
-  offline on the device; a key carries the buyer's email and may name who
-  it is for (the buyer's email, or for an organisation licence the school's
-  email domain), which is compared with the signed-in Toddle account inside
-  the browser only. An organisation licence is one key for the school's
-  email domain: anyone signed in to Toddle with an address at that domain is
-  covered. Since 0.12.0 the school's IT sets it for every teacher as Chrome
-  policy for the extension (Google Admin's Policy for extensions, the
-  Windows registry or a macOS profile); an organisation key cannot be typed
-  or pasted into the extension, and one pasted into an earlier version is
-  removed. Each feature checks, in the teacher's own Toddle tab, that it
-  still finds what it relies on in Toddle's page; the licence page's Toddle
+  Toddle serves them, as on Toddle's own page. Each feature checks, in the teacher's own Toddle tab, that it
+  still finds what it relies on in Toddle's page; the extension's Toddle
   compatibility card says which feature a Toddle change affects, and that
   feature pauses cleanly. The sidebar asks Toddle for a student's
   active flags each time it opens, and keeps them only while it is open. Apart
-  from Toddle, it has three outside connections, none carrying Toddle
-  data. (1) Opt-in feedback: the toolbar menu's "Send feedback" form, which, only when the person presses
+  from Toddle, it has one outside connection, carrying no Toddle data:
+  opt-in feedback, the toolbar menu's "Send feedback" form, which, only when the person presses
   Send, sends what they typed (topic, message, and an email only if they
   enter one) plus the extension's version number to Nyuchi's feedback form,
-  processed by Formspree; no student data, no page address, no licence key.
+  processed by Formspree; no student data and no page address.
   A Toddle compatibility report (what changed in the structure of Toddle's
   page, masked: no names, emails, marks, comments, ids or free text) goes
   through the same form, only when the teacher presses Send report or has
   switched on sending them automatically (off by default).
-  (2) Only while there is a licence key, at most once a day, the background
-  worker makes one plain request to https://licenses.nyuchi.com/v1/revocations
-  (versions before 0.9.0 asked licences.nyuchi.dev, the same server),
-  sending no licence key, no identifiers, no cookies and no Toddle data; it
-  downloads a Nyuchi-signed list of SHA-256 fingerprints of cancelled keys
-  and checks its own key locally. Cloudflare sees the IP address as with any
-  web request; Nyuchi does not log it. If the list cannot be fetched, the
-  last result stands. (3) Licence emails carry a one-time link, never the
-  key (valid once, for 72 hours): only when the teacher opens it and clicks
-  "Add it to Chrome" on https://licenses.nyuchi.com/claim (the one page that
-  may message the extension), or pastes it into the licence page, the
-  licence page sends the link's token and nothing else in one POST to
-  https://licenses.nyuchi.com/v1/claims/redeem, and activates the key that
-  comes back as a typed key is activated. Anything else (an Excel or CSV
+  It has no licences and never contacts Nyuchi's licence server (earlier
+  versions downloaded a daily list of cancelled keys from
+  licenses.nyuchi.com and redeemed licence email links there; the update
+  deletes any licence key, check result and Toddle account email they
+  stored). Anything else (an Excel or CSV
   file, an email or phone link, a
   message in Toddle's own chat) happens only when the teacher does it. The
   welcome page it opens on install is part of the extension and sends
-  nothing. It stores, on the user's own machine, its switch settings, the
-  licence key if there is one (a school's, set by Chrome policy, is read
-  from the policy and not copied), the result of the last check for
-  cancelled keys, the email of the Toddle account last seen signed in (to
-  check who a licence is for), and the masked Toddle compatibility record. The licence key alone is also
-  kept in Chrome's synced storage, so it follows the user's own Chrome
-  account to their other computers (Chrome's sync, not Nyuchi's; the newest
-  key wins, and removing it on one computer removes it on all); the
-  extension never sends the key to Nyuchi. And, in Toddle's own site storage,
+  nothing. It stores, on the user's own machine, its switch settings and
+  the masked Toddle compatibility record; no licence key and no email
+  address. And, in Toddle's own site storage,
   whether flags are concealed, the My classes choice and the academic year
   Toddle is showing. No student data is stored: what it reads stays in
   the tab's memory until the tab is closed or reloaded. Rubric levels and
   descriptors are read from whatever a school has configured in Toddle; none
   are defined in the extension. Every query, stored value and request is
   listed field by field in the extension's data schema, which is checked
-  against its code on every change; schools can ask privacy@nyuchi.com for
-  a copy. Schools deploy it from the Chrome Web Store by extension ID, with
+  against its code on every change; it is in the public repository, or
+  schools can ask privacy@nyuchi.com for a copy. Schools deploy it from the Chrome Web Store by extension ID, with
   a Google Admin console force-install (or Group Policy, Intune or a macOS
-  profile), and set the organisation licence through Chrome policy.
+  profile); there is no licence to set.
   Teachers get each minor release (0.12.0 is the current one, on the Chrome
   Web Store since 29 October 2026: an Excel export beside CSV, claim links
   instead of keys in licence emails, a school's licence by Chrome policy,
@@ -134,13 +112,13 @@ community-based platforms. Nyuchi Web Services is its development division.
   0.9.0. Release
   notes for every version, in plain words:
   https://learning.nyuchi.com/toddle-enhancement-extension/releases
-  (each version at #v<version>, e.g. #v0.9.0). There are no public
-  downloads; install from the Chrome Web Store. The extension is proprietary
-  and not open source: it and its code belong to Nyuchi Web Services, part
-  of Nyuchi Africa (Private) Limited, all rights reserved. A licence grants
-  use, not ownership; its code may not be copied, modified, reused or
-  redistributed, in whole or in part, in another product or service without
-  written permission. Reading the code to check what it does is welcome.
+  (each version at #v<version>, e.g. #v0.9.0). Install it from the Chrome
+  Web Store or Firefox Add-ons. The extension is free and open source: its
+  code is published by Nyuchi Web Services, part of Nyuchi Africa (Private)
+  Limited, under the Apache License 2.0, at
+  https://github.com/nyuchi/toddle-enhancement-extension, where anyone can
+  read it, report an issue or contribute. Support the project:
+  https://learning.nyuchi.com/toddle-enhancement-extension#support
   Terms: https://learning.nyuchi.com/legal/terms#ownership Help:
   https://support.nyuchi.com/en/collections/19764027-how-to-use-the-toddle-enhancement-extension
   Security: https://learning.nyuchi.com/legal/security
@@ -180,41 +158,35 @@ community-based platforms. Nyuchi Web Services is its development division.
 
 ## Legal
 
-All dated 29 October 2026. Operated by Nyuchi Web Services, the development
+All dated 2 December 2026. Operated by Nyuchi Web Services, the development
 division of Nyuchi Africa (Private) Limited, Harare, Zimbabwe.
 
 - [Privacy policy](https://learning.nyuchi.com/legal/privacy): what the
   extension and the site do with data. In short, nothing the extension reads
   leaves the browser; it sends only feedback (and Toddle compatibility
-  reports) a person chooses to send, a data-free daily check for cancelled
-  keys while there is a licence, and a licence email's one-time link when
-  it is used; this website
+  reports) a person chooses to send, and has no licences and no licence
+  server; this website
   loads Google Analytics only after the visitor agrees to it, and sets no
   cookies unless the visitor agrees. Nyuchi Africa (Private) Limited is the controller for the
-  data it holds (purchases, feedback, support, site analytics), under
+  data it holds (past licence purchases, feedback, support, site analytics), under
   Zimbabwe's Cyber and Data Protection Act [Chapter 12:07]; requests to
   privacy@nyuchi.com.
 - [Cookie policy](https://learning.nyuchi.com/legal/cookies): every cookie and
   stored value on the website, what sets it, how long it lasts and which
   consent choice enables it. The extension sets no cookies.
 - [Terms of use and service](https://learning.nyuchi.com/legal/terms): the
-  website's terms of use and the extension's terms of service (who owns the
-  extension and its code, licences, offline keys, refunds, acceptable use,
-  liability, law of Zimbabwe). The extension and its code belong to Nyuchi
-  Web Services, all rights reserved; a licence grants use, not ownership,
-  and its code may not be reused in another product or service without
-  written permission.
-  Refunds: a full refund within 30 days of purchase, for any reason related
-  to the product; ask at support@nyuchi.com or through Buy Me a Coffee. A
-  refunded licence key is cancelled and stops working after the extension's
-  next daily check for cancelled keys.
+  website's terms of use and the extension's terms of service (its
+  Apache-2.0 licence, refunds, acceptable use, liability, law of Zimbabwe).
+  The extension's code is under the Apache License 2.0; this website's own
+  content belongs to Nyuchi Africa (Private) Limited.
+  Refunds: anyone who bought a licence before the extension became free can
+  ask for a refund at support@nyuchi.com.
 - [Data handling](https://learning.nyuchi.com/legal/data): for schools. What
   the extension reads, where it is processed (only in the teacher's browser),
-  what it stores (settings and licence details; no student data), what leaves
-  the browser (requests to Toddle and student photos from Toddle, plus
-  opt-in feedback and compatibility reports, the data-free daily
-  cancelled-keys check, and redeeming a claim link), what Nyuchi
-  holds,
+  what it stores (settings; no licence key, no email, no student data), what
+  leaves the browser (requests to Toddle and student photos from Toddle, plus
+  opt-in feedback and compatibility reports), what Nyuchi holds (past
+  licence purchases among them),
   the services that process it, retention, breach notification, and a data
   processing agreement on request.
 - [Student privacy](https://learning.nyuchi.com/legal/student-privacy): the
@@ -225,10 +197,8 @@ division of Nyuchi Africa (Private) Limited, Harare, Zimbabwe.
 - [Security](https://learning.nyuchi.com/legal/security): the extension's
   security model (runs only on web.toddleapp.com; permissions are storage and
   Toddle only; read-only allowlisted queries; sends only to Toddle except the
-  opt-in feedback form, the daily cancelled-keys check and claim-link
-  redemption; only Nyuchi's licence claim page may message it; licence keys
-  checked offline, never sent to Nyuchi, and synced only through
-  the user's own Chrome account; no student data stored),
+  opt-in feedback form; no outside page may message it; no licences; open
+  source, so anyone can audit it; no student data stored),
   how it is tested (closed-loop tests, adversarial-review regression tests, an
   end-to-end network recorder that fails on any non-Toddle request, every
   release gated on them), two adversarial reviews (1 October 2026: two High,
@@ -271,13 +241,10 @@ and measures nothing unless the visitor presses Accept. The EXTENSION does not
 measure anything at all, with or without consent. The extension contains no analytics, no telemetry and no
 tracking, and nothing it reads leaves the browser it runs in, except back to
 Toddle. Its only outside
-connections are feedback a person writes and chooses to send from its menu
+connection is feedback a person writes and chooses to send from its menu
 (and Toddle compatibility reports, masked and with no student data, sent
-the same way only when a person sends them or switches that on); while
-there is a licence, a daily download of a signed list of cancelled keys
-that sends no data; and, when a person uses the one-time link from a
-licence email, one request carrying only that link's token, which returns
-their key. A question about
+the same way only when a person sends them or switches that on). It has no
+licences and never contacts a licence server. A question about
 whether the Toddle Enhancement Extension is safe for a school to install is a
 question about the extension, and the answer is not affected by what this
 marketing site does. The privacy policy above is the authoritative source for

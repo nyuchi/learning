@@ -5,15 +5,17 @@
  * The page a school's data protection lead reads before approving the
  * extension. Facts only: what flows where, who holds what, and who to ask.
  * The extension's facts come from src/data/legal.ts (shared with the privacy
- * policy); the licence facts from the licence server's schema
- * (nyuchi-licence-server, schema.sql). Nothing here is a legal conclusion.
+ * policy); the past-purchase facts from the licence server's schema
+ * (nyuchi-licence-server, schema.sql). The extension no longer uses the
+ * licence server (it is free and open source since 2 December 2026), but the
+ * records of licences bought before then are still held. Nothing here is a legal conclusion.
  */
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import {
   dataProtection,
   extensionVersions,
   legal,
-  licenceSync,
+  licencesRemoved,
   refunds,
   updatedLabel,
 } from "../../data/legal";
@@ -27,28 +29,22 @@ const privacyMail = `mailto:${legal.privacyEmail}`;
 
 const held = [
   {
-    what: "Licence purchases",
+    what: "Past licence purchases",
     where: "Nyuchi's licence server and its database, on Cloudflare",
     fields:
-      "The email address the key was issued to, and the address that paid if different; the plan; how many were bought; for an organisation licence, the school's email domains, the seat count and the buyer's answer to the order question (the school and roughly how many teachers); Buy Me a Coffee's purchase and item references; a fingerprint (SHA-256 hash) of the key, never the key itself; when it was issued, emailed and refunded, its expiry, and its status.",
+      "Only for people who bought a licence before the extension became free; nothing new is added. The email address the key was issued to, and the address that paid if different; the plan; how many were bought; for an organisation licence, the school's email domains, the seat count and the buyer's answer to the order question (the school and roughly how many teachers); Buy Me a Coffee's purchase and item references; a fingerprint (SHA-256 hash) of the key, never the key itself; when it was issued, emailed and refunded, its expiry, and its status; and, for the one-time links licence emails carried, a fingerprint of each link, never the link itself, with the address it was emailed to, what the server needed to issue that key again, and when it was made, expired and used (and, if through the Nyuchi console, the signed-in address that claimed it). Kept for our accounts and for refunds.",
   },
   {
     what: "The order and payment",
     where: "Buy Me a Coffee, with cards handled by Stripe",
     fields:
-      "What Buy Me a Coffee collects at checkout. It passes us the email address, the item bought and the answer to the order question. We never see card details.",
+      "For past licence purchases, what Buy Me a Coffee collected at checkout; it passed us the email address, the item bought and the answer to the order question. For an optional coffee in support of the project, what Buy Me a Coffee shows any creator about a supporter. We never see card details.",
   },
   {
-    what: "Licence emails",
+    what: "Past licence emails",
     where: "Sent through Resend",
     fields:
-      "The recipient's address and the email, which carries a one-time link to the licence, never the key itself.",
-  },
-  {
-    what: "Licence claim links",
-    where: "Nyuchi's licence server and its database, on Cloudflare",
-    fields:
-      "For each one-time link: a fingerprint (SHA-256 hash) of the link, never the link itself; the licence it belongs to and a fingerprint of the key it gives; what the server needs to issue that key again; the address it was emailed to; when it was made, when it expires, and when and how it was used (from the extension, the claim page or the Nyuchi console, and for the console the signed-in address that claimed it); and whether a newer link replaced it.",
+      "The recipient's address and the email, which carried a one-time link to the licence, never the key itself. No licence emails are sent any more.",
   },
   {
     what: "Feedback",
@@ -71,12 +67,12 @@ const held = [
 const subprocessors = [
   {
     name: "Cloudflare",
-    role: "Runs the licence server, its database, and the daily list of cancelled keys the extension checks.",
+    role: "Runs the licence server and its database, which hold the records of past licence purchases. The extension no longer contacts it.",
   },
-  { name: "Resend", role: "Sends licence emails." },
+  { name: "Resend", role: "Sent licence emails, while licences were sold." },
   {
     name: "Buy Me a Coffee",
-    role: "Checkout for licences. Stripe processes cards on its behalf.",
+    role: "Checkout for past licences, and for optional coffees in support of the project. Stripe processes cards on its behalf.",
   },
   {
     name: "Formspree",
@@ -104,9 +100,10 @@ const subprocessors = [
       <p class="text-body text-pretty">
         <strong>The short version.</strong> The extension processes student data only inside
         the teacher's own browser, reading it from Toddle for the teacher at the screen. It
-        stores none of it and sends none of it to us or anyone else. The personal data
-        Nyuchi does hold is about the people who buy a licence, send feedback or ask for
-        support, never about students.
+        stores none of it and sends none of it to us or anyone else. It is free and open
+        source, with no licences, so it never contacts our licence server. The personal data
+        Nyuchi does hold is about the people who bought a licence before it became free,
+        support the project, send feedback or ask for support, never about students.
       </p>
     </div>
 
@@ -162,10 +159,6 @@ const subprocessors = [
         anywhere but Toddle. The extension never asks for the teacher's password.
       </li>
       <li>
-        <strong class="text-foreground">The signed-in account's email,</strong> on every
-        Toddle page, to check who a licence is for.
-      </li>
-      <li>
         <strong class="text-foreground">The structure of Toddle's page,</strong> as each
         feature relies on it, to check that Toddle has not changed what the feature needs.
         Only its shape is kept (a key's format, field names, counts), masked so that no name,
@@ -201,21 +194,6 @@ const subprocessors = [
         the Attendance dashboard;
       </li>
       <li>
-        the licence key, if one was entered or added from a claim link (also kept in
-        Chrome's synced storage; see below). A school's licence set through Chrome policy is
-        read from the policy and not stored here;
-      </li>
-      <li>
-        the result of the last check for cancelled keys: whether the key in use is on the
-        list, the list's date, when the check was made and the fingerprint of the key it is
-        about, never the list itself;
-      </li>
-      <li>
-        the email address of the Toddle account last seen signed in, with the time, to check
-        who a licence is for. It is read on every Toddle page, with or without a licence
-        key, and is never sent anywhere;
-      </li>
-      <li>
         the Toddle compatibility record: for each thing a feature relies on in Toddle's
         page, whether it was last found, missing or changed, when, the page's address as a
         pattern with ids masked, and its masked shape; the teacher's choice whether to send
@@ -234,17 +212,13 @@ const subprocessors = [
       to manage like any other download.
     </p>
     <p class="mt-4 text-body text-muted-foreground text-pretty">
-      {licenceSync.detail}
+      It stores no licence key and no email address. {licencesRemoved.before}
+      {licencesRemoved.cleanup}
     </p>
     <p class="mt-4 text-body text-muted-foreground text-pretty">
       Uninstalling the extension deletes everything in its own storage on that computer.
       The three values on Toddle's site stay until the browser's data for
-      <code>web.toddleapp.com</code> is cleared. Removing a licence key deletes the key (on
-      every computer signed in to the same Chrome
-      account, so remove it before uninstalling if you want it gone from your Chrome account
-      too); the last check's result and the account email stay until the extension is
-      uninstalled. A school's licence set through Chrome policy is not offered for removal
-      in the extension; it is the school's IT that sets the policy.
+      <code>web.toddleapp.com</code> is cleared.
     </p>
 
     <h2 class="font-serif text-h3 text-foreground mt-12">What leaves the browser</h2>
@@ -270,36 +244,12 @@ const subprocessors = [
       </li>
       <li>
         <strong class="text-foreground">A Toddle compatibility report,</strong> through the
-        same feedback form, only when the teacher presses Send report on the licence page or
+        same feedback form, only when the teacher presses Send report or
         has switched on sending them automatically (off unless they do; then at most once an
         hour, when something changes): what changed in the structure of Toddle's page,
         masked, with the extension's version, Chrome's major version and the time. No student
-        data (no names, emails, marks, comments, ids or free text), no account, school,
-        licence or email address. Never sent from a Toddle page or by the background worker.
-      </li>
-      <li>
-        <strong class="text-foreground">A daily check for cancelled keys,</strong> only while
-        there is a licence key (one entered, or the school's, set through Chrome policy): one
-        plain request from the extension's background worker to
-        <code class="break-all">https://licenses.nyuchi.com/v1/revocations</code> (versions
-        before {extensionVersions.changedIn} asked <code>licences.nyuchi.dev</code>, the
-        same server), sending no licence key, no
-        identifiers, no cookies and no Toddle data. It downloads a list, signed by Nyuchi, of
-        the SHA-256 fingerprints of cancelled keys and checks its own key locally. Cloudflare
-        sees the IP address, as with any web request; Nyuchi does not log it. If the list
-        cannot be fetched, the last result stands.
-      </li>
-      <li>
-        <strong class="text-foreground">Redeeming a claim link,</strong> only when a teacher
-        opens the one-time link from their licence email and clicks Add it to Chrome on
-        Nyuchi's licence claim page (<code class="break-all">https://licenses.nyuchi.com/claim</code>,
-        the one page that can hand the link to the extension), or pastes the link into the
-        licence page: one request from the licence page to
-        <code class="break-all">https://licenses.nyuchi.com/v1/claims/redeem</code>, carrying
-        the link's code and nothing else (no email, no cookies, no other key, no Toddle data).
-        It returns the licence key once, which is then checked and stored on the device as a
-        typed key is. The link works once, for 72 hours; the licence server keeps only a
-        fingerprint (hash) of its code.
+        data (no names, emails, marks, comments, ids or free text), and no account, school or
+        email address. Never sent from a Toddle page or by the background worker.
       </li>
     </ul>
     <p class="mt-4 text-body text-muted-foreground text-pretty">
@@ -309,15 +259,9 @@ const subprocessors = [
       receives it see the device's IP address and browser type.
     </p>
     <p class="mt-4 text-body text-muted-foreground text-pretty">
-      {licenceSync.leaves}
-    </p>
-    <p class="mt-4 text-body text-muted-foreground text-pretty">
-      A licence key carries the buyer's email address, and may also name who it is for:
-      the buyer's email, or for an organisation licence the school's email domain. Where it
-      does, the extension compares that with the Toddle account signed in, inside the
-      browser only, and sends it nowhere. An organisation licence is set by the school's IT
-      as Chrome policy for the extension, so teachers never see or paste the key; typed into
-      the extension, an organisation key is refused and not stored.
+      It never contacts our licence server. Versions that had licences also downloaded a
+      daily list of cancelled keys from <code>licenses.nyuchi.com</code> and redeemed licence
+      email links there; the free, open-source version makes neither request.
     </p>
 
     <h2 id="schema" class="font-serif text-h3 text-foreground mt-12 scroll-mt-24">
@@ -330,7 +274,10 @@ const subprocessors = [
       the device. It is written for a school's data protection lead or IT team, and for
       Toddle. It is checked against the code on every change, so a query the code allows
       that the schema does not describe fails the build, and where something could not be
-      confirmed from the code it is listed as an open question rather than guessed. Ask
+      confirmed from the code it is listed as an open question rather than guessed. It is
+      in the extension's
+      <a class="link" href={toddleExtension.source} rel="noopener noreferrer">public source
+      repository</a>, or ask
       <a class="link" href={privacyMail}>{legal.privacyEmail}</a> for a copy.
     </p>
 
@@ -400,10 +347,10 @@ const subprocessors = [
       class="mt-4 space-y-2 text-body text-muted-foreground list-disc list-outside pl-5 marker:text-foreground/40"
     >
       <li>
-        <strong class="text-foreground">Licence and order records:</strong> for as long as
-        tax and accounting law requires, and no longer for any other purpose. On a refund
-        ({refunds.rule.replace(/\.$/, "").toLowerCase()}), the record is marked refunded and
-        the key is cancelled.
+        <strong class="text-foreground">Past licence and order records:</strong> for as long
+        as tax and accounting law requires, and no longer for any other purpose. They are
+        also what a refund is checked against: {refunds.rule.charAt(0).toLowerCase()}{refunds.rule.slice(1)}
+        On a refund, the record is marked refunded.
       </li>
       <li>
         <strong class="text-foreground">Feedback and support conversations:</strong> as long

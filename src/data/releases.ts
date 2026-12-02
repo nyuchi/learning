@@ -1,10 +1,10 @@
 /**
  * The Toddle Enhancement Extension's release notes, for teachers.
  *
- * The public home of the extension's releases. Its source repository is
- * private, and the releases there are internal test builds; teachers install
- * and update from the Chrome Web Store. So nothing here links to GitHub or to
- * a download.
+ * The public home of the extension's release notes, for teachers. The
+ * source is public on GitHub (Apache-2.0, from 0.22.0), where every release
+ * also has its files; teachers install and update from the Chrome Web Store
+ * or Firefox Add-ons, which these notes point to.
  *
  * Adding a release is one edit: put a new entry at the top of `releases`.
  * Each is written from the extension's CHANGELOG.md, in plain words, about
@@ -14,7 +14,7 @@
  * has it. `alsoIds` gives older or test versions an anchor of their own, so
  * a link from any version's menu lands somewhere sensible.
  *
- * Prices are not repeated here; they live in `pricing` (src/data/legal.ts).
+ * There are no prices: the extension is free and open source (Apache-2.0).
  */
 
 /** coming: not yet on the store; store: on the Chrome Web Store; early: before it. */
@@ -93,10 +93,101 @@ export const taggedTestBuilds: readonly string[] = [
   "0.11.4",
   "0.11.5",
   "0.11.6",
+  "0.16.1",
+  "0.16.2",
+  "0.16.3",
+  "0.16.4",
+  "0.16.5",
+  "0.16.6",
+  "0.16.7",
+  "0.17.0",
+  "0.19.0",
+  "0.20.0",
+  "0.21.0",
 ];
 
 /** Newest first. */
 export const releases: Release[] = [
+  {
+    /* On the Chrome Web Store 2 December 2026. 0.19.0 to 0.21.0 changed
+       only the build tools and never reached the store: they arrive with
+       this release. */
+    version: "0.22.0",
+    status: "store",
+    date: "2026-12-02",
+    summary:
+      "Free and open source, for every teacher and every school. The student sidebar opens in tabs, a teacher's class lists are a click away, and a whole group can be emailed at once. The extension now wears Nyuchi Learning's own look.",
+    sections: [
+      {
+        heading: "Added",
+        items: [
+          "Tabs in the student sidebar: Student (details and flags), Family (contacts and family accounts), Timetable (today's blocks) and Teachers (every class with its teachers). The header and the class they are in now stay above the tabs, and the tab you choose stays chosen for the next student.",
+          "Class lists. Open a teacher from the sidebar, choose Class lists, and see each of their classes and the students on it, with Email and Copy emails for the whole class. Nothing is asked of Toddle until you click.",
+          "Email everyone at once, or copy all their addresses: a student's homeroom advisors, their contacts and their family accounts, as a class's teachers already could. Each address once.",
+          "Firefox. The extension is on Firefox Add-ons too (Firefox 140 or newer), and every release reaches it the same day.",
+        ],
+      },
+      {
+        heading: "Changed",
+        items: [
+          "Free for everyone. Every feature is free for every teacher and every school: no licence, no key, no plan. If you bought a licence before, everything stays on, and you can ask for a refund at support@nyuchi.com.",
+          "Open source. The extension's code is public under the Apache License 2.0, so anyone can check exactly what it does.",
+          "A new look. The sidebar, the menu and the extension's pages use Nyuchi Learning's own design (Mzizi), with larger, easier-to-read text.",
+          "Primary teacher names sit at the end of each class's row on the home page, in clearer, larger text.",
+        ],
+      },
+      {
+        heading: "Removed",
+        items: [
+          "The licence page, licence keys and claim links. The update forgets any licence your browser had kept.",
+        ],
+      },
+      {
+        heading: "Security",
+        items: [
+          "A smaller extension. Nothing on a website can message the extension any more, and it no longer contacts the licence server: the only thing that leaves your browser is feedback you choose to send.",
+          "Class lists use two new read-only questions to Toddle, asked only when you click, with what you are already allowed to see. They ask for names and school emails only: no contacts, flags or grades.",
+          "Reviewed before release. Every change had a security review; it found nothing that lets a page, a website or another extension reach student data.",
+        ],
+      },
+    ],
+    alsoIds: ["0.19.0", "0.20.0", "0.21.0"],
+  },
+  {
+    /* 0.18.0 reached the Chrome Web Store on 2 December 2026, after a long
+       review; 0.17.0's changes arrive with it. */
+    version: "0.18.0",
+    label: "0.18.0 and 0.17.0",
+    status: "store",
+    date: "2026-12-02",
+    summary:
+      "A student's flags in the gradebook open Toddle's own popup again, and the gradebook keeps your place.",
+    sections: [
+      {
+        heading: "Fixed",
+        items: [
+          "With the student sidebar on, clicking a student's flag icons in the gradebook opens Toddle's own flag popup again; the rest of the student opens the sidebar.",
+          "The gradebook keeps its place: showing a student's flags or opening the sidebar no longer throws the grid back to the top.",
+        ],
+      },
+      {
+        heading: "Security",
+        items: [
+          "No change to what the extension reads, stores or sends. Every release now has a security review, and its notes say what it found.",
+        ],
+      },
+    ],
+    alsoIds: [
+      "0.17.0",
+      "0.16.1",
+      "0.16.2",
+      "0.16.3",
+      "0.16.4",
+      "0.16.5",
+      "0.16.6",
+      "0.16.7",
+    ],
+  },
   {
     /* Approved by the Chrome Web Store on 2 November 2026 and published by
        the owner on 3 November. The test builds after 0.15.0 open these

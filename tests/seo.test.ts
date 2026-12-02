@@ -332,13 +332,30 @@ describe("the releases page", () => {
       ).toBe(true);
   });
 
-  it("lists 0.16.0 first, and nothing as coming", () => {
-    expect(page.search(/<li id="v\d/)).toBe(page.search(/<li id="v0\.16\.0"/));
-    expect(page).not.toContain("Coming soon to the Chrome Web Store");
+  it("lists 0.22.0 first, on the store, then 0.18.0 on the store", () => {
+    expect(page.search(/<li id="v\d/)).toBe(page.search(/<li id="v0\.22\.0"/));
+    expect(release("0.22.0")).toContain("On the Chrome Web Store");
+    expect(release("0.22.0")).toContain('datetime="2026-12-02"');
+    expect(release("0.22.0")).toContain("Free for everyone");
+    expect(release("0.18.0")).toContain("On the Chrome Web Store");
+    expect(release("0.18.0")).toContain('datetime="2026-12-02"');
+    /* the versions that reached no store arrive with 0.22.0 */
+    expect(page).toContain('id="v0.21.0"');
+    expect(page).toContain('id="v0.17.0"');
   });
 
-  it("links to no GitHub release and offers no download", () => {
-    expect(page).not.toMatch(/github\.com/i);
+  it("links each release to its own page on GitHub, and offers no file to download", () => {
+    expect(release("0.22.0")).toContain(
+      'href="https://github.com/nyuchi/toddle-enhancement-extension/releases/tag/v0.22.0"',
+    );
+    expect(page).toContain(
+      'href="https://github.com/nyuchi/toddle-enhancement-extension/releases"',
+    );
+    /* GitHub links go to the extension's own repository only */
+    for (const m of page.matchAll(/https:\/\/github\.com\/[^"'\s]+/g))
+      expect(m[0]).toMatch(
+        /^https:\/\/github\.com\/nyuchi\/toddle-enhancement-extension(\/|$)/,
+      );
     expect(page).not.toMatch(/\.zip\b|\.crx\b/i);
   });
 
@@ -352,27 +369,42 @@ describe("the releases page", () => {
   });
 });
 
-describe("prices", () => {
-  /* The organisation licence is US$149.99 a year, confirmed by the founder.
-     Any other figure for it anywhere on the site is a mistake. The one other
-     figure allowed is the upgrade code's discount, "US$7 off" (`upgrade` in
-     src/data/legal.ts). */
-  it("states the organisation price as US$149.99 everywhere", () => {
+describe("free and open source", () => {
+  /* Since 2 December 2026 the extension is free and open source
+     (Apache-2.0): no licence is sold, so no built page that describes it may
+     name a price, and none may still call it proprietary. */
+  it("names no price for the extension anywhere", () => {
+    for (const file of [
+      "index.html",
+      "toddle-enhancement-extension/index.html",
+      "legal/terms/index.html",
+      "llms.txt",
+    ]) {
+      const text = built(file);
+      expect(text, file).not.toMatch(/US\$\s?\d/);
+      expect(text, file).not.toContain("BXXF20VA");
+    }
+  });
+
+  it("says it is open source, under Apache-2.0, with the source linked", () => {
     for (const file of [
       "toddle-enhancement-extension/index.html",
       "legal/terms/index.html",
       "llms.txt",
     ]) {
       const text = built(file);
-      expect(text, file).toContain("US$149.99");
-      expect(text, file).not.toMatch(/US\$\s?(?!149\.99\b|5\b|7 off\b)\d/);
+      expect(text, file).toContain("Apache License 2.0");
+      expect(text, file).toContain(
+        "https://github.com/nyuchi/toddle-enhancement-extension",
+      );
+      expect(text, file).not.toMatch(/not open source|proprietary/i);
     }
   });
 
-  it("shows individual licence holders the upgrade to the school's licence", () => {
-    const page = built("toddle-enhancement-extension/index.html");
-    expect(page).toContain("BXXF20VA");
-    expect(page).toContain("US$7 off the organisation licence");
+  it("describes no licence server connection in the privacy policy", () => {
+    const privacy = built("legal/privacy/index.html");
+    expect(privacy).toContain("No licences, no licence server");
+    expect(privacy).not.toMatch(/three connections|second connection/);
   });
 });
 

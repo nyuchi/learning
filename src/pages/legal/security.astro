@@ -3,10 +3,11 @@
  * Security — the Toddle Enhancement Extension.
  *
  * Written for the people who have to approve the extension for a school: IT
- * leads, data protection officers and legal reviewers. The extension's own
- * repository is private, so its SECURITY.md and docs/security-review.md cannot
- * be linked to; what they say is set out here instead, and the full reporting
- * policy is at /legal/vulnerability-disclosure.
+ * leads, data protection officers and legal reviewers. The extension is open
+ * source (Apache-2.0, since 2 December 2026), so its SECURITY.md and
+ * docs/security-review.md are public in its repository; what they say is
+ * also set out here, and the full reporting policy is at
+ * /legal/vulnerability-disclosure.
  *
  * Every statement is about the published build named in `security.version`
  * (src/data/legal.ts). When a reviewed minor is waiting for the store, the
@@ -18,7 +19,6 @@ import {
   extensionVersions,
   flags,
   legal,
-  licenceSync,
   security,
   securityMailto,
   updatedLabel,
@@ -27,7 +27,7 @@ import { toddleExtension } from "../../data/site";
 
 const title = "Security — Nyuchi Learning";
 const description =
-  "How the Toddle Enhancement Extension is built and tested to keep student data inside Toddle: its permissions, its closed loop, the adversarial reviews of 1 and 6 October 2026 and what they fixed, its honest limits, and how to report a vulnerability.";
+  "How the Toddle Enhancement Extension, free and open source, is built and tested to keep student data inside Toddle: its permissions, its closed loop, the adversarial reviews of 1 and 6 October 2026 and what they fixed, its honest limits, and how to report a vulnerability.";
 
 const [firstReview, secondReview] = security.reviews;
 
@@ -47,12 +47,12 @@ const glance = [
   {
     label: "Sends",
     value:
-      "Nothing it reads, to anyone but Toddle. Besides Toddle itself (its own interface, and student photos from wherever Toddle serves them), three outside connections, none carrying Toddle data: feedback, when a person presses Send (Toddle compatibility reports, masked and with no student data, go the same way, only when sent or switched on); while there is a licence, a daily download of a signed list of cancelled keys; and, when a claim link from a licence email is used, one request carrying only the link's code, which returns the key.",
+      "Nothing it reads, to anyone but Toddle. Besides Toddle itself (its own interface, and student photos from wherever Toddle serves them), one outside connection, carrying no Toddle data: feedback, when a person presses Send (Toddle compatibility reports, masked and with no student data, go the same way, only when sent or switched on). No licence server: there are no licences.",
   },
   {
     label: "Stores",
     value:
-      `Settings, a licence key, the last licence check's result, the email of the Toddle account last seen and a masked Toddle compatibility record, on the device; the licence key also in Chrome's sync, never sent to Nyuchi. A school's key, set through Chrome policy, is read from the policy and not copied. No student data.`,
+      "Settings and a masked Toddle compatibility record, on the device. No licence key, no email address and no student data.",
   },
   {
     label: "Tested",
@@ -60,8 +60,13 @@ const glance = [
       "Closed-loop tests, a regression test for every review finding, and an end-to-end run that records every request and attempts page-script attacks. Every release is gated on them.",
   },
   {
+    label: "Open source",
+    value:
+      "Every line is public, under the Apache License 2.0, so anyone can audit what it does rather than take our word for it.",
+  },
+  {
     label: "Reviewed",
-    value: `Two adversarial reviews: ${firstReview.label}, every finding fixed in ${firstReview.version}; and ${secondReview.label}, every finding fixed in ${secondReview.version}, a test build, whose fixes reached schools in ${extensionVersions.changedIn}. Version 0.11.0 fixed two weaknesses in how licence keys were checked, set out under the second review. What ${security.version} added (a school's licence by Chrome policy, and the Toddle compatibility checks and reports) was reviewed against the same threat model.`,
+    value: `Two adversarial reviews: ${firstReview.label}, every finding fixed in ${firstReview.version}; and ${secondReview.label}, every finding fixed in ${secondReview.version}, a test build, whose fixes reached schools in ${extensionVersions.changedIn}. Version 0.11.0 fixed two weaknesses in how licence keys were then checked, set out under the second review. What ${security.version} added (a school's licence by Chrome policy, and the Toddle compatibility checks and reports) was reviewed against the same threat model.`,
   },
 ];
 
@@ -257,31 +262,14 @@ const severityClass: Record<string, string> = {
       It asks Chrome for <code>storage</code>, to keep its settings, and for Toddle's own
       site. Nothing more: no access to tabs, history, downloads or other sites, no pages
       that websites can reach or frame, and no loosening of Chrome's own content security
-      policy for extensions. One outside page may send it a message, and no extension can:
-      Nyuchi's licence claim page,
-      <code class="break-all">https://licenses.nyuchi.com/claim</code>, named alone in the
-      manifest's <code>externally_connectable</code> (from version 0.12.0), which can hand
-      over the one-time token from a licence email's link and nothing else. No web page can
-      read anything from the extension through it.
+      policy for extensions. With licences gone, no outside page or other extension may
+      send it a message: earlier versions let one page, Nyuchi's licence claim page, hand
+      over a licence email's one-time link, and that door is closed.
     </p>
     <p class="mt-4 text-body text-muted-foreground text-pretty">
-      Its background worker opens the welcome page on install, and again when a licence is
-      activated; opens the licence page when the extension's own toolbar asks, accepting
-      that request only from the extension itself; when the claim page hands it a token,
-      checked by the sender's origin and path and the token's exact shape, opens the
-      extension's own licence page with it and answers only that it got it, fetching
-      nothing itself; and, while there is a licence key, makes the daily check for
-      cancelled keys described below.
-    </p>
-    <p class="mt-4 text-body text-muted-foreground text-pretty">
-      A school's licence can be set by its IT as Chrome policy for the extension. The
-      extension only reads that policy, which nothing on Toddle's page and nothing a
-      teacher does can set or change; a key from it goes through the same checks as a typed
-      one and is never written to the extension's storage or Chrome's sync, and the
-      extension's pages never show it. An organisation key is accepted only from policy.
-      Anyone who can open <code>chrome://policy</code> on a managed device can read it there,
-      which is accepted because an organisation key works only for accounts at the school's
-      own domains.
+      Its background worker opens the welcome page on install, and opens the extension's
+      own pages when its own toolbar asks, accepting that request only from the extension
+      itself. It no longer checks licences or contacts our licence server.
     </p>
 
     <h3 class="font-serif text-h5 text-foreground mt-8">Read-only, by an exact list</h3>
@@ -306,14 +294,14 @@ const severityClass: Record<string, string> = {
     </p>
 
     <h3 class="font-serif text-h5 text-foreground mt-8">
-      Nothing it reads leaves, and three outside connections
+      Nothing it reads leaves, and one outside connection
     </h3>
     <p class="mt-2 text-body text-muted-foreground text-pretty">
       There is no account, no analytics, no telemetry, no tracking, no advertising and no
       remote code. What the extension reads from Toddle goes back to Toddle's own screen
       and nowhere else. Besides Toddle itself (its own interface, with the teacher's
       session, and student photos from the address Toddle gives for each one), it makes
-      three connections, and none carries anything it reads from Toddle:
+      one kind of connection, and it carries nothing it reads from Toddle:
     </p>
     <ul
       class="mt-4 space-y-2 text-body text-muted-foreground list-disc list-outside pl-5 marker:text-foreground/40"
@@ -325,35 +313,13 @@ const severityClass: Record<string, string> = {
         number, to Nyuchi's feedback form, processed by Formspree. Nothing that runs inside
         a Toddle page refers to it. See the
         <a class="link" href="/legal/privacy#extension-feedback">privacy policy</a>. A
-        Toddle compatibility report goes through the same form, from the licence page or the
-        menu only, when the teacher presses Send report or has switched on sending them
+        Toddle compatibility report goes through the same form, from the extension's own
+        pages only, when the teacher presses Send report or has switched on sending them
         automatically (off unless they do; then at most once an hour, when something
         changes). It holds only the masked shape of Toddle's page structure, made by one
         function that masks digits, ids, emails and any word outside a fixed structural
         vocabulary, and tested with names, emails, marks and comments: no student data. It
         added no permission, host or address.
-      </li>
-      <li>
-        <strong class="text-foreground">A daily check for cancelled keys.</strong> At most
-        once a day, only while there is a licence key (one entered, or the school's, set through Chrome policy), the background worker makes one plain request
-        to <code class="break-all">https://licenses.nyuchi.com/v1/revocations</code> (versions
-        before {extensionVersions.changedIn} asked <code>licences.nyuchi.dev</code>, the
-        same server). It
-        sends no licence key, no identifiers, no cookies and no Toddle data. It downloads a
-        list, signed by Nyuchi, of the fingerprints (SHA-256 hashes) of cancelled keys, and
-        checks its own key against it locally. Cloudflare sees the IP address, as with any
-        web request; Nyuchi does not log it. If the list cannot be fetched, the last result
-        stands, so a network outage never switches a licence off.
-      </li>
-      <li>
-        <strong class="text-foreground">Redeeming a claim link</strong> (from version
-        0.12.0). Only when a teacher opens the one-time link from their licence email and
-        clicks Add it to Chrome, or pastes the link into the licence page, the licence page
-        sends the link's token, and nothing else, in one request to
-        <code class="break-all">https://licenses.nyuchi.com/v1/claims/redeem</code>, with no
-        cookies and no referrer, and activates the key that comes back exactly as a typed
-        one. The link works once, for 72 hours; the server keeps only its hash. See the
-        <a class="link" href="/legal/privacy#claim-link">privacy policy</a>.
       </li>
     </ul>
     <p class="mt-4 text-body text-muted-foreground text-pretty">
@@ -361,25 +327,29 @@ const severityClass: Record<string, string> = {
       opening an email or phone link, or sending a message in Toddle's own chat.
     </p>
 
-    <h3 class="font-serif text-h5 text-foreground mt-8">Licence keys are checked on the device</h3>
+    <h3 class="font-serif text-h5 text-foreground mt-8">No licences, no licence server</h3>
     <p class="mt-2 text-body text-muted-foreground text-pretty">
-      A licence key is a signed statement that the extension verifies on the device,
-      against a public key it carries. A key carries the buyer's email address, and may
-      also name who it is for: the buyer's email, or for an organisation licence the
-      school's email domain. Where it does, the extension compares that with the Toddle
-      account signed in, inside the browser only, and sends it nowhere. A key that names no one
-      works for any account until it expires. Activating a pasted key contacts nothing; a
-      key from a claim link is fetched once, as above, and then checked the same way. The
-      extension never sends the key to Nyuchi or anywhere else. It is kept in the
-      extension's own storage, which Toddle's page cannot reach. {licenceSync.detail}
+      Every feature is free, so there is no licence key to check, steal or forge, and no
+      claim link to redeem. The extension never contacts <code>licenses.nyuchi.com</code>
+      and no longer reads or keeps the Toddle account's email address. Earlier versions
+      downloaded a daily list of cancelled keys and redeemed licence email links there;
+      when the extension updates, it deletes any licence key, the result of its last check
+      for cancelled keys and the account email they stored.
+    </p>
+
+    <h3 class="font-serif text-h5 text-foreground mt-8">Open source, so anyone can check</h3>
+    <p class="mt-2 text-body text-muted-foreground text-pretty">
+      The extension's code is public, under the Apache License 2.0, at
+      <a class="link" href={toddleExtension.source} rel="noopener noreferrer"
+        >{toddleExtension.source.replace("https://", "")}</a
+      >. Every claim on this page can be checked against it, and against its tests, by
+      your IT team or anyone else, rather than taken on trust.
     </p>
 
     <h3 class="font-serif text-h5 text-foreground mt-8">No student data on the device</h3>
     <p class="mt-2 text-body text-muted-foreground text-pretty">
-      In the extension's own storage: the teacher's switches, the licence key if one was
-      entered (also in Chrome's sync), the result of the last check for cancelled keys, the email of the
-      Toddle account last seen signed in, to check who a licence is for, and the Toddle
-      compatibility record, masked, with the teacher's choice about sending reports. In
+      In the extension's own storage: the teacher's switches and the Toddle compatibility
+      record, masked, with the teacher's choice about sending reports. In
       Toddle's own site storage, three housekeeping values: whether flags are concealed,
       the My classes choice, and the academic year Toddle is showing. No student data is stored anywhere. What it reads about
       students, classes and timetables is held in the Toddle tab's memory until the tab is
@@ -405,7 +375,7 @@ const severityClass: Record<string, string> = {
       run in the extension's own isolated part of the browser. What they draw on
       Toddle's pages sits inside closed shadow roots, which no script on Toddle's page can
       read or click into, and whether each one runs is decided by the extension's own
-      switches and licence, never by Toddle's page. What only Toddle's page holds (who was
+      switches, never by Toddle's page. What only Toddle's page holds (who was
       clicked, the course list as it loads, Toddle's chat) is read by small parts
       with no interface of their own, which talk to the extension on private channels set
       up before Toddle's own scripts run.
@@ -435,7 +405,7 @@ const severityClass: Record<string, string> = {
         page that replaces them cannot widen it.
       </li>
       <li>
-        Messages that change what is shown, such as licensed features or student flags,
+        Messages that change what is shown, such as which features run or student flags,
         carry a secret shared only between the extension's own parts, new on every page
         load. It stops scripts that are not listening for it; a script already listening
         can read it (see <a class="link" href="#limits">the limits</a>).
@@ -576,13 +546,13 @@ const severityClass: Record<string, string> = {
     <p id="licence-key-fix" class="mt-4 text-body-sm text-muted-foreground text-pretty scroll-mt-24">
       <strong class="text-foreground">Version 0.11.0: licence keys.</strong>
       Two weaknesses in how the extension checked licence keys were fixed in
-      0.11.0, and the fixes are in {security.version}. A cancelled or refunded key could be made to work again by
+      0.11.0. A cancelled or refunded key could be made to work again by
       writing it in a different but equivalent form, which the check for cancelled keys
-      did not recognise; a key is now accepted only in exactly the form it was issued in.
+      did not recognise; from then a key was accepted only in exactly the form it was issued in.
       And because the same signature covers keys and the list of cancelled keys, the
-      extension now accepts only a licence as a licence. Both concerned whether a licence
-      is valid; neither touched what the extension reads from Toddle. Every key, as it was
-      issued, keeps working.
+      extension then accepted only a licence as a licence. Both concerned whether a licence
+      was valid; neither touched what the extension reads from Toddle. Licences have since
+      been removed altogether, so neither can matter again.
     </p>
     <p class="mt-4 text-body-sm text-muted-foreground text-pretty">
       We publish what was found, not only that it was fixed, because a school deciding
@@ -629,8 +599,8 @@ const severityClass: Record<string, string> = {
     >
       <li>
         can read the per-load secrets, which stop only scripts that are not listening, and
-        replay them in that browser: switch a licensed feature on, give the licence check
-        another account's email, or clear flags that were concealed. It gains no student
+        replay them in that browser: switch a feature on, or clear flags that were
+        concealed. It gains no student
         data by it, because it already runs with the teacher's session and could read
         Toddle directly;
       </li>
@@ -652,7 +622,7 @@ const severityClass: Record<string, string> = {
     </ul>
     <p class="mt-4 text-body text-muted-foreground text-pretty">
       None of this lets anything leave the browser, write to Toddle, or reach the
-      extension's own pages, licence key or storage. The fix is the rebuild under way, which is
+      extension's own pages or storage. The fix is the rebuild under way, which is
       moving every decision and every piece of the interface out of Toddle's page into the
       extension's own, leaving there only what has to read the page.
     </p>
@@ -671,8 +641,8 @@ const severityClass: Record<string, string> = {
       medium within 30, and a low in the next release.
     </p>
     <p class="mt-4 text-body text-muted-foreground text-pretty">
-      The extension's source repository is private, so the full policy is published here:
-      the <a class="link" href="/legal/vulnerability-disclosure"
+      The extension's source is public, but please report privately, not in a public
+      issue. The <a class="link" href="/legal/vulnerability-disclosure"
         >vulnerability disclosure policy</a
       > sets out the scope (this website, the extension and the licence server), what we
       commit to, and safe harbour for good-faith research. It is also listed in
@@ -702,7 +672,7 @@ const severityClass: Record<string, string> = {
     </ul>
     <p class="mt-6 text-body text-muted-foreground text-pretty">
       If your data protection officer or IT team has questions this page does not answer,
-      or would like to review the code before approving it, write to
+      or would like to talk through the code before approving it, write to
       <a class="link" href={`mailto:${legal.supportEmail}`}>{legal.supportEmail}</a>, or for
       privacy questions and data processing agreements,
       <a class="link" href={`mailto:${legal.privacyEmail}`}>{legal.privacyEmail}</a>.

@@ -66,14 +66,24 @@ describe("outbound links", () => {
 describe("the extension page", () => {
   const sources = [siteData, home, extensionPage].join("\n");
 
-  /* The extension's source repository is private. A link to it returns 404 to
-     everyone who is not a collaborator, so a public page must not carry one —
-     and a dead "Download" is worse than an honest "not yet". */
-  it("links to no private GitHub repository", () => {
+  /* The extension is open source (Apache-2.0) and its repository is public,
+     so its own repository (its code, issues, licence and releases page) is
+     the one GitHub link allowed here. Any other (another repository, a
+     download) is a mistake. */
+  it("links to GitHub only for the extension's own public repository", () => {
+    const repo = "https://github.com/nyuchi/toddle-enhancement-extension";
     const links = [
       ...sources.matchAll(/https:\/\/github\.com\/[^"'\s`)]+/g),
     ].map((match) => match[0]);
-    expect(links, `remove these: ${links.join(", ")}`).toEqual([]);
+    expect(links).toContain(repo);
+    const others = links.filter(
+      (link) =>
+        link !== repo &&
+        link !== `${repo}/issues` &&
+        link !== `${repo}/releases` &&
+        link !== `${repo}/blob/main/LICENSE`,
+    );
+    expect(others, `remove these: ${others.join(", ")}`).toEqual([]);
   });
 
   /* One switch drives every call to action: the store listing. It is live, so

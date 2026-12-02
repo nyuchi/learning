@@ -1,6 +1,11 @@
 ---
 /**
- * Terms of use (the website) and of service (the extension and its licences).
+ * Terms of use (the website) and of service (the extension).
+ *
+ * Since 2 December 2026 (owner's decision) the extension is free and open
+ * source, under Apache-2.0: no licences are sold, and anyone who bought one
+ * before can have a refund on request. The extension's code is governed by
+ * its licence; this page covers the website and how we run the extension.
  *
  * Written to be read, not to be impressive. Anything a school's procurement
  * will actually ask about — what happens if it breaks, who owns the data,
@@ -9,9 +14,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import {
   legal,
-  licenceSync,
-  ownership,
-  pricing,
+  openSource,
   refunds,
   toddleNotice,
   updatedLabel,
@@ -20,7 +23,7 @@ import { toddleExtension } from "../../data/site";
 
 const title = "Terms of use and service — Nyuchi Learning";
 const description =
-  "The terms of use for learning.nyuchi.com and the terms of service for the Toddle Enhancement Extension: what a licence grants, how keys work, refunds, acceptable use, liability and governing law.";
+  "The terms of use for learning.nyuchi.com and the terms of service for the Toddle Enhancement Extension: its open-source licence (Apache-2.0), refunds for licences bought before it became free, acceptable use, liability and governing law.";
 ---
 
 <BaseLayout title={title} description={description} canonical="/legal/terms">
@@ -32,18 +35,18 @@ const description =
     <p class="mt-4 text-body-sm text-muted-foreground">
       Last updated {updatedLabel}. Between you and {legal.entity}, operating as
       {legal.operator}. The terms of use cover this website; the terms of service cover
-      the {toddleExtension.name} and its licences.
+      the {toddleExtension.name}.
     </p>
 
     <div class="mt-10 ubuntu-quote">
       <p class="text-body text-pretty">
-        <strong>The short version.</strong> Use it in your school. The extension and its
-        code are ours, and a licence lets you use them, not own them. Do not resell it,
-        copy its code into anything else, or take it apart to make a competing product.
-        Reading the code to check what it does is welcome. It reads Toddle and changes nothing, but
-        it is software that rides on someone else's app, so it can break — check anything
-        that matters before you act on it. We are not liable for what you do with what it
-        shows you.
+        <strong>The short version.</strong> The extension is free and open source. Every
+        feature is free for everyone, and its code is yours to read, use, change and share
+        under the Apache License 2.0. This website's own content stays ours. If you bought a
+        licence before it became free, you can ask for a refund. It reads Toddle and changes
+        nothing, but it is software that rides on someone else's app, so it can break —
+        check anything that matters before you act on it. We are not liable for what you do
+        with what it shows you.
       </p>
     </div>
 
@@ -60,110 +63,58 @@ const description =
     </p>
 
     <h2 id="ownership" class="font-serif text-h3 text-foreground mt-12 scroll-mt-24">
-      Who owns the extension
+      The extension's licence: Apache-2.0
     </h2>
     <p class="mt-4 text-body text-muted-foreground text-pretty">
-      {ownership.statement} That covers its code, its design and its documentation, in
-      every version, including the free features. {ownership.licence}
-      {ownership.noReuse} {ownership.reading}
+      {openSource.statement} {openSource.grant} The full terms are in the
+      <a href={toddleExtension.sourceLicence} rel="noopener noreferrer" class="link"
+        >LICENSE file in its repository</a
+      > and at
+      <a href={openSource.licenceUrl} rel="noopener noreferrer" class="link"
+        >apache.org</a
+      >; where they and this page differ about the code, the licence wins.
+      {openSource.marks}
     </p>
-
-    <h2 class="font-serif text-h3 text-foreground mt-12">What a licence lets you do</h2>
     <p class="mt-4 text-body text-muted-foreground text-pretty">
-      Install and use the {toddleExtension.name} for teaching and administration at the
-      school or organisation the licence covers, on as many machines as that licence
-      allows, for as long as it is current. The free features may be used by anyone, on
-      the same terms. Using it gives you no other rights in it.
+      {openSource.site} You may read, link to and quote it, as above.
     </p>
 
     <h2 class="font-serif text-h3 text-foreground mt-12">What it costs</h2>
     <p class="mt-4 text-body text-muted-foreground text-pretty">
-      Concealing student flags for a shared screen is free and is not licensed. It
-      protects a child, so it is not something we will ever put behind a payment. The My classes filter on the Toddle
-      home page is free too. A licence covers the gradebook's per-criterion columns, the
-      Excel and CSV exports, the student sidebar, primary teacher names and the Attendance
-      dashboard's student details.
-    </p>
-    <ul
-      class="mt-4 space-y-2 text-body text-muted-foreground list-disc list-outside pl-5 marker:text-foreground/40"
-    >
-      {
-        pricing.map((plan) => (
-          <li>
-            <strong class="text-foreground">
-              {plan.name} — {plan.price} {plan.period}.
-            </strong>{" "}
-            {plan.who}
-          </li>
-        ))
-      }
-    </ul>
-    <p class="mt-4 text-body text-muted-foreground text-pretty">
-      A licence runs for twelve months from the day it is issued and does not renew
-      itself — nothing is charged to you automatically, and a key simply stops working
-      when its year is up. Payment is taken by
-      <a href="https://buymeacoffee.com" rel="noopener noreferrer" class="link"
-        >Buy Me a Coffee</a
-      >, which processes cards through Stripe; we never hold your card details. Prices are
-      in US dollars and exclude any tax your own country adds.
-    </p>
-    <p class="mt-4 text-body text-muted-foreground text-pretty">
-      An organisation licence is one key for the school's email domain, sent to the contact
-      who signed up as a one-time link, never the key itself. The school's IT sets it for
-      every teacher as Chrome policy for the extension; it cannot be typed into the
-      extension. Anyone signed in to Toddle with an address at that domain is covered.
-      The number of teachers you give when you buy helps us plan support; it does not
-      limit who the key works for.
+      Nothing. Every feature is free for every teacher and every school, with no licence,
+      no key and no account, and we no longer sell licences. If you want to support the
+      project, you can
+      <a href={toddleExtension.donate} rel="noopener noreferrer" class="link"
+        >buy us a coffee</a
+      >; that is a gift, not a purchase, and it unlocks nothing.
     </p>
 
-    <h2 class="font-serif text-h3 text-foreground mt-12">Refunds</h2>
+    <h2 id="refunds" class="font-serif text-h3 text-foreground mt-12 scroll-mt-24">Refunds</h2>
     <p class="mt-4 text-body text-muted-foreground text-pretty">
       <strong class="text-foreground">{refunds.rule}</strong> Ask by emailing{" "}
-      <a href={`mailto:${legal.supportEmail}`} class="link">{legal.supportEmail}</a> from
-      the address you bought with, or through Buy Me a Coffee. {refunds.key}
+      <a href={`mailto:${legal.supportEmail}`} class="link">{legal.supportEmail}</a>, from
+      the address you bought with if you can, and say which licence it was.
+      {refunds.nothingStops}
     </p>
 
-    <h2 class="font-serif text-h3 text-foreground mt-12">How licence keys work</h2>
-    <p class="mt-4 text-body text-muted-foreground text-pretty">
-      An individual licence's email carries a one-time link, not the key: open it in Chrome, click
-      <em>Add it to Chrome</em> (in Firefox, paste the link into the extension's licence page), and the extension fetches the key once from our licence
-      server, in exchange for the link's code alone. The link works once, for 72 hours.
-      A licence key is a signed statement that the extension checks on your own device, so
-      checking it contacts nothing and works offline. A key carries the buyer's email
-      address, and may also name who it is for: the buyer's email, for the Toddle account
-      with that address, or for an organisation licence the school's email domain, for
-      Toddle accounts on that domain. Where it does, the comparison happens in your browser
-      only. {licenceSync.short} While there is a licence key, the extension downloads at most once a day a signed list of
-      cancelled keys, sending nothing about you; a key we have cancelled stops unlocking the
-      licensed features once the extension has seen that list. If the check cannot be made,
-      the last result stands, so a network outage never switches a licence off. When a key
-      expires the licensed features stop, and the free flag switch and My classes filter
-      carry on working.
-    </p>
-
-    <h2 class="font-serif text-h3 text-foreground mt-12">What you may not do</h2>
+    <h2 class="font-serif text-h3 text-foreground mt-12">Using it responsibly</h2>
     <ul
       class="mt-4 space-y-2 text-body text-muted-foreground list-disc list-outside pl-5 marker:text-foreground/40"
     >
-      <li>Resell it, sublicense it, or charge anyone else for access to it.</li>
       <li>
-        Copy, modify, reuse or redistribute its code, in whole or in part, in another
-        product or service, without our written permission. That includes publishing it,
-        or a changed copy of it, anywhere else.
+        Use it in line with your school's own policies, and Toddle's terms for your school's
+        account.
       </li>
       <li>
-        Take it apart in order to build a competing product. Reading the code to satisfy
-        yourself about what it does is fine — we encourage it.
-      </li>
-      <li>Share a licence key beyond the organisation it was issued to.</li>
-      <li>Remove or obscure the attribution in the interface.</li>
-      <li>
-        Try to get round the licence check, or to make the extension read, send or change
-        data it is built not to.
+        If you share a changed copy, make it clear it is changed, and do not present it as
+        ours or use the Nyuchi name to promote it. What we promise on this website is about
+        the extension we publish on the Chrome Web Store and Firefox Add-ons, not about
+        copies others build.
       </li>
       <li>
-        Use it in a way that breaks your school's own policies, or Toddle's terms for your
-        school's account.
+        Report security problems privately, under our
+        <a href="/legal/vulnerability-disclosure" class="link">vulnerability disclosure
+        policy</a>, rather than in a public issue.
       </li>
     </ul>
 
@@ -171,12 +122,10 @@ const description =
     <p class="mt-4 text-body text-muted-foreground text-pretty">
       We claim no ownership or licence over anything the extension reads. It transmits
       nothing it reads to us, so there is nothing for us to claim. Outside Toddle it makes
-      only three connections: feedback you write yourself and choose to send from its menu
-      (and Toddle compatibility reports, which carry the masked structure of Toddle's page
-      and no student data, sent the same way only when you send them or switch that on);
-      while there is a licence, a daily check for cancelled keys that sends nothing about
-      you; and, when you use the one-time link from your licence email, one request that
-      exchanges the link's code for your key. Its
+      only one kind of connection: feedback you write yourself and choose to send from its
+      menu (and Toddle compatibility reports, which carry the masked structure of Toddle's
+      page and no student data, sent the same way only when you send them or switch that
+      on). It has no licences and never contacts our licence server. Its
       message buttons only open Toddle's own chat; any message is sent by you, through
       Toddle. The <a href="/legal/privacy" class="link">privacy policy</a> sets out the
       detail, and the <a href="/legal/security" class="link">security page</a> how it is
@@ -204,25 +153,27 @@ const description =
 
     <h2 class="font-serif text-h3 text-foreground mt-12">Liability</h2>
     <p class="mt-4 text-body text-muted-foreground text-pretty">
-      The software is provided as it is. To the extent the law allows, we are not liable
-      for indirect or consequential loss, and our total liability is limited to what you
-      paid us in the twelve months before the claim. Nothing here limits liability for
+      The extension's code is provided "as is", without warranties or conditions of any
+      kind, and with the limits of liability set out in sections 7 and 8 of the Apache
+      License 2.0. For this website and anything else we provide, to the extent the law
+      allows, we are not liable for indirect or consequential loss, and our total liability
+      is limited to what you paid us in the twelve months before the claim. Nothing here limits liability for
       death or personal injury caused by negligence, for fraud, or for anything else the
       law does not permit us to limit.
     </p>
 
     <h2 class="font-serif text-h3 text-foreground mt-12">Ending it</h2>
     <p class="mt-4 text-body text-muted-foreground text-pretty">
-      You can stop using it at any time by removing the extension. We can end a licence if
-      these terms are breached. If we withdraw the product altogether we will say so with
-      as much notice as we can manage, and refund the unused part of a current licence.
+      You can stop using it at any time by removing the extension. If we stop publishing it
+      on the stores we will say so with as much notice as we can manage. The code already
+      published under the Apache License 2.0 stays under that licence.
     </p>
 
     <h2 class="font-serif text-h3 text-foreground mt-12">Changes</h2>
     <p class="mt-4 text-body text-muted-foreground text-pretty">
       If these terms change, the date at the top changes and the current version lives
-      here. A change that materially reduces what you are entitled to will be notified to
-      the contact on the licence, not slipped in.
+      here. A change that materially reduces what you are entitled to will be announced on
+      this website, not slipped in.
     </p>
 
     <h2 class="font-serif text-h3 text-foreground mt-12">Law</h2>

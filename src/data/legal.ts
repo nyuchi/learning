@@ -10,7 +10,7 @@
 export const legal = {
   /** Last substantive change, for every legal page. Update when a claim
       changes, not on typos. */
-  updated: "2026-11-07",
+  updated: "2026-12-02",
   entity: "Nyuchi Africa (Private) Limited",
   shortEntity: "Nyuchi",
   country: "Zimbabwe",
@@ -72,41 +72,6 @@ export const updatedLabel = new Date(
 });
 
 /**
- * Pricing. In one place because it appears on the product page, in the terms,
- * and in the help centre, and three copies of a price is how one of them ends
- * up wrong.
- */
-export const pricing = [
-  {
-    name: "Individual",
-    price: "US$5",
-    period: "per year",
-    who: "One teacher.",
-    /** Checkout. Buy Me a Coffee for now; the licence arrives as a one-time claim link by email, never the key. */
-    buy: "https://buymeacoffee.com/bryany/e/581737",
-    includes: [
-      "Every assessment tool expanded into per-criterion columns",
-      "Excel or CSV export",
-      "The student sidebar, with where they are now and today's timetable",
-      "The class view, a class's teachers to email at once, and message buttons into Toddle's chat",
-      "Primary teacher names, and the Attendance dashboard's Now line",
-    ],
-  },
-  {
-    name: "Organisation",
-    price: "US$149.99",
-    period: "per year",
-    who: "A school. One key for your email domain: anyone signed in to Toddle with an address there is covered.",
-    buy: "https://buymeacoffee.com/bryany/e/581738",
-    includes: [
-      "Everything in Individual, for your whole staff",
-      "Managed rollout through the Google Admin console, with the licence set by IT through Chrome policy",
-      "Invoice, and a named contact for support",
-    ],
-  },
-] as const;
-
-/**
  * Which versions of the extension the legal pages describe.
  *
  * How the extension is released: patches (0.8.3, 0.8.4, …) are GitHub
@@ -114,7 +79,9 @@ export const pricing = [
  * (0.9.0, …) is released from the extension's `main` branch and published to
  * the store. Teachers get minors.
  *
- * `current` is what teachers have from the Chrome Web Store: 0.16.0
+ * `current` is what teachers have from the Chrome Web Store: 0.22.0
+ * (2 December 2026), free and open source, with the sidebar's tabs and
+ * class lists; 0.18.0 before it (also 2 December 2026); 0.16.0
  * (published 3 November 2026), which makes every feature a module a
  * teacher or a school can switch on or off. 0.15.0 before it (2 November
  * 2026) lined expanded gradebook columns up with their labels. 0.14.0
@@ -131,6 +98,8 @@ export const pricing = [
  * `changedIn` is the release that moved the licence host to licenses.nyuchi.com
  * and renamed the flags storage key: "versions before `changedIn`" asked the
  * old host and used the old key. It stays 0.9.0 when `current` moves.
+ * The free, open-source release (no licences, no licence server) is
+ * 0.22.0, on the store since 2 December 2026: `current`.
  * There is no `next` while no minor is reviewed and waiting for the
  * store. When one is, add `next` here, say "from version <next>" and what
  * `current` does wherever the two differ, so each claim stays true on both
@@ -138,7 +107,7 @@ export const pricing = [
  * wording again.
  */
 export const extensionVersions = {
-  current: "0.16.0",
+  current: "0.22.0",
   previous: "0.8.2",
   /** The release that moved the licence host and renamed the flags key. */
   changedIn: "0.9.0",
@@ -149,35 +118,24 @@ export const extensionVersions = {
 const { changedIn, previous } = extensionVersions;
 
 /**
- * The licence key and Chrome sync, said once. Since 0.9.0 the key alone is
- * also kept in chrome.storage.sync, so it follows the teacher's own Chrome
- * account. That is Chrome's sync, not Nyuchi's: the extension never sends the
- * key to Nyuchi. A school's key set through Chrome policy (0.12.0) is read
- * from managed storage and never copied into local or synced storage.
- * Checked against the extension's SECURITY.md and docs/data-schema.md (the
- * `licence` key, and managed storage).
+ * The end of licences, said once (owner, 2 December 2026): the extension is
+ * free and open source, under Apache-2.0, and every feature is free for
+ * everyone. It no longer contacts licenses.nyuchi.com and no longer keeps the
+ * Toddle account's email address, which it only kept to check who a licence
+ * was for. The licence server itself still exists (it is used elsewhere);
+ * only the extension stopped using it. What earlier versions did is said
+ * here as history, for a teacher or a school updating from one of them.
  */
-export const licenceSync = {
+export const licencesRemoved = {
   /** One sentence, for summaries. */
-  short: `Your licence key also follows your own Chrome account to your other computers, through Chrome's sync; it is never sent to Nyuchi.`,
-  /** The full account, for the data pages. */
-  detail: `The licence key, and nothing else, is also kept in Chrome's synced storage for the extension, so Chrome carries it to the other computers signed in to the same Chrome account, unless sync, or a school's Chrome policy, turns that off. That is Chrome's own sync, through your Google account; the extension never sends the key to Nyuchi. A key carries the buyer's email address, so that travels with it. The newest key wins on every computer, and removing it on one removes it on all of them. Who a key is for, and the result of the check for cancelled keys, stay on each computer. A school's licence set by its IT through Chrome policy is different: the extension reads it from the policy on each managed browser, and never copies it into its own storage or into Chrome's sync.`,
-  /** For "what leaves the device". */
-  leaves: `One thing more leaves your device, and not to us: with Chrome sync on, Chrome carries your licence key to your other computers through your own Chrome account. The extension itself never sends the key anywhere, Nyuchi included.`,
-} as const;
-
-/**
- * The upgrade from an individual licence to the school's, said once: the
- * product page and llms.txt. The code is shown in the shipped extension
- * (0.9.0) to individual licence holders, and works on the organisation
- * licence only.
- */
-const upgradeCode = "BXXF20VA";
-const upgradeOff = "US$7";
-export const upgrade = {
-  code: upgradeCode,
-  off: upgradeOff,
-  text: `Already have an individual licence? Bring your whole school in. The extension's licence page shows individual licence holders the upgrade, with the code ${upgradeCode}, which takes ${upgradeOff} off the organisation licence (it works on that licence only). Your school's IT then sets the school's licence through Chrome policy, and on a managed browser it is used in place of yours.`,
+  short:
+    "There are no licences any more: every feature is free for everyone, so the extension never contacts our licence server and keeps no account email.",
+  /** What earlier versions did, as history. */
+  before:
+    "Earlier versions sold licences. While there was a licence key they downloaded a signed list of cancelled keys from licenses.nyuchi.com once a day, redeemed the one-time link from a licence email there, and kept the email address of the Toddle account last seen signed in, to check who a licence was for.",
+  /** What the update does with what they stored. */
+  cleanup:
+    "When the extension updates to the free, open-source version, it deletes any licence key, the result of its last check for cancelled keys and the Toddle account email that an earlier version stored.",
 } as const;
 
 /**
@@ -231,18 +189,19 @@ export const extensionDataFacts = [
   },
   {
     claim: "Exactly what leaves your device.",
-    detail: `Nothing it reads from Toddle goes anywhere but back to Toddle. There is no account, no analytics, no telemetry, no tracking, no advertising and no remote code. The extension makes these requests and no others: read-only requests to Toddle's own interface, with your Toddle session; student photos, loaded from the address Toddle gives for each one, wherever Toddle serves them, as Toddle's own page does; the feedback form, only when you press Send (and a Toddle compatibility report, the same way, only when you press Send report or have switched on sending them automatically); only while there is a licence key, the daily check for cancelled keys, which carries nothing; and, only when you open the one-time link from your licence email (or paste it into the licence page), one request that exchanges it for your key. The last three are described below. Anything else happens only when you do it: saving an Excel or CSV file, opening an email or phone link, or sending a message in Toddle's own chat. Like any web request, each one lets the server that receives it see your IP address and browser type. ${licenceSync.leaves}`,
+    detail:
+      "Nothing it reads from Toddle goes anywhere but back to Toddle. There is no account, no licence, no analytics, no telemetry, no tracking, no advertising and no remote code. The extension makes these requests and no others: read-only requests to Toddle's own interface, with your Toddle session; student photos, loaded from the address Toddle gives for each one, wherever Toddle serves them, as Toddle's own page does; and the feedback form, only when you press Send (and a Toddle compatibility report, the same way, only when you press Send report or have switched on sending them automatically), described below. It never contacts our licence server. Anything else happens only when you do it: saving an Excel or CSV file, opening an email or phone link, or sending a message in Toddle's own chat. Like any web request, each one lets the server that receives it see your IP address and browser type.",
   },
   {
-    claim: "Outside connection one, only when you choose it: feedback.",
+    claim: "Its one outside connection, only when you choose it: feedback.",
     detail:
-      "The toolbar menu has a Send feedback form. Press Send and it sends what you typed — a topic, your message, and an email address only if you enter one — plus the extension's version number, to our feedback form, processed by Formspree. Nothing from Toddle is ever included: no student data, no page address, no licence key. If you never press Send, nothing is ever sent. The detail is below.",
+      "The toolbar menu has a Send feedback form. Press Send and it sends what you typed — a topic, your message, and an email address only if you enter one — plus the extension's version number, to our feedback form, processed by Formspree. Nothing from Toddle is ever included: no student data and no page address. If you never press Send, nothing is ever sent. The detail is below.",
   },
   {
     claim:
       "Toddle compatibility reports go the same way, only when you send them or switch that on.",
     detail:
-      "Toddle changes its pages without notice, so the extension checks, in your own Toddle tab as you use it, that each feature still finds what it relies on in Toddle's page, and the licence page shows the result: each feature working, working with Toddle changed, or paused because Toddle changed. Nothing probes Toddle from our servers. A compatibility report says only what changed in the structure of Toddle's page, masked: a key's format such as <digits>__evaluationStatus__<digits>_RUBRIC, field names and counts, with the page's address as a pattern with every id masked, the extension's version, Chrome's major version and the time to the minute. It never holds student data: no names, emails, marks, comments, ids or free text, and no account, school or licence. Copy report puts it on your clipboard. It is sent through the same feedback form, with no email address, only when you press Send report on the licence page, or, if you switch on Automatically send compatibility reports (off unless you switch it on), by itself when something changes, at most once an hour. It is never sent from a Toddle page or by the background worker.",
+      "Toddle changes its pages without notice, so the extension checks, in your own Toddle tab as you use it, that each feature still finds what it relies on in Toddle's page, and its Toddle compatibility card shows the result: each feature working, working with Toddle changed, or paused because Toddle changed. Nothing probes Toddle from our servers. A compatibility report says only what changed in the structure of Toddle's page, masked: a key's format such as <digits>__evaluationStatus__<digits>_RUBRIC, field names and counts, with the page's address as a pattern with every id masked, the extension's version, Chrome's major version and the time to the minute. It never holds student data: no names, emails, marks, comments, ids or free text, and no account or school. Copy report puts it on your clipboard. It is sent through the same feedback form, with no email address, only when you press Send report, or, if you switch on Automatically send compatibility reports (off unless you switch it on), by itself when something changes, at most once an hour. It is never sent from a Toddle page or by the background worker.",
   },
   {
     claim: "The welcome page sends nothing.",
@@ -250,8 +209,8 @@ export const extensionDataFacts = [
       "When you first install it, the extension opens a welcome page. That page is part of the extension itself, not a website, and loading it contacts nothing.",
   },
   {
-    claim: "What it stores: settings and licence details, and no student data.",
-    detail: `In Chrome's storage for the extension, on your device: your switches (the extension on or off, student flags, the student sidebar, My classes, primary teacher names, gradebook tools, and student details on the Attendance dashboard); your licence key, if you entered one or added it from a claim link; the result of the last check for cancelled keys (whether the key in use is on the list, the list's date, when the check was made, and the fingerprint of the key it is about, never the list itself); the email address of the Toddle account last seen signed in, with the time, so the extension can check who a licence is for; and the Toddle compatibility record (for each thing a feature relies on in Toddle's page, whether it was last found, missing or changed, when, and its masked shape: no student data), with your choice whether to send compatibility reports automatically (off unless you switch it on) and which report was sent last, and when. That email is read on every Toddle page, with or without a licence key, and stays on the device. ${licenceSync.detail} In the browser's storage for Toddle's own site: tee-blur-flags (gbx-hide-flags in versions before ${changedIn}), whether flags are concealed, so they are concealed before the page is drawn; tee-course-view, whether you chose My classes in the home page filter; and tee-academic-year, the number of the academic year Toddle last asked for. An older copy of the switches there, tee-settings, is cleared. Nothing it reads about students, classes, results or attendance is ever written to storage.`,
+    claim: "What it stores: settings, and no student data.",
+    detail: `In Chrome's storage for the extension, on your device: your switches (the extension on or off, student flags, the student sidebar, My classes, primary teacher names, gradebook tools, and student details on the Attendance dashboard); and the Toddle compatibility record (for each thing a feature relies on in Toddle's page, whether it was last found, missing or changed, when, and its masked shape: no student data), with your choice whether to send compatibility reports automatically (off unless you switch it on) and which report was sent last, and when. In the browser's storage for Toddle's own site: tee-blur-flags (gbx-hide-flags in versions before ${changedIn}), whether flags are concealed, so they are concealed before the page is drawn; tee-course-view, whether you chose My classes in the home page filter; and tee-academic-year, the number of the academic year Toddle last asked for. An older copy of the switches there, tee-settings, is cleared. It stores no licence key and no email address. ${licencesRemoved.cleanup} Nothing it reads about students, classes, results or attendance is ever written to storage.`,
   },
   {
     claim: "What it holds in memory, and for how long.",
@@ -259,20 +218,8 @@ export const extensionDataFacts = [
       "Answers from Toddle are held in the Toddle tab's memory, never written to storage, until the tab is closed or reloaded or the browser quits. Moving between Toddle pages without a reload does not clear them. A student's or a class's details are reused for at most 5 minutes, and a student's day for at most 2, before Toddle is asked again. A student's flags are never reused, and are kept only while that student's sidebar is open.",
   },
   {
-    claim: "Your licence is checked on your machine, not by asking us.",
-    detail:
-      "A licence key is a signed statement that the extension verifies locally. It carries the buyer's email address. A key may also name who it is for: the buyer's email, or for an organisation licence the school's email domain. Where it does, the extension compares that with the Toddle account signed in, inside the browser only, and sends it nowhere. Activating a key you paste contacts nothing, which is why it works without a connection; a key added from a claim link is fetched once (outside connection three, below) and then checked in exactly the same way. The extension never sends the key to Nyuchi. A school's organisation licence is set by its IT as Chrome policy for the extension, and is checked the same way (signature, expiry, the Toddle account's domain, the list of cancelled keys); the licence and welcome pages say it is provided by your school and never show it. An organisation key cannot be typed or pasted in: it is refused and not stored, and one stored by an earlier version is removed, from that browser and from the Chrome account's synced copy.",
-  },
-  {
-    claim:
-      "Outside connection two, only while there is a licence: a daily check for cancelled keys.",
-    detail: `At most once a day, and only while there is a licence key (one you entered, or your school's, set through Chrome policy), the extension's background worker makes one plain request to https://licenses.nyuchi.com/v1/revocations (versions before ${changedIn} asked licences.nyuchi.dev, the same server); a key just entered is checked within 5 minutes. It sends no licence key, no identifiers, no cookies and no Toddle data. It downloads a list, signed by Nyuchi, of the fingerprints (SHA-256 hashes) of cancelled keys, checks its own key against that list on your machine, and keeps only the result. Cloudflare, which runs the server, sees your IP address as with any web request; Nyuchi does not log it. If the list cannot be fetched, the last result stands, so a network outage never switches a licence off.`,
-  },
-  {
-    claim:
-      "Outside connection three, only when you use a claim link: your licence, fetched once.",
-    detail:
-      "A licence email carries a one-time link, not the key. Open it in Chrome and click Add it to Chrome on our licence claim page (https://licenses.nyuchi.com/claim). That page, and no other website or extension, can hand the link to the extension: the manifest names it alone, and the extension checks where the message came from and that the link's code has exactly the right shape, and does nothing with it but open its own licence page. The licence page then sends the link's code, and nothing else (no email, no cookies, no other key, no Toddle data), in one request to https://licenses.nyuchi.com/v1/claims/redeem, which returns your licence key once; the key is checked and stored on your machine exactly as a typed key is. The link works once, for 72 hours, and our licence server keeps only a fingerprint (hash) of its code. If you opened the link somewhere else, you can paste it into the licence page instead. Cloudflare, which runs the server, sees your IP address as with any web request. Keys from earlier emails can still be pasted.",
+    claim: "No licences, so no licence server.",
+    detail: `Every feature is free for everyone, and the extension's code is open source, under the Apache License 2.0. It has no licence keys, no licence check and no claim links, and it never contacts licenses.nyuchi.com. ${licencesRemoved.before} The free, open-source version does none of that. ${licencesRemoved.cleanup}`,
   },
   {
     claim: "Exports are local.",
@@ -281,7 +228,8 @@ export const extensionDataFacts = [
   },
   {
     claim: "Removing it removes what it stored.",
-    detail: `Uninstalling the extension deletes everything in its own storage on that computer. The three small values on Toddle's site stay until the browser's data for web.toddleapp.com is cleared; none of them is about a student. Removing a licence key deletes the key (on every computer signed in to the same Chrome account, so remove the licence before uninstalling if you want it gone from your Chrome account too); the last check's result and the Toddle account's email stay until the extension is uninstalled. A school's licence set through Chrome policy is not offered for removal in the extension; it is the school's IT that sets the policy.`,
+    detail:
+      "Uninstalling the extension deletes everything in its own storage on that computer. The three small values on Toddle's site stay until the browser's data for web.toddleapp.com is cleared; none of them is about a student.",
   },
 ] as const;
 
@@ -327,20 +275,22 @@ export const securityMailto = `mailto:${security.report.email}?subject=${encodeU
 )}`;
 
 /**
- * Who owns the extension, said once: the terms, the product page and
- * llms.txt. The extension is proprietary. Schools may read its code to check
- * what it does (their privacy reviews depend on it), but a licence grants
- * use, not ownership, and the code may not be reused elsewhere.
+ * The extension's licence, said once: the terms, the product page and
+ * llms.txt. Since 2 December 2026 (owner's decision) its code is open source,
+ * under the Apache License 2.0, published at `toddleExtension.source`. This
+ * website's own content is not part of that and stays Nyuchi's.
  */
-export const ownership = {
-  owner: `${legal.operator}, part of ${legal.entity}`,
-  statement: `The Toddle Enhancement Extension and its code belong to ${legal.operator}, part of ${legal.entity}. All rights reserved. It is not open source.`,
-  licence:
-    "A licence lets you use the extension. It does not give you ownership of it, or of any part of its code.",
-  noReuse:
-    "You may not copy, modify, reuse or redistribute its code, in whole or in part, in another product or service, without our written permission.",
-  reading:
-    "Reading the code to check what it does is fine, and we encourage it: a school should be able to see for itself what software does with its data.",
+export const openSource = {
+  licence: "Apache-2.0",
+  licenceName: "Apache License 2.0",
+  /** The licence text, at the Apache Software Foundation. */
+  licenceUrl: "https://www.apache.org/licenses/LICENSE-2.0",
+  statement: `The Toddle Enhancement Extension is free and open source. Its code is published by ${legal.operator}, part of ${legal.entity}, under the Apache License 2.0.`,
+  grant:
+    "You may use, copy, change and share the code, including in your own projects, on the terms of that licence: keep its copyright and licence notices, and say what you changed.",
+  marks:
+    "The licence covers the code. It does not grant use of the Nyuchi name or logos (section 6 of the licence).",
+  site: `This website, learning.nyuchi.com, and its own words, pictures and design are not under that licence: they belong to ${legal.entity}.`,
 } as const;
 
 /** Toddle is not ours. Said in the footer, the terms and the product page. */
@@ -348,11 +298,13 @@ export const toddleNotice =
   "Toddle is a trademark of its owner. Nyuchi and the Toddle Enhancement Extension are not affiliated with, endorsed by or sponsored by Toddle.";
 
 /**
- * The refund rule, said once. It appears in the terms, on the extension page,
- * on the data handling page and in llms.txt.
+ * Refunds, said once: the terms, the extension page, the data handling page
+ * and llms.txt. Licences are no longer sold (owner, 2 December 2026); anyone
+ * who bought one before can have a refund on request.
  */
 export const refunds = {
-  rule: "A full refund within 30 days of purchase, for any reason related to the product.",
-  how: "Ask by emailing support@nyuchi.com from the address you bought with, or through Buy Me a Coffee.",
-  key: "A refunded licence key is cancelled, and stops working after the extension's next daily check for cancelled keys.",
+  rule: "If you bought a licence before the extension became free, you can ask for a refund.",
+  how: `Email ${legal.supportEmail}, from the address you bought with if you can, and say which licence it was.`,
+  nothingStops:
+    "Nothing stops working either way: every feature is free for everyone now.",
 } as const;
