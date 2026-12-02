@@ -7,7 +7,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vite-plus/test";
 
 const home = readFileSync(
-  new URL("../dist/index.html", import.meta.url),
+  new URL("../dist/client/index.html", import.meta.url),
   "utf8",
 );
 const css = readFileSync(

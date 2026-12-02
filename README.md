@@ -71,6 +71,27 @@ request from `staging` to `main`; production deploys from `main`, which is
 tagged as the next minor with a GitHub release
 (`.github/workflows/main-version.yml`). See [CHANGELOG.md](CHANGELOG.md).
 
+### The CMS
+
+[EmDash](https://github.com/emdash-cms/emdash) (issue 147): its admin is at
+`/_emdash/admin`, its content in D1 (`nyuchi-learning-cms`) and its media in
+R2 (`nyuchi-learning-media`).
+The site's own pages are still prerendered files; the Worker renders only
+what reads the CMS (`/news`, `/news/<slug>`, a CMS page at `/<slug>`, which
+a file of the same name always wins over) and the 404 page, and
+`src/middleware.ts` gives those the same headers as the files.
+
+The setup wizard makes its first user the site's admin, so it answers only
+to the holder of the setup key: the Worker secret `SETUP_KEY` (at least 24
+characters), opened as `/_emdash/admin/setup?key=<the key>`. With no key
+set, setup is closed. After setup the key does nothing and can be deleted.
+
+Locally: put `SETUP_KEY=...` in `.dev.vars`, then `npx astro dev` and the
+link above run the setup wizard against a local D1 (`.wrangler/`). In
+production, run the setup wizard on
+learning.nyuchi.com itself: passkeys made on another address do not work on
+the production one.
+
 Response headers, including the CSP, are declared in `public/_headers`
 (Cloudflare's format). `vercel.json` mirrors them only until the Vercel
 project is removed; `vp run csp:fix` writes both and a test holds them
@@ -87,7 +108,7 @@ vp check --fix        # format and apply lint fixes
 vp run qa             # drive a real browser: accessibility + layout, 18 combinations
 vp run consent:probe  # drive a real browser through the cookie banner
 vp run csp:probe      # check the Intercom messenger against the CSP in a browser
-vp run build          # produces dist/, which the Worker serves (npx wrangler dev to try it)
+vp run build          # produces dist/client (files) and dist/server (the Worker); npx wrangler dev to try it
 vp run clean          # remove build output, caches and finished branches
 ```
 

@@ -64,3 +64,119 @@
 .doc-list strong {
   color: var(--foreground);
 }
+
+/*
+ * Writing that comes from the CMS (EmDash, issue 147): a news post or a CMS
+ * page. Its markup is EmDash's, with no classes of ours, so here, and only
+ * here, the parts are styled by tag inside the wrapper.
+ */
+.doc-body {
+  margin-block-start: var(--space-xl);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--muted-foreground);
+
+  & > * {
+    margin: var(--space-base) 0 0;
+  }
+
+  & :is(h2, h3, h4) {
+    margin-block-start: var(--space-2xl);
+    font-family: var(--font-family-serif);
+    font-size: var(--site-fs-h3);
+    font-weight: var(--fw-h3);
+    line-height: var(--lh-h3);
+    letter-spacing: var(--site-tracking-h3);
+    color: var(--foreground);
+  }
+
+  & p {
+    text-wrap: pretty;
+  }
+
+  & :is(ul, ol) {
+    padding-inline-start: var(--space-base-plus);
+  }
+
+  & ul {
+    list-style: disc outside;
+  }
+
+  & ol {
+    list-style: decimal outside;
+  }
+
+  & li + li {
+    margin-block-start: var(--space-sm);
+  }
+
+  & li::marker {
+    color: var(--site-marker);
+  }
+
+  & strong {
+    color: var(--foreground);
+  }
+
+  & a {
+    color: var(--foreground);
+    text-decoration: underline;
+    text-underline-offset: var(--space-xs);
+  }
+
+  & blockquote {
+    padding-inline-start: var(--space-base);
+    border-inline-start: var(--border-width-strong) solid var(--border);
+    color: var(--foreground);
+  }
+
+  & :is(img, video) {
+    max-inline-size: 100%;
+    block-size: auto;
+    border-radius: var(--radius);
+  }
+
+  & figcaption {
+    margin-block-start: var(--space-sm);
+    font-size: var(--fs-small);
+    line-height: var(--lh-small);
+  }
+}
+
+/* The list of posts on /news. */
+.news-list {
+  margin: var(--space-2xl) 0 0;
+  padding: 0;
+  list-style: none;
+
+  & > li + li {
+    margin-block-start: var(--space-xl);
+    padding-block-start: var(--space-xl);
+    border-block-start: var(--border-width) solid var(--border);
+  }
+}
+
+.news-date {
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--muted-foreground);
+}
+
+.news-title {
+  margin: var(--space-xs) 0 0;
+  font-family: var(--font-family-serif);
+  font-size: var(--site-fs-h3);
+  font-weight: var(--fw-h3);
+  line-height: var(--lh-h3);
+  letter-spacing: var(--site-tracking-h3);
+
+  & a {
+    color: var(--foreground);
+    text-decoration: none;
+  }
+
+  & a:hover {
+    text-decoration: underline;
+    text-underline-offset: var(--space-xs);
+  }
+}

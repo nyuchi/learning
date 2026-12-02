@@ -1,0 +1,36 @@
+---
+/**
+ * A page written in the CMS (EmDash, issue 147), at the site's top level,
+ * rendered on request. The site's own pages are files and are always served
+ * first: this route only sees an address that is not one of them, and gives
+ * the 404 page when the CMS has no page by that name either.
+ */
+import { decodeSlug, getEmDashEntry, getSeoMeta } from "emdash";
+import { PortableText } from "emdash/ui";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+export const prerender = false;
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite("/404");
+
+const { entry: page, error, cacheHint } = await getEmDashEntry("pages", slug);
+if (error) throw error;
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+if (!page) return Astro.rewrite("/404");
+
+const seo = getSeoMeta(page, { siteUrl: Astro.url.origin, path: `/${page.id}` });
+---
+
+<BaseLayout
+  title={`${seo.title} — Nyuchi Learning`}
+  description={seo.description ?? ""}
+  canonical={`/${page.id}`}
+>
+  <article class="container-prose section">
+    <h1 class="doc-title">{page.data.title}</h1>
+    <div class="doc-body">
+      <PortableText value={page.data.content} />
+    </div>
+  </article>
+</BaseLayout>

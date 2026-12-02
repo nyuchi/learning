@@ -40,7 +40,7 @@ describe("Mzizi's tokens.css", () => {
   });
 
   it("reaches the built stylesheet", () => {
-    const dir = join(root, "dist", "_astro");
+    const dir = join(root, "dist", "client", "_astro");
     const built = readdirSync(dir)
       .filter((f) => f.endsWith(".css"))
       .map((f) => readFileSync(join(dir, f), "utf8"))

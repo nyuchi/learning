@@ -396,6 +396,19 @@ rules override org-level rules when they conflict**, and
 If you're an agent and the repo has no `AGENTS.md` / `CLAUDE.md`,
 these org rules are your ground truth.
 
+### This repository (learning.nyuchi.com)
+
+- **Cloudflare D1 for the site's own CMS content** (owner, 2 December
+  2026: "D1 is allowed for things like this"; issue 147). The site's CMS,
+  EmDash, keeps its pages, posts, content model and editor accounts in D1
+  (`nyuchi-learning-cms`) and its media in R2 (`nyuchi-learning-media`).
+  The D1 prohibition above does not cover a site's own CMS content; it is
+  not a source of truth, holds no personal data of students, teachers or
+  schools, and nothing outside this site reads it.
+- **Hosting**: a Cloudflare Worker (`wrangler.jsonc`), deployed by
+  Cloudflare Workers Builds; GitHub Actions only test the build (owner,
+  2 December 2026; issue 145).
+
 ---
 
 ## Track big work in GitHub issues

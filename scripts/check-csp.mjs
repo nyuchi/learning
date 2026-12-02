@@ -19,7 +19,7 @@ import { findCspHeader, readHeaders, writeHeaders } from "./lib/csp.mjs";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const dist = join(root, "dist");
+const dist = join(root, "dist", "client");
 const fix = process.argv.includes("--fix");
 
 function walk(directory) {
@@ -33,7 +33,7 @@ let pages;
 try {
   pages = walk(dist).filter((file) => file.endsWith(".html"));
 } catch {
-  console.error("no dist/ — run `vp run build` first");
+  console.error("no dist/client/ — run `vp run build` first");
   process.exit(1);
 }
 

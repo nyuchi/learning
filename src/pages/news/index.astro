@@ -1,0 +1,60 @@
+---
+/**
+ * News: the posts written in the CMS (EmDash, issue 147), newest first.
+ * Rendered on request, so a post published in the admin is here at once.
+ */
+import { getEmDashCollection } from "emdash";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export const prerender = false;
+
+const { entries: posts, error, cacheHint } = await getEmDashCollection("posts");
+if (error) throw error;
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const dated = posts
+  .map((post) => ({
+    slug: post.id,
+    title: String(post.data.title ?? ""),
+    excerpt: typeof post.data.excerpt === "string" ? post.data.excerpt : "",
+    published: post.data.publishedAt ? new Date(post.data.publishedAt) : null,
+  }))
+  .sort((a, b) => (b.published?.getTime() ?? 0) - (a.published?.getTime() ?? 0));
+
+const day = (d: Date) =>
+  d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+---
+
+<BaseLayout
+  title="News from Nyuchi Learning"
+  description="News from Nyuchi Learning: the open tools we build for schools, what shipped, and what we learned building them alongside teachers."
+  canonical="/news"
+>
+  <section class="container-prose section">
+    <p class="eyebrow">News</p>
+    <h1 class="doc-title">What is new at Nyuchi Learning</h1>
+    {
+      dated.length === 0 ? (
+        <p class="doc-text">Nothing here yet.</p>
+      ) : (
+        <ul class="news-list">
+          {dated.map((post) => (
+            <li>
+              <article>
+                {post.published && (
+                  <time class="news-date" datetime={post.published.toISOString()}>
+                    {day(post.published)}
+                  </time>
+                )}
+                <h2 class="news-title">
+                  <a href={`/news/${post.slug}`}>{post.title}</a>
+                </h2>
+                {post.excerpt && <p class="doc-text">{post.excerpt}</p>}
+              </article>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </section>
+</BaseLayout>

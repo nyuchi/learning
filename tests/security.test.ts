@@ -423,7 +423,7 @@ describe("consent", () => {
    Cloudflare's one host, with the site's token, and as a file, not inline
    code. */
 describe("Cloudflare Web Analytics", () => {
-  const dist = join(root, "dist");
+  const dist = join(root, "dist", "client");
   const pages = readdirSync(dist, { recursive: true })
     .map(String)
     .filter((file) => file.endsWith(".html"));
