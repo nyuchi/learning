@@ -63,15 +63,17 @@ for (const scheme of ["light", "dark"]) {
        * claim the privacy policy makes and the one worth a browser to check.
        *
        * Everything else third-party must be on the approved list. Google Fonts
-       * and Google Analytics are there because a commit put them there; anything
-       * else arriving is the regression this exists to catch.
+       * and Google Analytics are there because a commit put them there, and
+       * Cloudflare Web Analytics' cookieless beacon (issue 157), which the CSP
+       * and the privacy policy already name; anything else arriving is the
+       * regression this exists to catch.
        *
        * Google Analytics loads only after consent, which this run never gives;
        * scripts/probe-consent.mjs is what asserts that. Either way, analytics
        * is not a licence for the messenger to load, which is why these are two
        * assertions rather than one "no third parties". */
       const APPROVED =
-        /(^|\.)(googleapis|gstatic|googletagmanager|google-analytics)\.com$|(^|\.)analytics\.google\.com$/;
+        /(^|\.)(googleapis|gstatic|googletagmanager|google-analytics|cloudflareinsights)\.com$|(^|\.)analytics\.google\.com$/;
       const unapproved = [];
       const intercomBeforeClick = [];
       page.on("request", (request) => {
