@@ -414,22 +414,24 @@ describe("free and open source", () => {
 });
 
 describe("Mukoko Lingo", () => {
-  /* A partner app developed by Nyuchi Learning, part of Mukoko. It sits
-     beside the extension wherever the extension appears, so the two read as
-     Nyuchi Learning's products. */
+  /* A partner app developed by Nyuchi Learning, part of Mukoko. Nyuchi
+     Learning's open apps (Mukoko Lingo, the Toddle extension and
+     CampusPass) carry equal weight (issue 158): each is on the home page and
+     in the footer, and the header reaches them through "Apps". */
   const page = built("mukoko-lingo/index.html");
 
-  it("is in the header, the footer and on the home page", () => {
+  it("sits beside the other apps on the home page and in the footer, and the header reaches them", () => {
     const home = built("index.html");
     const header = home.split("<header")[1]?.split("</header>")[0] ?? "";
     const footer = home.split("<footer")[1] ?? "";
+    expect(header).toContain('href="/#apps"');
     for (const [where, html] of [
-      ["header", header],
       ["footer", footer],
       ["home page", home.split("<main")[1]?.split("</main>")[0] ?? ""],
     ]) {
       expect(html, where).toContain('href="/mukoko-lingo"');
       expect(html, where).toContain('href="/toddle-enhancement-extension"');
+      expect(html, where).toContain('href="https://www.nyuchi.com/campuspass"');
     }
   });
 

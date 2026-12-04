@@ -30,6 +30,7 @@
    not overridden by the kit's layered rules on the elements that use it. */
 @import "./site/tokens.css";
 @import "./site/document.css";
+@import "./site/home.css";
 
 @config "../../tailwind.config.mjs";
 

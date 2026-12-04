@@ -288,6 +288,11 @@ const faq = [
     a: `<p>Nothing you need to do: every feature keeps working, because every feature is free. ${licencesRemoved.cleanup} ${refunds.rule} ${refunds.how}</p>`,
   },
 ];
+/* The extension's own pages keep "Add to Chrome" in the header; the rest of
+   the site leads with the frameworks (issue 158). */
+const installAction = toddleExtension.webStore
+  ? { label: "Add to Chrome", short: "Install", href: toddleExtension.webStore, external: true }
+  : { label: "Talk to us", href: toddleExtension.enquiry };
 ---
 
 <BaseLayout
@@ -295,6 +300,7 @@ const faq = [
   description={description}
   canonical="/toddle-enhancement-extension"
   schema={schema}
+  action={installAction}
 >
   <Hero
     layout="split"

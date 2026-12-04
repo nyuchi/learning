@@ -35,12 +35,18 @@ const statusClass = {
   early: "badge badge-info",
 } as const;
 
+/* The extension's own pages keep "Add to Chrome" in the header; the rest of
+   the site leads with the frameworks (issue 158). */
+const installAction = toddleExtension.webStore
+  ? { label: "Add to Chrome", short: "Install", href: toddleExtension.webStore, external: true }
+  : { label: "Talk to us", href: toddleExtension.enquiry };
 ---
 
 <BaseLayout
   title={title}
   description={description}
   canonical="/toddle-enhancement-extension/releases"
+  action={installAction}
 >
   <!-- A long page with a version index: the index is a sticky sidebar from
        lg up and a scrolling row of chips above the list below that. The

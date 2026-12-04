@@ -1,12 +1,21 @@
 ---
 /**
- * learning.nyuchi.com.
+ * learning.nyuchi.com: Nyuchi Learning (issue 158).
  *
- * The standalone learning site that used to live here was split into three
- * surfaces in the marketing monorepo, so the destination cards remain the
- * front door. What is new is that this domain is also where Nyuchi Learning's
- * products live: the Toddle Enhancement Extension, and Mukoko Lingo, the
- * partner app developed by Nyuchi Learning as part of Mukoko.
+ * Nyuchi Learning is a forward-deployed company that builds for schools
+ * (owner): it builds for each school's own needs, not a generic one; the
+ * Bundu frameworks and standards define how it builds and architects; and
+ * its tools are published open source, run by Nyuchi or by the school's own
+ * IT. It grew from its founder's career inside schools (bryanfawcett.com),
+ * told here without naming the schools.
+ *
+ * The apps carry equal weight: Mukoko Lingo, the Toddle Enhancement
+ * Extension and CampusPass. Each has its own page, which carries the detail;
+ * no one product leads this page.
+ *
+ * The page's own sections are plain CSS reading tokens
+ * (src/styles/site/home.css, issue 153); the hero, sections, cards and
+ * buttons are @bundu/ui's and move with the kit.
  */
 import { Picture } from "astro:assets";
 import Hero from "@bundu/ui/Hero.astro";
@@ -14,114 +23,123 @@ import Section from "@bundu/ui/Section.astro";
 import SectionHeader from "@bundu/ui/SectionHeader.astro";
 import Icon from "@bundu/ui/Icon.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import DataFlow from "../components/DataFlow.astro";
-import FactStrip from "../components/FactStrip.astro";
-import TrustPoints from "../components/TrustPoints.astro";
-import SupportProject from "../components/SupportProject.astro";
 import Faq from "../components/Faq.astro";
 import CtaBand from "../components/CtaBand.astro";
-import { browsersLine, mukokoLingo, toddleExtension } from "../data/site";
-import { extensionVersions, refunds } from "../data/legal";
-import gradebookShot from "../assets/screenshots/01-gradebook.jpg";
+import {
+  browsersLine,
+  campusPass,
+  frameworks,
+  headerCta,
+  mukokoLingo,
+  toddleExtension,
+} from "../data/site";
 import lingoIcon from "../assets/lingo/icon.png";
 
-// One switch drives the call to action everywhere: "Add to Chrome" with the
-// store listing set, an enquiry without it. Never a link that 404s.
-const live = Boolean(toddleExtension.webStore);
-const extensionCta = live
-  ? { label: "Add to Chrome", href: toddleExtension.webStore!, external: true }
-  : { label: "Get in touch", href: toddleExtension.enquiry, external: false };
+const title = "Nyuchi Learning: software built for your school, to open standards";
+const description =
+  "Nyuchi Learning works inside schools and builds the tools each one needs, architected to the open Bundu frameworks and standards, published open source, and run by us or by the school's own IT. Its apps: Mukoko Lingo, the Toddle Enhancement Extension and CampusPass.";
 
-const surfaces = [
+const extensionLive = Boolean(toddleExtension.webStore);
+
+/* How a forward-deployed engagement runs: the hero's card. */
+const steps = [
+  { title: "Embed", body: "We work inside your school, with your teachers, IT and leadership." },
+  { title: "Build for your school", body: "Software for how your school actually works, not a generic workflow." },
+  { title: "Built to Bundu standards", body: "Architected to the open Bundu frameworks and standards, and published open source." },
+  { title: "Run it your way", body: "We manage the deployment for you, or your own IT team runs it." },
+];
+
+/* The founder's four questions, in his words (bryanfawcett.com/experience). */
+const questions = [
+  "How does it fit the way your school already works?",
+  "How will your staff reach it?",
+  "What happens to its data?",
+  "Who will maintain it?",
+];
+
+/* The two ways to run anything we build. */
+const run = [
   {
-    name: "Bundu Education",
-    eyebrow: "Foundation initiative",
-    description:
-      "Open, evidence-based frameworks for K-12 digital campuses, digital literacy, and support process. Free to copy, adapt, and share. The Foundation publishes; anyone can implement.",
-    cta: "Explore the frameworks",
-    href: "https://bundu.org/education",
-    mineral: "malachite",
+    title: "We run it for you",
+    body: "We deploy it, host it, keep it updated and support your staff. Your school gets the tool without the upkeep.",
   },
   {
-    name: "Nyuchi Learning",
-    eyebrow: "Commercial product",
-    description:
-      "Cohort-based and self-paced training in software, AI, and digital skills. Localised for Africa with offline study packs. Implementation services for organisations adopting the Bundu Education frameworks.",
-    cta: "See the programme",
-    href: "https://nyuchi.com/learning",
-    mineral: "gold",
+    title: "Your IT team runs it",
+    body: "Every project is published open source. Deploy it on your own systems, change it to suit you, and keep it, with or without us.",
   },
 ];
 
-const title = "Nyuchi Learning — programmes, frameworks, and classroom tools";
-const description =
-  "Nyuchi Learning: the Toddle Enhancement Extension and Mukoko Lingo, commercial training at nyuchi.com/learning, and the open Bundu Education frameworks.";
-
-/* What Nyuchi Learning makes, as nyuchi.com's hero lists what Nyuchi runs:
-   each with its real status. Both products are live today; programmes are
-   by enquiry, at nyuchi.com/learning. */
-const offerings = [
+/* Why forward-deployed: the gap between a platform and a report. */
+const contrast = [
   {
-    name: toddleExtension.name,
-    href: "/toddle-enhancement-extension",
-    where: live ? "Chrome Web Store" : "Coming to the Chrome Web Store",
-    status: live ? "Live" : "Soon",
-    mineral: "gold",
+    who: "Big platforms",
+    what: "One large system, built for every school at once. The workflow your school needs waits on their roadmap, if it is ever on it.",
   },
+  {
+    who: "Consultants",
+    what: "A review, a report and a recommendation. Then they leave, and the building is still yours to find someone for.",
+  },
+  {
+    who: "Nyuchi Learning",
+    what: "We build for your school's own needs, to open standards, beside the systems you already run. Then it's yours: we run it, or your IT team does.",
+    us: true,
+  },
+];
+
+/* The open apps so far, with equal weight. */
+const products = [
   {
     name: mukokoLingo.name,
-    href: "/mukoko-lingo",
-    where: mukokoLingo.url.replace("https://", ""),
+    kind: "Languages",
     status: "Live",
+    body: "Language training for schools, businesses and government. Shona, Ndebele, English and Chinese (Swahili in beta), five phrases a day, with Shamwari, an AI tutor that adapts to each learner.",
+    primary: { text: "Start learning", href: mukokoLingo.url, external: true },
+    more: { text: "Learn more", href: "/mukoko-lingo", external: false },
     mineral: "malachite",
+    icon: true,
   },
   {
-    name: "Training programmes",
-    href: "https://nyuchi.com/learning",
-    where: "nyuchi.com/learning",
-    status: "Enquire",
+    name: toddleExtension.name,
+    kind: "Classroom tools",
+    status: extensionLive ? "Live" : "Soon",
+    body: `For teachers on Toddle (${browsersLine}): every rubric criterion in its own column, Excel or CSV export, a student sidebar, and student flags concealed on a shared screen. Free and open source.`,
+    primary: extensionLive
+      ? { text: "Add to Chrome", href: toddleExtension.webStore!, external: true }
+      : { text: "Get in touch", href: toddleExtension.enquiry, external: false },
+    more: { text: "Learn more", href: "/toddle-enhancement-extension", external: false },
+    mineral: "gold",
+    icon: false,
+  },
+  {
+    name: campusPass.name,
+    kind: "Student ID",
+    status: campusPass.status,
+    body: `${campusPass.tagline} ${campusPass.summary}`,
+    primary: { text: "Join the beta", href: campusPass.beta, external: true },
+    more: { text: "Learn more", href: campusPass.url, external: true },
     mineral: "cobalt",
+    icon: false,
   },
 ];
 
-/* The before and after of the gradebook, in the product page's own words. */
-const before = [
-  "An assessment tool is one icon per student; you open a side panel to read each result.",
-  "Student flags are on screen when the gradebook goes on a projector or into a screen share.",
-  "To see who a class's primary teacher is, you open the class.",
-  "When Toddle changes its page, a feature that relies on it can stop working without a word.",
-];
-const after = [
-  "One column per standard, criterion or checklist item, every student's result visible at once, and the lot in one Excel or CSV file.",
-  "One free switch conceals what flags say, across Toddle, and stays as you left it.",
-  "The primary teacher on every class's row, so you know who to ask.",
-  "A compatibility check in the extension says which feature a Toddle change affects, and pauses it cleanly.",
-];
+const ext = (external: boolean) => (external ? { rel: "noopener noreferrer" } : {});
 
 const faq = [
   {
-    q: "Does it send student data anywhere?",
-    a: `<p>No. It reads what Toddle already lets you see, with the session you are signed in with, and sends nothing it reads anywhere but back to Toddle. There is no account, no analytics and no tracking. Its only outside connection is the feedback form, when you press Send, which also carries a Toddle compatibility report (masked, with no student data) when you send one or switch that on. There are no licences, so it never contacts a licence server. <a class="link" href="/toddle-enhancement-extension#how-it-works">How it works</a>.</p>`,
+    q: "What does forward-deployed mean?",
+    a: `<p>We work inside your school, with the people who will use what we build, instead of selling you a product from outside. We learn how your school runs, then build for that.</p>`,
   },
   {
-    q: "What is free?",
-    a: `<p>All of it. Every feature is free for every teacher and every school: the per-criterion columns, Excel or CSV export, the student sidebar, the class view, primary teacher names, the Attendance dashboard's details, the flag switch and My classes. The code is open source, under the Apache License 2.0. <a class="link" href="#support">Support the project</a>.</p>`,
+    q: "Can our own IT team run what you build?",
+    a: `<p>Yes. Every project is published open source, so your IT team can deploy it on your own systems, change it and keep it. If you would rather not, we deploy, host and maintain it for you.</p>`,
   },
   {
-    q: "Can our IT team install it for every teacher?",
-    a: `<p>Yes. It is on the Chrome Web Store, so IT can force-install it from the Google Admin console by its ID, or through Group Policy, Intune or a macOS profile. There is no licence or key to set: every feature is free for every teacher. <a class="link" href="/toddle-enhancement-extension#install">Deploying it</a>.</p>`,
+    q: "Why small tools instead of one big system?",
+    a: `<p>Your school already runs a learning platform, a student information system and more. Replacing them is expensive and risky. A tool that does the one thing missing, beside them, is quicker to build, easier to trust and cheaper to keep.</p>`,
   },
   {
-    q: "What if Toddle changes?",
-    a: `<p>Toddle does not publish an API for this, so a Toddle release can break a feature, usually by renaming something. The extension checks for that in your own Toddle tab: when Toddle has changed something, the extension's Toddle compatibility card says which feature is affected, and that feature pauses cleanly rather than breaking the gradebook. Send us the report in one click (it carries no student data) and we will chase it.</p>`,
-  },
-  {
-    q: "We bought a licence. Can we get a refund?",
-    a: `<p>Yes. ${refunds.rule} ${refunds.how} ${refunds.nothingStops}</p>`,
-  },
-  {
-    q: "Do you run training, or help with the Bundu Education frameworks?",
-    a: `<p>Yes. Cohort-based and self-paced training in software, AI and digital skills, and implementation help for organisations adopting the frameworks, is at <a class="link" href="https://nyuchi.com/learning" rel="noopener noreferrer">nyuchi.com/learning</a>.</p>`,
+    q: "What are the Bundu frameworks and standards?",
+    a: `<p>The Bundu Foundation's open frameworks and standards define how we build and architect: for a digital campus, digital literacy and the support behind them. They are free for any school to adopt, at <a class="link" href="${frameworks.home}" rel="noopener noreferrer">bundu.org/education</a>, and our revenue routes back through the Foundation.</p>`,
   },
 ];
 ---
@@ -130,234 +148,167 @@ const faq = [
   <Hero
     layout="split"
     variant="showcase"
-    badge={live ? `Live on the Chrome Web Store · version ${extensionVersions.current}` : undefined}
-    subtitle="Nyuchi Learning"
-    title="See your whole class at once."
-    description="The Toddle Enhancement Extension puts every rubric criterion in its own column, exports results to Excel or CSV, and conceals student flags with one switch on a shared screen. Free and open source, and nothing from Toddle leaves your browser."
-    primaryCTA={{ text: live ? "Add to Chrome — it's free" : extensionCta.label, href: extensionCta.href, external: extensionCta.external }}
-    secondaryCTA={{ text: "Support the project", href: "#support" }}
-    mediaLabel="What Nyuchi Learning makes"
+    subtitle="Nyuchi Learning · forward-deployed for schools"
+    title="Built for your school. Not for every school."
+    description="We work inside your school, learn how it really runs, and build the tools it needs. Every project is architected to the open Bundu frameworks and standards, published open source, and runs your way: we manage it for you, or your own IT team does."
+    primaryCTA={{ text: "Work with us", href: headerCta.href, external: headerCta.external }}
+    secondaryCTA={{ text: "See what we've built", href: "#apps" }}
+    mediaLabel="How we work"
   >
-    <div slot="media" class="card p-6 md:p-8">
-      <p class="eyebrow">What Nyuchi Learning makes</p>
-      <ul class="divide-y divide-border">
+    <div slot="media" class="card home-hero-card">
+      <p class="eyebrow">How we work</p>
+      <ol class="home-steps">
         {
-          offerings.map((item) => (
-            <li class="flex items-center gap-3 py-3.5">
-              <span
-                aria-hidden="true"
-                class="inline-block h-2.5 w-2.5 shrink-0 rounded-full"
-                style={`background-color: var(--color-${item.mineral});`}
-              />
-              <span class="min-w-0">
-                <a
-                  href={item.href}
-                  {...(item.href.startsWith("http") ? { rel: "noopener noreferrer" } : {})}
-                  class="block font-serif text-h5 text-foreground hover:underline underline-offset-4"
-                >
-                  {item.name}
-                </a>
-                <span class="block truncate text-body-sm text-muted-foreground">{item.where}</span>
+          steps.map((step, i) => (
+            <li class="home-step">
+              <span class="home-step-n" aria-hidden="true">
+                {i + 1}
               </span>
-              <span
-                class:list={[
-                  "badge ml-auto shrink-0",
-                  item.status === "Live"
-                    ? "bg-malachite-container text-malachite-on-container"
-                    : "bg-muted text-muted-foreground",
-                ]}
-              >
-                {item.status}
+              <span class="home-step-text">
+                <span class="home-step-title">{step.title}</span>
+                <span class="home-step-body">{step.body}</span>
               </span>
             </li>
           ))
         }
-      </ul>
-      <p class="mt-4 text-body-sm text-muted-foreground text-pretty">
-        The open Bundu Education frameworks they build on are free to use, at
-        <a href="https://bundu.org/education" rel="noopener noreferrer" class="link">bundu.org/education</a>.
-      </p>
+      </ol>
     </div>
   </Hero>
 
-  <FactStrip
-    label="The same promise in every install"
-    facts={[
-      "Runs only on Toddle",
-      "Nothing from Toddle leaves your browser",
-      "No account, no analytics, no tracking",
-      "Flag concealing free, always",
-    ]}
-  />
-
-  <!-- How it works: the data-flow diagram, a first-class part of the page,
-       because it is the question a school asks first. -->
-  <Section bg="secondary" id="how-it-works" class="scroll-mt-24">
-    <SectionHeader
-      eyebrow="How it works"
-      title="Nothing from Toddle leaves your browser."
-      description="The extension reads what Toddle already shows you and redraws it on your screen. Here is everything it touches, and the only three things that ever go anywhere else."
-    />
-    <div class="mt-10 md:mt-14">
-      <DataFlow />
+  <Section id="from-inside" class="home-anchor home-band" bg="secondary">
+    <div class="home-founder">
+      <SectionHeader
+        eyebrow="Built from inside schools"
+        title="We have run school technology. That is why we build this way."
+        description="Nyuchi Learning was founded by Bryan Fawcett, who has spent his career inside schools: in the classroom and as an assistant principal, then running school IT, networks, privacy, governance and technology innovation at international schools in Zimbabwe, South Africa, Japan and Singapore. He has built tools for the schools he worked in, and knows what the big platforms leave out."
+      />
+      <div class="card home-card home-questions">
+        <p class="eyebrow">Four questions before we build anything</p>
+        <ol class="home-steps">
+          {
+            questions.map((q, i) => (
+              <li class="home-step">
+                <span class="home-step-n" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <span class="home-step-title">{q}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
     </div>
   </Section>
 
-  <!-- The outcome: the gradebook, before and after. -->
-  <Section>
+  <Section id="how-we-work" class="home-anchor">
     <SectionHeader
-      eyebrow="Toddle Enhancement Extension"
-      title="The whole gradebook, at a glance."
-      description="The gradebook Toddle gives you, with the views it is missing, and a way to project it."
+      eyebrow="Why forward-deployed"
+      title="Between a platform and a report, there is a gap."
+      description="Every school runs software that almost does what it needs. The last part, the part that is yours alone, is the part nobody builds for you. That is the part we build."
     />
-    <div class="mt-10 grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
-      <figure class="lg:col-span-7">
-        <div class="card overflow-hidden p-0">
-          <Picture
-            src={gradebookShot}
-            alt="The Toddle gradebook with each assessment's checklist, standards and learning goals expanded into a column per criterion, every student's result in its own cell. Test data."
-            formats={["avif", "webp"]}
-            widths={[640, 960, 1280]}
-            sizes="(min-width: 1024px) 720px, 100vw"
-            loading="lazy"
-            decoding="async"
-            class="block h-auto w-full"
-          />
-        </div>
-        <figcaption class="mt-3 text-caption text-muted-foreground">
-          Per-criterion columns, free. Test data; names covered.
-        </figcaption>
-      </figure>
-
-      <div class="grid gap-6 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
-        <div class="card p-6">
-          <p class="badge bg-muted text-muted-foreground">In Toddle today</p>
-          <ul class="mt-4 space-y-3">
-            {
-              before.map((item) => (
-                <li class="flex gap-2.5 text-body-sm text-muted-foreground">
-                  <Icon name="minus" class="mt-0.5 h-4 w-4 shrink-0" />
-                  <span class="text-pretty">{item}</span>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-        <div class="card p-6 ring-2 ring-primary">
-          <p class="badge-success">With the extension</p>
-          <ul class="mt-4 space-y-3">
-            {
-              after.map((item) => (
-                <li class="flex gap-2.5 text-body-sm text-foreground">
-                  <Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-malachite" />
-                  <span class="text-pretty">{item}</span>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-      </div>
+    <div class="home-grid">
+      {
+        contrast.map((c) => (
+          <article class:list={["card home-card", c.us && "home-card-us"]}>
+            <h3 class="home-card-title">{c.who}</h3>
+            <p class="home-card-body">{c.what}</p>
+          </article>
+        ))
+      }
     </div>
-    <div class="mt-10 flex flex-wrap gap-3">
-      <a
-        href={extensionCta.href}
-        {...(extensionCta.external ? { rel: "noopener noreferrer" } : {})}
-        class="btn-primary">{extensionCta.label}</a
-      >
-      <a href="/toddle-enhancement-extension" class="btn-ghost">
-        Everything it does <Icon name="arrow-right" class="h-4 w-4" />
+  </Section>
+
+  <Section id="apps" bg="secondary" class="home-anchor home-band">
+    <SectionHeader
+      eyebrow="What we've built"
+      title="Open tools for real school needs."
+      description="Three so far, each for a need we found inside schools, each with its own page. Open source, and built to sit beside the systems a school already runs."
+    />
+    <div class="home-grid">
+      {
+        products.map((p) => (
+          <article class="card home-card">
+            <span class="home-card-rule" aria-hidden="true" style={`--home-dot: var(--mineral-${p.mineral});`} />
+            <div class="home-card-head">
+              <p class="eyebrow">{p.kind}</p>
+              <span class:list={["badge", p.status === "Live" ? "home-badge-live" : "home-badge-soon"]}>
+                {p.status}
+              </span>
+            </div>
+            <div class="home-card-name">
+              {p.icon && (
+                <Picture
+                  src={lingoIcon}
+                  alt=""
+                  formats={["avif", "webp"]}
+                  widths={[40, 80]}
+                  sizes="40px"
+                  loading="lazy"
+                  class="home-app-icon"
+                />
+              )}
+              <h3 class="home-card-title">{p.name}</h3>
+            </div>
+            <p class="home-card-body">{p.body}</p>
+            <div class="home-actions">
+              <a class="btn-primary" href={p.primary.href} {...ext(p.primary.external)}>
+                {p.primary.text}
+              </a>
+              <a class="btn-ghost" href={p.more.href} {...ext(p.more.external)}>
+                {p.more.text} <Icon name="arrow-right" class="home-icon" />
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </Section>
+
+  <Section id="run" class="home-anchor">
+    <SectionHeader
+      eyebrow="Run it your way"
+      title="Yours to keep, however you run it."
+      description="Everything we build is published open source. Choose who runs it, and change your mind later: the code stays yours either way. Training for your staff comes with it."
+    />
+    <div class="home-grid home-grid-2">
+      {
+        run.map((item) => (
+          <article class="card home-card">
+            <h3 class="home-card-title">{item.title}</h3>
+            <p class="home-card-body">{item.body}</p>
+          </article>
+        ))
+      }
+    </div>
+    <div class="home-actions home-actions-band">
+      <a class="btn-primary" href={headerCta.href} {...ext(Boolean(headerCta.external))}>Work with us</a>
+      <a class="btn-ghost" href="https://nyuchi.com/learning" rel="noopener noreferrer">
+        Training programmes <Icon name="arrow-right" class="home-icon" />
       </a>
     </div>
   </Section>
 
-  <!-- The two products, and where the rest of the learning lives: nyuchi.com's
-       product cards, with status badges and a "Learn more" link. -->
-  <Section bg="secondary" class="border-y border-border">
+  <Section id="frameworks" bg="secondary" class="home-anchor home-band">
     <SectionHeader
-      eyebrow="Built by Nyuchi Learning"
-      title="Two products, ready to use today."
-      description="Both live on this site. The training and the open frameworks they grew from live with the rest of the Nyuchi and Bundu family."
+      eyebrow="Bundu frameworks and standards"
+      title="Open standards define how we build."
+      description="Everything we build is architected to the Bundu Foundation's open frameworks and standards: complete plans for a digital campus, digital literacy and the support behind them. They are free for any school to adopt, and we implement them with the schools that want help."
     />
-    <div class="mt-10 grid gap-6 md:grid-cols-2 md:gap-8">
-      <article class="card relative flex flex-col overflow-hidden p-6 md:p-8">
-        <div class="absolute inset-x-0 top-0 h-[3px] bg-gold" aria-hidden="true"></div>
-        <div class="flex items-start justify-between gap-4">
-          <p class="eyebrow mb-0">Classroom tools · Nyuchi Web Services</p>
-          <span class="badge-success shrink-0">{live ? "Live" : "Soon"}</span>
-        </div>
-        <h3 class="mt-3 font-serif text-h3 text-foreground text-balance">{toddleExtension.name}</h3>
-        <p class="mt-3 flex-1 text-body text-muted-foreground text-pretty">
-          A browser extension for the Toddle gradebook ({browsersLine}). It expands every rubric into
-          per-criterion columns, exports the lot to Excel or CSV, and conceals student flags with
-          one free switch when you share your screen.
-        </p>
-        <div class="mt-6 flex flex-wrap items-center gap-3">
-          <a href={extensionCta.href} {...(extensionCta.external ? { rel: "noopener noreferrer" } : {})} class="btn-primary">
-            {extensionCta.label}
-          </a>
-          <a href="/toddle-enhancement-extension" class="btn-ghost">
-            Learn more <Icon name="arrow-right" class="h-4 w-4" />
-          </a>
-        </div>
-      </article>
-
-      <article class="card relative flex flex-col overflow-hidden p-6 md:p-8">
-        <div class="absolute inset-x-0 top-0 h-[3px] bg-malachite" aria-hidden="true"></div>
-        <div class="flex items-start justify-between gap-4">
-          <p class="eyebrow mb-0">Language learning · Part of Mukoko by Nyuchi</p>
-          <span class="badge-success shrink-0">Live</span>
-        </div>
-        <div class="mt-3 flex items-center gap-3">
-          <Picture
-            src={lingoIcon}
-            alt=""
-            formats={["avif", "webp"]}
-            widths={[40, 80]}
-            sizes="40px"
-            loading="lazy"
-            class="h-10 w-10 shrink-0 rounded-lg"
-          />
-          <h3 class="font-serif text-h3 text-foreground text-balance">{mukokoLingo.name}</h3>
-        </div>
-        <p class="mt-3 flex-1 text-body text-muted-foreground text-pretty">
-          Language training for schools, businesses and government. Shona, Ndebele,
-          English and Chinese (Swahili in beta), five phrases a day, with Shamwari, an AI
-          tutor that adapts to each learner. Set the work and see each learner's progress.
-        </p>
-        <div class="mt-6 flex flex-wrap items-center gap-3">
-          <a href={mukokoLingo.url} rel="noopener noreferrer" class="btn-primary">Start learning</a>
-          <a href="/mukoko-lingo" class="btn-ghost">
-            Learn more <Icon name="arrow-right" class="h-4 w-4" />
-          </a>
-        </div>
-      </article>
-    </div>
-
-    <div class="mt-6 grid gap-6 md:mt-8 md:grid-cols-2 md:gap-8">
+    <div class="home-grid">
       {
-        surfaces.map((surface) => (
-          <article class="card-hover flex h-full flex-col p-6 md:p-8">
-            <div class="mb-3 flex items-center gap-2">
-              <span
-                aria-hidden="true"
-                class="inline-block h-2 w-2 rounded-full"
-                style={`background-color: var(--color-${surface.mineral});`}
-              />
-              <p class="text-caption font-semibold uppercase tracking-wider text-muted-foreground">
-                {surface.eyebrow}
-              </p>
-            </div>
-            <h3 class="font-serif text-h4 text-foreground text-balance">{surface.name}</h3>
-            <p class="mt-3 flex-1 text-body-sm text-muted-foreground text-pretty">
-              {surface.description}
-            </p>
-            <a
-              href={surface.href}
-              rel="noopener noreferrer"
-              class="mt-5 inline-flex items-center gap-1.5 self-start text-body-sm font-medium text-foreground transition-opacity hover:opacity-80"
-            >
-              {surface.cta}
-              <Icon name="arrow-right" class="h-4 w-4" />
+        frameworks.list.map((f) => (
+          <article class="card home-card">
+            <span class="home-card-rule" aria-hidden="true" style={`--home-dot: var(--mineral-${f.mineral});`} />
+            <p class="eyebrow">{f.role}</p>
+            <h3 class="home-card-title">{f.name}</h3>
+            <p class="home-card-body">{f.summary}</p>
+            <ul class="home-points">
+              {f.points.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+            <a class="home-card-link" href={f.href} rel="noopener noreferrer">
+              Read the framework <Icon name="arrow-right" class="home-icon" />
             </a>
           </article>
         ))
@@ -365,52 +316,6 @@ const faq = [
     </div>
   </Section>
 
-  <!-- Support the project: free and open source, and three ways to help. -->
-  <Section id="support" class="scroll-mt-24">
-    <SectionHeader
-      eyebrow="Support the project"
-      title="Free and open source. Built in Zimbabwe, for teachers everywhere."
-      description="Every feature of the Toddle Enhancement Extension is free for everyone, and its code is public under the Apache License 2.0. Nothing to buy; plenty of ways to help."
-    />
-    <div class="mt-10">
-      <SupportProject />
-    </div>
-    <p class="mt-4 text-center text-body-sm">
-      <a href="/toddle-enhancement-extension#support" class="link">Contributing, refunds and the small print</a>
-    </p>
-  </Section>
-
-  <!-- Proof. Only what is true today; see the TODO in TrustPoints.astro for
-       what the owner can add (quotes, ratings, numbers) when they exist. -->
-  <Section bg="secondary" class="border-y border-border">
-    <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
-      <div class="lg:col-span-4">
-        <SectionHeader
-          eyebrow="For whoever has to sign this off"
-          title="Built to be checked, not taken on trust."
-          description="Every claim here is in the privacy policy and the security page, and the extension's own data schema lists every field it reads."
-        />
-        <div class="mt-6 flex flex-wrap gap-3">
-          <a href="/legal/security" class="btn-outline">Security page</a>
-          <a href="/legal/privacy" class="btn-ghost">Privacy policy</a>
-        </div>
-      </div>
-      <div class="lg:col-span-8 lg:pt-10">
-        <TrustPoints />
-        <p class="mt-8 text-body-sm text-muted-foreground">
-          On the
-          <a href={toddleExtension.webStore} class="link" target="_blank" rel="noopener noreferrer"
-            >Chrome Web Store</a
-          >: rated {toddleExtension.storeStats.rating} out of 5
-          ({toddleExtension.storeStats.ratings}
-          {toddleExtension.storeStats.ratings === 1 ? "rating" : "ratings"}), with
-          {toddleExtension.storeStats.users} users, as of {toddleExtension.storeStats.asOf}.
-        </p>
-        <!-- TODO(owner): a real quote from a teacher or IT lead goes here,
-             with their name, role and school, and their permission. -->
-      </div>
-    </div>
-  </Section>
 
   <Section>
     <SectionHeader
@@ -419,15 +324,15 @@ const faq = [
       description="Short answers to what schools ask us most."
       align="center"
     />
-    <div class="mt-10">
+    <div class="home-faq">
       <Faq items={faq} />
     </div>
   </Section>
 
   <CtaBand
-    title="Try it on your next gradebook."
-    description="Install it in one click. Every feature is free, for a teacher or a whole school, and the code is open source."
-    primary={{ text: extensionCta.label, href: extensionCta.href, external: extensionCta.external }}
-    secondary={{ text: "Talk to us about a school", href: toddleExtension.enquiry }}
+    title="Tell us what your school needs."
+    description="We'll come and see how it works, and build it to open standards, for you to keep."
+    primary={{ text: "Work with us", href: headerCta.href, external: headerCta.external }}
+    secondary={{ text: "See what we've built", href: "#apps" }}
   />
 </BaseLayout>
