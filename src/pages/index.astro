@@ -16,7 +16,8 @@
  *
  * The page's own sections are plain CSS reading tokens
  * (src/styles/site/home.css, issue 153), the hero included: one large serif
- * statement in the manner of anthropic.com, then the four steps on hairlines.
+ * statement in the manner of anthropic.com over the Bundu scene (issue 160),
+ * then the four steps on hairlines.
  * Sections, cards and buttons are @bundu/ui's and move with the kit.
  */
 import { Picture } from "astro:assets";
@@ -26,6 +27,7 @@ import Icon from "@bundu/ui/Icon.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Faq from "../components/Faq.astro";
 import CtaBand from "../components/CtaBand.astro";
+import BunduScene from "../components/BunduScene.astro";
 import {
   browsersLine,
   campusPass,
@@ -150,12 +152,13 @@ const faq = [
 ---
 
 <BaseLayout title={title} description={description} canonical="/">
-  <section class="home-hero" aria-labelledby="home-hero-title">
-    <div class="container-custom">
+  <section class="home-hero" aria-labelledby="home-hero-title" data-bundu-host>
+    <BunduScene />
+    <div class="container-custom home-hero-inner">
       <p class="home-hero-kicker">Nyuchi Learning · forward-deployed for schools</p>
       <h1 id="home-hero-title" class="home-hero-title">
         <span class="home-hero-lead">Built for your school, not for every school.</span>
-        We work inside your school, build the open tools that fill the gaps in its tech stack and connect its systems, and hand them over for you to run.
+        We build the open tools that fill the gaps in its tech stack, and hand them over.
       </h1>
       <div class="home-hero-actions">
         <a
@@ -163,23 +166,26 @@ const faq = [
           {...(headerCta.external ? { rel: "noopener noreferrer" } : {})}
           class="btn-primary">Work with us</a
         >
-        <a href="#apps" class="btn-outline">See what we've built</a>
+        <a href="#apps" class="btn-outline home-hero-outline">See what we've built</a>
       </div>
-      <ol class="home-hero-steps" aria-label="How we work">
-        {
-          steps.map((step, i) => (
-            <li class="home-hero-step">
-              <span class="home-hero-step-n" aria-hidden="true">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span class="home-hero-step-title">{step.title}</span>
-              <span class="home-hero-step-body">{step.body}</span>
-            </li>
-          ))
-        }
-      </ol>
     </div>
   </section>
+
+  <div class="container-custom home-steps-band">
+    <ol class="home-hero-steps" aria-label="How we work">
+      {
+        steps.map((step, i) => (
+          <li class="home-hero-step">
+            <span class="home-hero-step-n" aria-hidden="true">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <span class="home-hero-step-title">{step.title}</span>
+            <span class="home-hero-step-body">{step.body}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
 
   <Section id="from-inside" class="home-anchor home-band" bg="secondary">
     <div class="home-founder">

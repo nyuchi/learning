@@ -1,0 +1,31 @@
+---
+/**
+ * The Bundu scene behind a hero (issue 160). Put it first inside the element
+ * it should fill, and mark that element data-bundu-host (it must be
+ * positioned, and clip its overflow). The scene is decoration: the canvas is
+ * hidden from assistive technology, and the button pauses it (WCAG 2.2.2).
+ * The painting is src/scripts/bundu-scene.js; the look of the canvas and the
+ * button is the page's (src/styles/site/home.css).
+ */
+---
+
+<canvas class="bundu-scene" data-bundu-scene aria-hidden="true"></canvas>
+<button class="bundu-scene-toggle" type="button" data-bundu-toggle aria-pressed="false">Pause animation</button>
+
+<script>
+  import { mountBunduScene } from "../scripts/bundu-scene.js";
+
+  for (const canvas of document.querySelectorAll("[data-bundu-scene]")) {
+    const host = canvas.closest("[data-bundu-host]");
+    if (!host) continue;
+    const scene = mountBunduScene(canvas, host);
+    const toggle = host.querySelector("[data-bundu-toggle]");
+    let paused = false;
+    toggle?.addEventListener("click", () => {
+      paused = !paused;
+      toggle.setAttribute("aria-pressed", String(paused));
+      toggle.textContent = paused ? "Play animation" : "Pause animation";
+      scene.setPaused(paused);
+    });
+  }
+</script>

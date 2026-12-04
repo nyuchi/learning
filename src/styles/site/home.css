@@ -25,11 +25,84 @@
  * the four steps of an engagement on hairlines, with no card around them.
  */
 .home-hero {
-  padding-block: var(--space-4xl) var(--space-3xl);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
 
-  @media (min-width: 64rem) {
-    padding-block: var(--space-5xl) var(--space-4xl);
+/* The statement sits over the calm left of the scene; the foot of the hero
+   is left to the scene's ground and the soil below it. */
+.home-hero-inner {
+  position: relative;
+  z-index: 1;
+  padding-block: var(--space-3xl) calc(var(--space-6xl) * 3);
+
+  @media (min-width: 56.25rem) {
+    min-block-size: min(86svh, 47.5rem);
+    padding-block: var(--space-5xl) calc(var(--space-6xl) * 2.4);
   }
+}
+
+/* The Bundu scene (src/components/BunduScene.astro, issue 160): it fills
+   the hero and fades out toward the statement, so text never sits on it. On
+   a phone it is a band along the foot instead. The light in its root
+   network is this site's brand colour. */
+.bundu-scene {
+  --scene-accent: var(--site-scene-accent);
+
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, transparent 48%, #000 64%);
+
+  @media (min-width: 56.25rem) {
+    mask-image: linear-gradient(to right, transparent 12%, #000 52%);
+  }
+}
+
+/* Pauses the scene (WCAG 2.2.2). Nothing moves under reduced motion, so
+   there is nothing to pause. */
+.bundu-scene-toggle {
+  position: absolute;
+  inset-block-end: var(--space-base);
+  inset-inline-start: var(--space-page-x);
+  z-index: 2;
+
+  @media (min-width: 56.25rem) {
+    inset-block: var(--space-base) auto;
+    inset-inline: auto var(--space-page-x);
+  }
+
+  min-block-size: var(--target-floor);
+  padding-inline: var(--space-base);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--r-full);
+  background-color: color-mix(in oklab, var(--background) 82%, transparent);
+  color: var(--foreground);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+}
+
+/* The outline pill stands on the scene's sky: give it the page behind it. */
+.home-hero-outline {
+  background-color: color-mix(in oklab, var(--background) 72%, transparent);
+}
+
+.home-steps-band {
+  padding-block: var(--space-2xl) var(--space-3xl);
 }
 
 .home-hero-kicker {
@@ -41,7 +114,7 @@
 }
 
 .home-hero-title {
-  max-inline-size: 30ch;
+  max-inline-size: 21ch;
   margin: 0;
   color: var(--muted-foreground);
   font-family: var(--font-family-serif);
@@ -66,7 +139,7 @@
 .home-hero-steps {
   display: grid;
   gap: var(--space-xl);
-  margin: var(--space-3xl) 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 
