@@ -62,8 +62,14 @@ minimums). This site is moving the same way (issue 153), in steps:
    already sets: a browser comparison of every page, in light and dark, at
    phone and desktop width, found no change. It adds Mzizi's tokens the kit
    does not have, such as `--measure` and `--ring-width`.
-3. Next: pages and components move from Tailwind utilities to plain CSS that
-   reads the tokens, one at a time, each checked with `vp run qa`.
+3. **In progress.** Pages and components move from Tailwind utilities to
+   plain CSS that reads the tokens, one at a time, each checked with
+   `vp run qa` and a screenshot comparison. Done: the accessibility statement
+   (`src/styles/site/document.css`, which the legal pages will share).
+   `src/styles/site/tokens.css` holds the few values Mzizi's tokens do not
+   have (this site's fluid heading sizes and their letter-spacing), and
+   `tests/plain-css.test.ts` keeps a converted page off utility classes and
+   its stylesheet on tokens.
    `floor.css` comes in with the first page on Mzizi's `data-slot` pattern.
    Loaded now, it would size `@bundu/ui`'s buttons by the kit's 49px floor,
    not Mzizi's.
