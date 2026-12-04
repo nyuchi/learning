@@ -67,7 +67,11 @@ export const legalPages: NavLink[] = [
 export const primaryNav: NavLink[] = [
   { label: "Toddle extension", href: "/toddle-enhancement-extension" },
   { label: "Mukoko Lingo", href: "/mukoko-lingo" },
-  { label: "Programmes", href: "https://www.nyuchi.com/learning", external: true },
+  {
+    label: "Programmes",
+    href: "https://www.nyuchi.com/learning",
+    external: true,
+  },
   { label: "Frameworks", href: "https://bundu.org/education", external: true },
 ];
 
@@ -131,13 +135,21 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
   {
     title: "Company",
     links: [
-      { label: "Nyuchi Africa", href: "https://www.nyuchi.com", external: true },
+      {
+        label: "Nyuchi Africa",
+        href: "https://www.nyuchi.com",
+        external: true,
+      },
       {
         label: "Web Services",
         href: "https://www.nyuchi.com/products/web-services",
         external: true,
       },
-      { label: "Contact", href: "https://www.nyuchi.com/contact", external: true },
+      {
+        label: "Contact",
+        href: "https://www.nyuchi.com/contact",
+        external: true,
+      },
     ],
   },
   {
