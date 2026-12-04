@@ -5,8 +5,9 @@
  * Nyuchi Learning is a forward-deployed company that builds for schools
  * (owner): it builds for each school's own needs, not a generic one; the
  * Bundu frameworks and standards define how it builds and architects; and
- * its tools are published open source, run by Nyuchi or by the school's own
- * IT. It grew from its founder's career inside schools (bryanfawcett.com),
+ * its tools are published open source and handed over: it advocates for
+ * schools' independence and sells no support or maintenance, acting as a
+ * go-between only for a smaller or rural school that can't run it alone. It grew from its founder's career inside schools (bryanfawcett.com),
  * told here without naming the schools.
  *
  * The apps carry equal weight: Mukoko Lingo, the Toddle Enhancement
@@ -37,7 +38,7 @@ import lingoIcon from "../assets/lingo/icon.png";
 
 const title = "Nyuchi Learning: software built for your school, to open standards";
 const description =
-  "Nyuchi Learning works inside schools and builds the tools each one needs, architected to the open Bundu frameworks and standards, published open source, and run by us or by the school's own IT. Its apps: Mukoko Lingo, the Toddle Enhancement Extension and CampusPass.";
+  "Nyuchi Learning works inside schools and builds the tools each one needs, architected to the open Bundu frameworks and standards, published open source, and handed over for the school to run. Its apps: Mukoko Lingo, the Toddle Enhancement Extension and CampusPass.";
 
 const extensionLive = Boolean(toddleExtension.webStore);
 
@@ -46,7 +47,7 @@ const steps = [
   { title: "Embed", body: "We work inside your school, with your teachers, IT and leadership." },
   { title: "Build for your school", body: "Software for how your school actually works, not a generic workflow." },
   { title: "Built to Bundu standards", body: "Architected to the open Bundu frameworks and standards, and published open source." },
-  { title: "Run it your way", body: "We manage the deployment for you, or your own IT team runs it." },
+  { title: "Hand it over", body: "Your IT team runs it from day one, with training. We step back." },
 ];
 
 /* The founder's four questions, in his words (bryanfawcett.com/experience). */
@@ -57,15 +58,15 @@ const questions = [
   "Who will maintain it?",
 ];
 
-/* The two ways to run anything we build. */
+/* Handover is the goal (owner): schools run what we build. */
 const run = [
   {
-    title: "We run it for you",
-    body: "We deploy it, host it, keep it updated and support your staff. Your school gets the tool without the upkeep.",
+    title: "Your IT team runs it",
+    body: "The default. Every project is published open source and handed over with training: deploy it on your own systems, change it to suit you, and keep it. You don't need us afterwards.",
   },
   {
-    title: "Your IT team runs it",
-    body: "Every project is published open source. Deploy it on your own systems, change it to suit you, and keep it, with or without us.",
+    title: "A smaller or rural school",
+    body: "If your school can't run it alone yet, we act as the go-between: we stand it up and keep it going while your people learn to, then hand it over.",
   },
 ];
 
@@ -81,7 +82,7 @@ const contrast = [
   },
   {
     who: "Nyuchi Learning",
-    what: "We build for your school's own needs, to open standards, beside the systems you already run. Then it's yours: we run it, or your IT team does.",
+    what: "We build for your school's own needs, to open standards, beside the systems you already run. Then we hand it over, and your school runs it.",
     us: true,
   },
 ];
@@ -130,8 +131,12 @@ const faq = [
     a: `<p>We work inside your school, with the people who will use what we build, instead of selling you a product from outside. We learn how your school runs, then build for that.</p>`,
   },
   {
-    q: "Can our own IT team run what you build?",
-    a: `<p>Yes. Every project is published open source, so your IT team can deploy it on your own systems, change it and keep it. If you would rather not, we deploy, host and maintain it for you.</p>`,
+    q: "Will we depend on you?",
+    a: `<p>That is the point. Every project is published open source and handed over to your IT team with training, so you can run it, change it and keep it without us. We don't sell support contracts.</p>`,
+  },
+  {
+    q: "What if our school has no IT team?",
+    a: `<p>For a smaller or rural school that can't run it alone, we act as the go-between: we stand it up and keep it going while your people learn, and hand it over when they're ready.</p>`,
   },
   {
     q: "Why small tools instead of one big system?",
@@ -150,7 +155,7 @@ const faq = [
     variant="showcase"
     subtitle="Nyuchi Learning · forward-deployed for schools"
     title="Built for your school. Not for every school."
-    description="We work inside your school, learn how it really runs, and build the tools it needs. Every project is architected to the open Bundu frameworks and standards, published open source, and runs your way: we manage it for you, or your own IT team does."
+    description="We work inside your school, learn how it really runs, and build the tools it needs. Every project is architected to the open Bundu frameworks and standards, published open source, and handed over for your school to run. Your independence is the goal."
     primaryCTA={{ text: "Work with us", href: headerCta.href, external: headerCta.external }}
     secondaryCTA={{ text: "See what we've built", href: "#apps" }}
     mediaLabel="How we work"
@@ -264,11 +269,11 @@ const faq = [
     </div>
   </Section>
 
-  <Section id="run" class="home-anchor">
+  <Section id="handover" class="home-anchor">
     <SectionHeader
-      eyebrow="Run it your way"
-      title="Yours to keep, however you run it."
-      description="Everything we build is published open source. Choose who runs it, and change your mind later: the code stays yours either way. Training for your staff comes with it."
+      eyebrow="Handover, not support contracts"
+      title="Built to be handed over."
+      description="We advocate for schools' independence. Everything we build is published open source and handed over with training, so your school owns and runs it. We don't sell support or maintenance."
     />
     <div class="home-grid home-grid-2">
       {
@@ -331,7 +336,7 @@ const faq = [
 
   <CtaBand
     title="Tell us what your school needs."
-    description="We'll come and see how it works, and build it to open standards, for you to keep."
+    description="We'll come and see how it works, build it to open standards, and hand it over for you to run."
     primary={{ text: "Work with us", href: headerCta.href, external: headerCta.external }}
     secondary={{ text: "See what we've built", href: "#apps" }}
   />

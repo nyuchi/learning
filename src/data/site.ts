@@ -12,7 +12,7 @@ export const site = {
   url: "https://learning.nyuchi.com",
   parent: { name: "Nyuchi Africa", url: "https://nyuchi.com" },
   description:
-    "Nyuchi Learning works inside schools and builds the tools each one needs: architected to the open Bundu frameworks and standards, published open source, and run by us or by the school's own IT.",
+    "Nyuchi Learning works inside schools and builds the tools each one needs: architected to the open Bundu frameworks and standards, published open source, and handed over for the school to run.",
 } as const;
 
 /**
