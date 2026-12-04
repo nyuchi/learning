@@ -10,7 +10,7 @@ export const site = {
   name: "Nyuchi Learning",
   wordmark: "Nyuchi Learning",
   url: "https://learning.nyuchi.com",
-  parent: { name: "Nyuchi Africa", url: "https://nyuchi.com" },
+  parent: { name: "Nyuchi Africa", url: "https://www.nyuchi.com" },
   description:
     "The Nyuchi Learning surface: training programmes, the open Bundu Education frameworks, Mukoko Lingo for languages, and the classroom tools Nyuchi Web Services builds for schools.",
 } as const;
@@ -67,14 +67,14 @@ export const legalPages: NavLink[] = [
 export const primaryNav: NavLink[] = [
   { label: "Toddle extension", href: "/toddle-enhancement-extension" },
   { label: "Mukoko Lingo", href: "/mukoko-lingo" },
-  { label: "Programmes", href: "https://nyuchi.com/learning", external: true },
+  { label: "Programmes", href: "https://www.nyuchi.com/learning", external: true },
   { label: "Frameworks", href: "https://bundu.org/education", external: true },
 ];
 
 /** The header's quieter link, beside the page's primary call to action. */
 export const headerCta: NavLink = {
   label: "Talk to us",
-  href: "https://nyuchi.com/contact",
+  href: "https://www.nyuchi.com/contact",
   external: true,
 };
 
@@ -89,7 +89,7 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
     links: [
       {
         label: "Programmes",
-        href: "https://nyuchi.com/learning",
+        href: "https://www.nyuchi.com/learning",
         external: true,
       },
       {
@@ -131,13 +131,13 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
   {
     title: "Company",
     links: [
-      { label: "Nyuchi Africa", href: "https://nyuchi.com", external: true },
+      { label: "Nyuchi Africa", href: "https://www.nyuchi.com", external: true },
       {
         label: "Web Services",
-        href: "https://nyuchi.com/products/web-services",
+        href: "https://www.nyuchi.com/products/web-services",
         external: true,
       },
-      { label: "Contact", href: "https://nyuchi.com/contact", external: true },
+      { label: "Contact", href: "https://www.nyuchi.com/contact", external: true },
     ],
   },
   {
