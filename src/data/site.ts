@@ -11,6 +11,12 @@ export const site = {
   wordmark: "Nyuchi Learning",
   url: "https://learning.nyuchi.com",
   parent: { name: "Nyuchi Africa", url: "https://nyuchi.com" },
+  /* The picture a shared link shows (issue 161): 1200 by 630, made by
+     scripts/og-image.mjs from the Bundu scene. */
+  shareImage: {
+    path: "/brand/og.jpg",
+    alt: "Nyuchi Learning: built for your school, not for every school. A baobab and an umbrella thorn at sunset, their roots joined underground.",
+  },
   description:
     "Nyuchi Learning works inside schools and builds the tools each one needs: architected to the open Bundu frameworks and standards, published open source, and handed over for the school to run.",
 } as const;
