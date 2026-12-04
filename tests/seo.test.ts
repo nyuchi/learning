@@ -538,11 +538,12 @@ describe("the pages people search for", () => {
   ]) {
     it(`${page} keeps its title within 60 characters and its description within 160 (issue 161)`, () => {
       const html = built(page);
+      /* &amp; last, so "&amp;quot;" stays "&quot;" and is not unescaped twice */
       const decode = (text: string) =>
         text
           .replace(/&#39;|&apos;/g, "'")
-          .replace(/&amp;/g, "&")
-          .replace(/&quot;/g, '"');
+          .replace(/&quot;/g, '"')
+          .replace(/&amp;/g, "&");
       const title = decode(/<title>([^<]+)<\/title>/.exec(html)![1]);
       const description = decode(
         /<meta name="description" content="([^"]+)"/.exec(html)![1],
