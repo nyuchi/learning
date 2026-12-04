@@ -1,0 +1,401 @@
+/*
+ * The home page's own sections (issue 158): how a forward-deployed
+ * engagement runs, why it differs, the open apps, the frameworks and what
+ * comes with an engagement. Plain CSS reading tokens only
+ * (issue 153). The cards, buttons, badges, eyebrows and sections around them
+ * are @bundu/ui's shared classes and move with the kit.
+ *
+ * Mobile first: one column, then three from 64rem.
+ */
+
+/* An in-page target (#frameworks, #products) clears the sticky header. */
+.home-anchor {
+  scroll-margin-top: var(--space-4xl);
+}
+
+/* A section on the secondary background, between hairlines. */
+.home-band {
+  border-block: var(--border-width) solid var(--border);
+}
+
+/*
+ * The hero: one large serif statement, in the manner of anthropic.com. The
+ * lead sentence is in the foreground; the rest of the statement continues
+ * in the muted foreground, at the same size. Below it, the two pills, then
+ * the four steps of an engagement on hairlines, with no card around them.
+ */
+.home-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* The statement sits over the calm left of the scene; the foot of the hero
+   is left to the scene's ground and the soil below it. */
+.home-hero-inner {
+  position: relative;
+  z-index: 1;
+  padding-block: var(--space-3xl) calc(var(--space-6xl) * 3);
+
+  @media (min-width: 56.25rem) {
+    min-block-size: min(86svh, 47.5rem);
+    padding-block: var(--space-5xl) calc(var(--space-6xl) * 2.4);
+  }
+}
+
+/* The Bundu scene (src/components/BunduScene.astro, issue 160): it fills
+   the hero and fades out toward the statement, so text never sits on it. On
+   a phone it is a band along the foot instead. The light in its root
+   network is this site's brand colour. */
+.bundu-scene {
+  --scene-accent: var(--site-scene-accent);
+
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, transparent 48%, #000 64%);
+
+  @media (min-width: 56.25rem) {
+    mask-image: linear-gradient(to right, transparent 12%, #000 52%);
+  }
+}
+
+/* Pauses the scene (WCAG 2.2.2). Nothing moves under reduced motion, so
+   there is nothing to pause. */
+.bundu-scene-toggle {
+  position: absolute;
+  inset-block-end: var(--space-base);
+  inset-inline-start: var(--space-page-x);
+  z-index: 2;
+
+  @media (min-width: 56.25rem) {
+    inset-block: var(--space-base) auto;
+    inset-inline: auto var(--space-page-x);
+  }
+
+  min-block-size: var(--target-floor);
+  padding-inline: var(--space-base);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--r-full);
+  background-color: color-mix(in oklab, var(--background) 82%, transparent);
+  color: var(--foreground);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+}
+
+/* The outline pill stands on the scene's sky: give it the page behind it. */
+.home-hero-outline {
+  background-color: color-mix(in oklab, var(--background) 72%, transparent);
+}
+
+.home-steps-band {
+  padding-block: var(--space-2xl) var(--space-3xl);
+}
+
+.home-hero-kicker {
+  margin: 0 0 var(--space-lg);
+  color: var(--muted-foreground);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  letter-spacing: 0.02em;
+}
+
+.home-hero-title {
+  max-inline-size: 21ch;
+  margin: 0;
+  color: var(--muted-foreground);
+  font-family: var(--font-family-serif);
+  font-size: var(--site-fs-hero);
+  font-weight: 400;
+  line-height: var(--site-lh-hero);
+  letter-spacing: var(--site-tracking-h1);
+  text-wrap: balance;
+}
+
+.home-hero-lead {
+  color: var(--foreground);
+}
+
+.home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-block-start: var(--space-2xl);
+}
+
+.home-hero-steps {
+  display: grid;
+  gap: var(--space-xl);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: 40rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (min-width: 64rem) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-2xl);
+  }
+}
+
+.home-hero-step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding-block-start: var(--space-base);
+  border-block-start: var(--border-width) solid var(--foreground);
+}
+
+.home-hero-step-n {
+  color: var(--muted-foreground);
+  font-family: var(--font-family-mono);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+
+.home-hero-step-title {
+  color: var(--foreground);
+  font-family: var(--font-family-serif);
+  font-size: var(--fs-h5);
+  font-weight: var(--fw-h5);
+  line-height: var(--lh-h5);
+}
+
+.home-hero-step-body {
+  color: var(--muted-foreground);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+
+.home-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-base);
+  padding-block: var(--space-md);
+
+  & + & {
+    border-top: var(--border-width) solid var(--border);
+  }
+}
+
+/* The step number, in a round gold mark. */
+.home-step-n {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--space-xl);
+  block-size: var(--space-xl);
+  border-radius: var(--r-full);
+  background-color: var(--mineral-gold-container);
+  color: var(--mineral-gold-on-container);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-h5);
+  line-height: var(--lh-small);
+}
+
+.home-step-title {
+  font-family: var(--font-family-serif);
+  font-size: var(--fs-h5);
+  font-weight: var(--fw-h5);
+  line-height: var(--lh-h5);
+  color: var(--foreground);
+}
+
+.home-step-body {
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--muted-foreground);
+  text-wrap: pretty;
+}
+
+/* Three equal columns from 64rem: the frameworks, the help, the products. */
+.home-grid {
+  display: grid;
+  gap: var(--space-lg);
+  margin-block-start: var(--space-xl-plus);
+
+  @media (min-width: 64rem) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-xl);
+  }
+}
+
+.home-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: var(--space-lg);
+
+  @media (min-width: 48rem) {
+    padding: var(--space-xl);
+  }
+}
+
+/* The mineral rule across the top of a framework or product card. */
+.home-card-rule {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  block-size: var(--border-width-strong);
+  background-color: var(--home-dot);
+}
+
+.home-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-base);
+}
+
+.home-card-name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.home-app-icon {
+  flex-shrink: 0;
+  inline-size: var(--space-xl-plus);
+  block-size: var(--space-xl-plus);
+  border-radius: var(--r-md);
+}
+
+.home-card-title {
+  margin: var(--space-sm) 0 0;
+  font-family: var(--font-family-serif);
+  font-size: var(--site-fs-h3);
+  font-weight: var(--fw-h3);
+  line-height: var(--lh-h3);
+  letter-spacing: var(--site-tracking-h3);
+  color: var(--foreground);
+  text-wrap: balance;
+}
+
+.home-card-name .home-card-title {
+  margin: 0;
+}
+
+.home-card-body {
+  flex: 1;
+  margin: var(--space-md) 0 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--muted-foreground);
+  text-wrap: pretty;
+}
+
+.home-points {
+  margin: var(--space-base) 0 0;
+  padding-inline-start: var(--space-base-plus);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--muted-foreground);
+  list-style: disc outside;
+
+  & > li + li {
+    margin-block-start: var(--space-xs);
+  }
+
+  & > li::marker {
+    color: var(--site-marker);
+  }
+}
+
+.home-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs-plus);
+  align-self: flex-start;
+  margin-block-start: var(--space-lg);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-h5);
+  line-height: var(--lh-small);
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: var(--space-xs);
+}
+
+.home-icon {
+  inline-size: var(--space-base);
+  block-size: var(--space-base);
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+  margin-block-start: var(--space-lg);
+}
+
+.home-actions-band {
+  margin-block-start: var(--space-xl-plus);
+}
+
+/* Nyuchi Learning's column in the comparison, picked out in gold. */
+.home-card-us {
+  box-shadow: inset 0 0 0 var(--border-width-strong) var(--mineral-gold);
+}
+
+/* A product's status: live in malachite, beta and soon muted. */
+.home-badge-live {
+  flex-shrink: 0;
+  background-color: var(--mineral-malachite-container);
+  color: var(--mineral-malachite-on-container);
+}
+
+.home-badge-soon {
+  flex-shrink: 0;
+  background-color: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.home-faq {
+  margin-block-start: var(--space-xl-plus);
+}
+
+/* Built from inside schools: the story beside the four questions. */
+.home-founder {
+  display: grid;
+  gap: var(--space-xl);
+  align-items: start;
+
+  @media (min-width: 64rem) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-2xl);
+  }
+}
+
+.home-questions .home-step {
+  align-items: center;
+}
+
+/* Two equal columns from 48rem: the two ways to run it. */
+.home-grid-2 {
+  @media (min-width: 48rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -15,6 +15,9 @@ export default defineConfig({
     endOfLine: "lf",
     trailingComma: "all",
     sortPackageJson: false,
+    // Copied byte for byte from the Mzizi registry (scripts/sync-mzizi-css.mjs);
+    // .prettierignore skips the same path, and tests/toolchain.test.ts holds the two.
+    ignorePatterns: ["src/styles/mzizi/**"],
     overrides: [
       {
         files: ["*.md", "*.mdx"],

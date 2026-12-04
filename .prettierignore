@@ -40,3 +40,7 @@ pnpm-lock.yaml
 #
 # These files are still type-checked by `npm run check` (astro check).
 *.astro
+
+# Mzizi's tokens.css, copied byte for byte from the registry by
+# scripts/sync-mzizi-css.mjs (issue 153). vite.config.ts's fmt block skips it too.
+src/styles/mzizi/

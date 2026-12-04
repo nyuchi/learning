@@ -15,9 +15,22 @@
  * Nothing in this repo should ever redefine a token. If a colour looks wrong,
  * it is wrong in @bundu/ui, and fixing it there fixes every Nyuchi surface.
  */
+/* Mzizi's tokens.css (issue 153): values only, light and dark, copied from
+   the registry by scripts/sync-mzizi-css.mjs. It sits in the first, lowest
+   layer, so a name @bundu/ui or Tailwind also defines keeps the site's
+   current value while pages move to plain CSS; once they have moved,
+   Tailwind and the kit go, and tokens.css is the site's one source of
+   values. floor.css joins with the first page on Mzizi's data-slot pattern. */
+@layer mzizi-tokens;
+@import "./mzizi/tokens.css" layer(mzizi-tokens);
 @import "tailwindcss";
 @import "@bundu/ui/styles/globals.css";
 @import "@bundu/ui/styles/brand-nyuchi.css";
+/* The site's plain CSS (issue 153), reading tokens only. Unlayered, so it is
+   not overridden by the kit's layered rules on the elements that use it. */
+@import "./site/tokens.css";
+@import "./site/document.css";
+@import "./site/home.css";
 
 @config "../../tailwind.config.mjs";
 

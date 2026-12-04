@@ -38,6 +38,11 @@ jobs:
       - name: Format, lint and type-check
         run: vp run check
 
+      # Mzizi's tokens.css is copied from the registry at a pinned commit
+      # (issue 153); this fails if the copy was edited or no longer matches.
+      - name: Mzizi tokens match the registry
+        run: vpx scripts/sync-mzizi-css.mjs --check
+
       # `vp run test` builds the site (Astro, bundled by Vite+'s Vite), runs
       # the tests (vp test), and then verifies that every inline script in
       # the build is covered by the CSP hash allowlist in public/_headers — so

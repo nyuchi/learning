@@ -19,11 +19,26 @@ const prettier = JSON.parse(readFileSync(join(root, ".prettierrc"), "utf8"));
 
 describe("formatting", () => {
   it("gives Prettier and vp fmt the same settings", () => {
-    /* sortPackageJson is Oxfmt's alone (Prettier never sorts), and is off. */
-    const { sortPackageJson, ...fmt } = (
-      config as { fmt: Record<string, unknown> }
-    ).fmt;
+    /* sortPackageJson is Oxfmt's alone (Prettier never sorts), and is off;
+       ignorePatterns is .prettierignore's, checked in the next test. */
+    const {
+      sortPackageJson,
+      ignorePatterns: _ignored,
+      ...fmt
+    } = (config as { fmt: Record<string, unknown> }).fmt;
     expect(sortPackageJson).toBe(false);
     expect(fmt).toEqual(prettier);
+  });
+
+  it("has both formatters skip the same copied files", () => {
+    /* Oxfmt's ignorePatterns are Prettier's .prettierignore: a path one
+       formatter skips and the other formats fails a gate. */
+    const { ignorePatterns } = (config as { fmt: { ignorePatterns: string[] } })
+      .fmt;
+    const prettierIgnore = readFileSync(join(root, ".prettierignore"), "utf8")
+      .split("\n")
+      .map((line) => line.trim());
+    for (const pattern of ignorePatterns)
+      expect(prettierIgnore, pattern).toContain(pattern.replace(/\*\*$/, ""));
   });
 });
