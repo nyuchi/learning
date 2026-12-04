@@ -15,11 +15,11 @@
  * no one product leads this page.
  *
  * The page's own sections are plain CSS reading tokens
- * (src/styles/site/home.css, issue 153); the hero, sections, cards and
- * buttons are @bundu/ui's and move with the kit.
+ * (src/styles/site/home.css, issue 153), the hero included: one large serif
+ * statement in the manner of anthropic.com, then the four steps on hairlines.
+ * Sections, cards and buttons are @bundu/ui's and move with the kit.
  */
 import { Picture } from "astro:assets";
-import Hero from "@bundu/ui/Hero.astro";
 import Section from "@bundu/ui/Section.astro";
 import SectionHeader from "@bundu/ui/SectionHeader.astro";
 import Icon from "@bundu/ui/Icon.astro";
@@ -42,7 +42,7 @@ const description =
 
 const extensionLive = Boolean(toddleExtension.webStore);
 
-/* How a forward-deployed engagement runs: the hero's card. */
+/* How a forward-deployed engagement runs: the hero's row of steps. */
 const steps = [
   { title: "Embed", body: "We work inside your school, with your teachers, IT and leadership." },
   { title: "Build for your school", body: "Software for how your school actually works, not a generic workflow." },
@@ -150,35 +150,36 @@ const faq = [
 ---
 
 <BaseLayout title={title} description={description} canonical="/">
-  <Hero
-    layout="split"
-    variant="showcase"
-    subtitle="Nyuchi Learning · forward-deployed for schools"
-    title="Built for your school. Not for every school."
-    description="We work inside your school, learn how it really runs, and build the tools it needs. Every project is architected to the open Bundu frameworks and standards, published open source, and handed over for your school to run. Your independence is the goal."
-    primaryCTA={{ text: "Work with us", href: headerCta.href, external: headerCta.external }}
-    secondaryCTA={{ text: "See what we've built", href: "#apps" }}
-    mediaLabel="How we work"
-  >
-    <div slot="media" class="card home-hero-card">
-      <p class="eyebrow">How we work</p>
-      <ol class="home-steps">
+  <section class="home-hero" aria-labelledby="home-hero-title">
+    <div class="container-custom">
+      <p class="home-hero-kicker">Nyuchi Learning · forward-deployed for schools</p>
+      <h1 id="home-hero-title" class="home-hero-title">
+        <span class="home-hero-lead">Built for your school, not for every school.</span>
+        We work inside your school, build the open tools that fill the gaps in its tech stack and connect its systems, and hand them over for you to run.
+      </h1>
+      <div class="home-hero-actions">
+        <a
+          href={headerCta.href}
+          {...(headerCta.external ? { rel: "noopener noreferrer" } : {})}
+          class="btn-primary">Work with us</a
+        >
+        <a href="#apps" class="btn-outline">See what we've built</a>
+      </div>
+      <ol class="home-hero-steps" aria-label="How we work">
         {
           steps.map((step, i) => (
-            <li class="home-step">
-              <span class="home-step-n" aria-hidden="true">
-                {i + 1}
+            <li class="home-hero-step">
+              <span class="home-hero-step-n" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
               </span>
-              <span class="home-step-text">
-                <span class="home-step-title">{step.title}</span>
-                <span class="home-step-body">{step.body}</span>
-              </span>
+              <span class="home-hero-step-title">{step.title}</span>
+              <span class="home-hero-step-body">{step.body}</span>
             </li>
           ))
         }
       </ol>
     </div>
-  </Hero>
+  </section>
 
   <Section id="from-inside" class="home-anchor home-band" bg="secondary">
     <div class="home-founder">

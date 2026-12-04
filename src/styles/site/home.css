@@ -18,13 +18,95 @@
   border-block: var(--border-width) solid var(--border);
 }
 
-/* The hero's card: the three frameworks. */
-.home-hero-card {
-  padding: var(--space-lg);
+/*
+ * The hero: one large serif statement, in the manner of anthropic.com. The
+ * lead sentence is in the foreground; the rest of the statement continues
+ * in the muted foreground, at the same size. Below it, the two pills, then
+ * the four steps of an engagement on hairlines, with no card around them.
+ */
+.home-hero {
+  padding-block: var(--space-4xl) var(--space-3xl);
 
-  @media (min-width: 48rem) {
-    padding: var(--space-xl);
+  @media (min-width: 64rem) {
+    padding-block: var(--space-5xl) var(--space-4xl);
   }
+}
+
+.home-hero-kicker {
+  margin: 0 0 var(--space-lg);
+  color: var(--muted-foreground);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  letter-spacing: 0.02em;
+}
+
+.home-hero-title {
+  max-inline-size: 30ch;
+  margin: 0;
+  color: var(--muted-foreground);
+  font-family: var(--font-family-serif);
+  font-size: var(--site-fs-hero);
+  font-weight: 400;
+  line-height: var(--site-lh-hero);
+  letter-spacing: var(--site-tracking-h1);
+  text-wrap: balance;
+}
+
+.home-hero-lead {
+  color: var(--foreground);
+}
+
+.home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-block-start: var(--space-2xl);
+}
+
+.home-hero-steps {
+  display: grid;
+  gap: var(--space-xl);
+  margin: var(--space-3xl) 0 0;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: 40rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (min-width: 64rem) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-2xl);
+  }
+}
+
+.home-hero-step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding-block-start: var(--space-base);
+  border-block-start: var(--border-width) solid var(--foreground);
+}
+
+.home-hero-step-n {
+  color: var(--muted-foreground);
+  font-family: var(--font-family-mono);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+
+.home-hero-step-title {
+  color: var(--foreground);
+  font-family: var(--font-family-serif);
+  font-size: var(--fs-h5);
+  font-weight: var(--fw-h5);
+  line-height: var(--lh-h5);
+}
+
+.home-hero-step-body {
+  color: var(--muted-foreground);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
 }
 
 .home-steps {
@@ -58,13 +140,6 @@
   font-size: var(--fs-small);
   font-weight: var(--fw-h5);
   line-height: var(--lh-small);
-}
-
-.home-step-text {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xxs);
-  min-inline-size: 0;
 }
 
 .home-step-title {
