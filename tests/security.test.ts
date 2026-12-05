@@ -439,7 +439,7 @@ describe("Cloudflare Web Analytics", () => {
       expect(tags[0], page).toContain(
         'src="https://static.cloudflareinsights.com/beacon.min.js"',
       );
-      expect(tags[0], page).toContain("83198844e80c44048f098d7ab6912a72");
+      expect(tags[0], page).toContain("e46e8626b00044ee9cd3ca78bbfcdf45");
     }
   });
 });
