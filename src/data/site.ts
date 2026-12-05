@@ -123,7 +123,7 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
       },
       {
         label: "Nyuchi Pass",
-        href: "https://www.nyuchi.com/campuspass",
+        href: "https://pass.nyuchi.com",
         external: true,
       },
       {
@@ -346,7 +346,7 @@ export const frameworks = {
 
 /**
  * Nyuchi Pass (issue 158; formerly CampusPass, renamed in issue 169): one of Nyuchi Learning's products, beside Mukoko
- * Lingo and the Toddle extension. Its home is nyuchi.com/campuspass; every
+ * Lingo and the Toddle extension. Its home is pass.nyuchi.com; every
  * word here comes from that page's facts (bundu-labs/marketing,
  * apps/nyuchi/src/data/campuspass.ts), whose truth list is the ceiling:
  * nothing here may claim more than the app does.
@@ -360,7 +360,7 @@ export const campusPass = {
      it does. */
   summary:
     "For any student or adult whose campus, office or building uses access cards. Scan your card, theme your pass and add it to Apple Wallet. Nothing leaves your iPhone.",
-  url: "https://www.nyuchi.com/campuspass",
+  url: "https://pass.nyuchi.com",
   /** Public beta on TestFlight until the App Store release. */
   status: "Beta",
   beta: "https://testflight.apple.com/join/DHXyfmWu",

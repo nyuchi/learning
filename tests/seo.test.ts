@@ -472,7 +472,7 @@ describe("Mukoko Lingo", () => {
     ]) {
       expect(html, where).toContain('href="/mukoko-lingo"');
       expect(html, where).toContain('href="/toddle-enhancement-extension"');
-      expect(html, where).toContain('href="https://www.nyuchi.com/campuspass"');
+      expect(html, where).toContain('href="https://pass.nyuchi.com"');
     }
   });
 
