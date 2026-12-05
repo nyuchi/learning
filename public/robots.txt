@@ -2,6 +2,8 @@
 
 User-agent: *
 Allow: /
+# The CMS's admin and API (EmDash): nothing to index, and sign-in only.
+Disallow: /_emdash/
 
 # Assistants and crawlers that read the site on someone's behalf are welcome.
 # /llms.txt is a short, plain-text map of what is here and what it is for —

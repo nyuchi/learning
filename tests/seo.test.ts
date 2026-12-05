@@ -15,7 +15,7 @@ import { toddleExtension } from "../src/data/site";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (relative: string) => readFileSync(join(root, relative), "utf8");
-const built = (relative: string) => read(join("dist", relative));
+const built = (relative: string) => read(join("dist", "client", relative));
 
 const PAGES = [
   "index.html",
@@ -58,9 +58,9 @@ describe("every page", () => {
         expect(image).toMatch(
           /^https:\/\/learning\.nyuchi\.com\/.+\.(jpg|png)$/,
         );
-        expect(existsSync(join(root, "dist", new URL(image!).pathname))).toBe(
-          true,
-        );
+        expect(
+          existsSync(join(root, "dist", "client", new URL(image!).pathname)),
+        ).toBe(true);
         expect(html).toContain(
           '<meta property="og:image:width" content="1200">',
         );
@@ -109,7 +109,9 @@ describe("crawlers and assistants", () => {
   });
 
   it("ships a sitemap whose URLs are exactly the pages' canonicals", () => {
-    expect(existsSync(join(root, "dist", "sitemap-index.xml"))).toBe(true);
+    expect(existsSync(join(root, "dist", "client", "sitemap-index.xml"))).toBe(
+      true,
+    );
     const sitemap = built("sitemap-0.xml");
 
     /* Compare the two SETS, not substrings.
@@ -126,12 +128,21 @@ describe("crawlers and assistants", () => {
       .map((match) => match[1])
       .sort();
 
-    const canonicals = PAGES.map((page) => {
-      const html = built(page);
-      const found = html.match(/<link rel="canonical" href="([^"]+)"/);
-      expect(found, `${page} declares no canonical`).not.toBeNull();
-      return found![1];
-    }).sort();
+    const canonicals = [
+      ...PAGES.map((page) => {
+        const html = built(page);
+        const found = html.match(/<link rel="canonical" href="([^"]+)"/);
+        expect(found, `${page} declares no canonical`).not.toBeNull();
+        return found![1];
+      }),
+      /* rendered on request (the CMS, issue 147), so not in dist/: the
+         canonical its source declares */
+      ...["src/pages/news/index.astro"].map((page) => {
+        const found = read(page).match(/canonical="([^"]+)"/);
+        expect(found, `${page} declares no canonical`).not.toBeNull();
+        return new URL(found![1], "https://learning.nyuchi.com").toString();
+      }),
+    ].sort();
 
     expect(inSitemap).toEqual(canonicals);
   });

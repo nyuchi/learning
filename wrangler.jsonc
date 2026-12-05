@@ -1,7 +1,12 @@
 /*
- * learning.nyuchi.com on Cloudflare (issue 145): Astro's static build in
- * dist/, served as a Worker's static assets. No Worker code: every request
- * is a file, its headers from dist/_headers (public/_headers).
+ * learning.nyuchi.com on Cloudflare (issue 145), with EmDash (issue 147).
+ *
+ * The site's pages are prerendered and served as static assets (dist/client),
+ * each with its headers from public/_headers. The Worker (src/worker.ts:
+ * Astro's handler and EmDash's scheduled handler) renders what is not a file:
+ * EmDash's admin (/_emdash/admin), its API, and pages that read its content.
+ * Content lives in D1, media in R2, both already created under these names. The Astro adapter adds the ASSETS,
+ * IMAGES and SESSION bindings when it builds (dist/server/wrangler.json).
  *
  * Built and deployed by Cloudflare Workers Builds, connected to this
  * repository on the Worker (build command `npx vp run build`, deploy command
@@ -10,15 +15,37 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "nyuchi-learning",
+  "main": "./src/worker.ts",
   "compatibility_date": "2026-11-20",
+  "compatibility_flags": ["nodejs_compat"],
   "assets": {
-    "directory": "./dist",
+    "directory": "./dist/client",
     /* the site's canonical URLs have no trailing slash (astro.config.mjs's
        sitemap): /page serves page/index.html, /page/ redirects to /page */
     "html_handling": "drop-trailing-slash",
-    /* dist/404.html for a page that does not exist */
-    "not_found_handling": "404-page",
+    /* a request that is not a file goes to the Worker: EmDash's admin and
+       API, and pages that read its content; for anything else Astro
+       answers with the site's 404 page (src/pages/404.astro), status 404.
+       ("404-page" here would answer every browser navigation that is not a
+       file with the 404 page before the Worker ran, the admin included.) */
+    "not_found_handling": "none",
   },
+  /* EmDash's content: pages, entries, the content model (D1, within the
+     rules for a site's own CMS content; owner, 2 and 5 December 2026) */
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "nyuchi-learning-cms",
+      "database_id": "f972ea71-bfd9-49b8-9272-17107ad86491",
+    },
+  ],
+  /* EmDash's media library and its backups (R2, private: media is served
+     through EmDash's own route) */
+  "r2_buckets": [
+    { "binding": "MEDIA", "bucket_name": "nyuchi-learning-media" },
+  ],
+  /* scheduled publishing, backups and maintenance, every minute */
+  "triggers": { "crons": ["* * * * *"] },
   /* the Worker's own address, for checking a deploy before learning.nyuchi.com
      points at it; the custom domain is added at the cutover */
   "workers_dev": true,

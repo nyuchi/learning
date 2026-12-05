@@ -34,3 +34,7 @@ qa-report.json
 .claude/worktrees/
 .claude/.cc-writes/
 .vitest/
+
+# EmDash: the build writes its migration manifest; deploys use it from the build
+.emdash/migrations.json
+.dev.vars

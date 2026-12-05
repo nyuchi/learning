@@ -1,10 +1,14 @@
 ---
 /**
- * The page for an address that does not exist (dist/404.html): Cloudflare
- * serves it with status 404 (wrangler.jsonc, not_found_handling). noindex,
- * and left out of the sitemap.
+ * The page for an address that does not exist, status 404: an address that
+ * is no file and no route, and a news post or CMS page that the CMS does not
+ * have (Astro.rewrite("/404")). Rendered on request, so those routes can
+ * reach it; src/middleware.ts gives it the site's headers. noindex, and left
+ * out of the sitemap.
  */
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+export const prerender = false;
 
 const title = "Page not found — Nyuchi Learning";
 const description = "This page does not exist on learning.nyuchi.com.";

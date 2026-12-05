@@ -1,0 +1,48 @@
+---
+/**
+ * One post written in the CMS (EmDash, issue 147), rendered on request.
+ */
+import { decodeSlug, getEmDashEntry, getSeoMeta } from "emdash";
+import { PortableText } from "emdash/ui";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export const prerender = false;
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite("/404");
+
+const { entry: post, error, cacheHint } = await getEmDashEntry("posts", slug);
+if (error) throw error;
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+if (!post) return Astro.rewrite("/404");
+
+const seo = getSeoMeta(post, { siteUrl: Astro.url.origin, path: `/news/${post.id}` });
+const published = post.data.publishedAt ? new Date(post.data.publishedAt) : null;
+---
+
+<BaseLayout
+  title={`${seo.title} — Nyuchi Learning`}
+  description={seo.description ?? ""}
+  canonical={`/news/${post.id}`}
+>
+  <article class="container-prose section">
+    <p class="eyebrow"><a href="/news">News</a></p>
+    <h1 class="doc-title">{post.data.title}</h1>
+    {
+      published && (
+        <p class="doc-meta">
+          <time datetime={published.toISOString()}>
+            {published.toLocaleDateString("en-GB", {
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+            })}
+          </time>
+        </p>
+      )
+    }
+    <div class="doc-body">
+      <PortableText value={post.data.content} />
+    </div>
+  </article>
+</BaseLayout>

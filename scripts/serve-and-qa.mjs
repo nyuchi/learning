@@ -21,7 +21,12 @@ import { readFile, stat } from "node:fs/promises";
 import { dirname, extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), "..", "dist");
+const root = resolve(
+  dirname(fileURLToPath(import.meta.url)),
+  "..",
+  "dist",
+  "client",
+);
 const PORT = Number(process.env.QA_PORT || 4173);
 
 const TYPES = {

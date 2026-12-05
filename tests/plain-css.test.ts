@@ -54,7 +54,11 @@ describe("src/styles/site/document.css", () => {
       /* keywords and zero are not values to tokenise */
       const raw = value!
         .replace(/var\(--[a-z0-9-]+\)/g, "")
-        .replace(/\b(0|none|disc|outside|balance|pretty)\b/g, "")
+        .replace(/\b100%/g, "") // the full width of the column
+        .replace(
+          /\b(0|none|disc|decimal|outside|balance|pretty|solid|underline|auto)\b/g,
+          "",
+        )
         .trim();
       expect(raw, `${prop}: ${value}`).toBe("");
     }

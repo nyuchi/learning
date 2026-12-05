@@ -8,7 +8,7 @@
  * banner. The script is run as built, in a small fake browser, so a change to
  * the check itself is caught here and not in production.
  *
- * Needs dist/ — `vp run test` builds first.
+ * Needs dist/client/ — `vp run test` builds first.
  */
 import { describe, expect, it } from "vite-plus/test";
 import { readFileSync, readdirSync, statSync } from "node:fs";
@@ -23,7 +23,7 @@ import {
 } from "../src/data/consent";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const dist = join(root, "dist");
+const dist = join(root, "dist", "client");
 
 function walk(directory: string): string[] {
   return readdirSync(directory).flatMap((entry) => {
