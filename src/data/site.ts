@@ -353,9 +353,13 @@ export const frameworks = {
  */
 export const campusPass = {
   name: "CampusPass",
-  tagline: "Your student ID, in Apple Wallet.",
+  tagline: "Your access card, in Apple Wallet.",
+  /* For any student or adult, on any campus or property that uses access
+     cards (owner, issue 167). The pass carries the card's barcode, photo
+     and details; it cannot open contactless doors, so nothing here says
+     it does. */
   summary:
-    "Scan your student card, theme your pass and add it to Apple Wallet. No servers, no accounts and no network requests: nothing leaves your iPhone.",
+    "For any student or adult whose campus, office or building uses access cards. Scan your card, theme your pass and add it to Apple Wallet. Nothing leaves your iPhone.",
   url: "https://www.nyuchi.com/campuspass",
   /** Public beta on TestFlight until the App Store release. */
   status: "Beta",
