@@ -37,13 +37,15 @@ export const analytics = {
 
 /**
  * Cloudflare Web Analytics (issue 149): cookieless, for every visitor, with
- * nothing stored on the device. The zone's auto-install does not reach this
- * site's pages, so the layout loads the beacon itself. The token is public by
- * design: it ships in every page that uses the beacon.
+ * nothing stored on the device. The layout loads the beacon itself, so the
+ * token is this site's own Web Analytics site (learning.nyuchi.com), not the
+ * nyuchi.com zone's: Cloudflare answers 404 to a manual beacon that posts
+ * with the zone's token, and records nothing (issue 164). The token is public
+ * by design: it ships in every page that uses the beacon.
  */
 export const cloudflareAnalytics = {
   beacon: "https://static.cloudflareinsights.com/beacon.min.js",
-  token: "83198844e80c44048f098d7ab6912a72",
+  token: "e46e8626b00044ee9cd3ca78bbfcdf45",
 } as const;
 
 export type NavLink = { label: string; href: string; external?: boolean };
