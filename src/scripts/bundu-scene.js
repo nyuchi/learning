@@ -56,9 +56,9 @@ export function mountBunduScene(cvs, host, options = {}) {
       ],
       farTree: "#a99a78",
       rock: ["#7d6d66", "#c2ab95", "#f8e2bc", "#4f423e"],
-      bark: ["#4b3830", "#84675a", "#e6b98f"],
-      aBark: ["#2e241d", "#54443a", "#c79a66"],
-      leaf: ["#47562a", "#7c8a3e", "#c9c56c"],
+      bark: ["#3f2f29", "#70574c", "#f2c48f"],
+      aBark: ["#261d18", "#463830", "#e0ac6c"],
+      leaf: ["#2e3a1c", "#55642c", "#cdbf5e"],
       grass: ["#8a733e", "#c0a257", "#ead28e"],
       seed: "#f0dfae",
       ground: "#8f7848",
@@ -268,6 +268,19 @@ export function mountBunduScene(cvs, host, options = {}) {
     c.fillStyle = o.col[2];
     c.fill();
     c.globalAlpha = 1;
+    if (o.under) {
+      c.beginPath();
+      c.moveTo(core[0][0], core[0][1]);
+      for (const p of core) c.lineTo(p[0], p[1]);
+      for (let i = n; i >= 0; i--)
+        c.lineTo(
+          mix(core[i][0], side[i][0], 0.34),
+          mix(core[i][1], side[i][1], 0.34),
+        );
+      c.closePath();
+      c.fillStyle = `rgba(0,0,0,${o.under})`;
+      c.fill();
+    }
     /* twigs: short side shoots off the thinner limbs */
     if (o.twig && depth <= 2)
       for (let j = 0; j < 2; j++) {
@@ -322,7 +335,7 @@ export function mountBunduScene(cvs, host, options = {}) {
         up = (cy - y) / ry,
         toSun = ((sunX > cx ? 1 : -1) * (x - cx)) / rx;
       const lit = up * 0.6 + toSun * 0.5 + R() * 0.5;
-      c.fillStyle = lit > 0.75 ? cols[2] : lit > 0.15 ? cols[1] : cols[0];
+      c.fillStyle = lit > 0.95 ? cols[2] : lit > 0.3 ? cols[1] : cols[0];
       c.globalAlpha = 0.82 + R() * 0.18;
       c.beginPath();
       c.ellipse(
@@ -705,7 +718,10 @@ export function mountBunduScene(cvs, host, options = {}) {
         x + (u - 0.5) * tw * 1.7,
         top + (12 + Math.abs(u - 0.5) * 14) * s,
         a,
-        (30 + R() * 12) * s * (0.7 + Math.abs(u - 0.5) * 1.1),
+        (30 + R() * 12) *
+          s *
+          (0.7 + Math.abs(u - 0.5) * 1.1) *
+          (i === 0 ? 1.3 : 1),
         17 * s * (1 - Math.abs(u - 0.5) * 0.25),
         3,
       );
@@ -807,7 +823,8 @@ export function mountBunduScene(cvs, host, options = {}) {
       spread: 0.5,
       shrink: 0.76,
       minW: 0.45 * s,
-      rim: 0.5,
+      rim: 0.45,
+      under: 0.3,
       lx: x,
       ly: gy - 400,
       col: [P.root[0], P.root[0], P.root[1]],
@@ -836,6 +853,27 @@ export function mountBunduScene(cvs, host, options = {}) {
         4,
       );
     }
+    c.strokeStyle = P.root[0];
+    c.lineCap = "round";
+    c.lineWidth = 0.55 * s;
+    c.beginPath();
+    for (const nd of tips) {
+      const [tx, ty] = nd.pts[7],
+        [qx, qy] = nd.pts[5],
+        dir = Math.atan2(ty - qy, tx - qx);
+      for (let j = 0; j < 4; j++) {
+        const a = dir + (R() - 0.5) * 2,
+          l = (6 + R() * 10) * s;
+        c.moveTo(tx, ty);
+        c.quadraticCurveTo(
+          tx + Math.cos(a) * l * 0.5,
+          ty + Math.sin(a) * l * 0.5 + 2 * s,
+          tx + Math.cos(a + 0.3) * l,
+          Math.min(H - 3, ty + Math.sin(a + 0.3) * l),
+        );
+      }
+    }
+    c.stroke();
     return { out, tips };
   }
   const chain = (node) => {
@@ -1062,6 +1100,19 @@ export function mountBunduScene(cvs, host, options = {}) {
       x.fill();
     }
     x.globalAlpha = 1;
+    for (const [dy, lw, col] of [
+      [52, 16, "rgba(255,214,170,.05)"],
+      [60, 1, "rgba(0,0,0,.14)"],
+      [104, 22, "rgba(255,214,170,.04)"],
+      [116, 1, "rgba(0,0,0,.12)"],
+    ]) {
+      x.save();
+      x.translate(0, dy * k);
+      x.strokeStyle = col;
+      x.lineWidth = lw * k;
+      x.stroke(line);
+      x.restore();
+    }
     for (const [lw, al] of [
       [52, 0.12],
       [30, 0.14],
@@ -1075,6 +1126,14 @@ export function mountBunduScene(cvs, host, options = {}) {
     const reach = (mobile ? 50 : 78) * k;
     const aRoots = growRoots(x, ax, 5 * k, 7 * k, k, 202, 5, reach * 0.8),
       bRoots = growRoots(x, bx, 56 * k, 21 * k, k, 101, 7, reach);
+    x.save();
+    x.clip(soilP);
+    g = x.createLinearGradient(0, gy + 30 * k, 0, H);
+    g.addColorStop(0, "rgba(0,0,0,0)");
+    g.addColorStop(1, "rgba(0,0,0,.34)");
+    x.fillStyle = g;
+    x.fillRect(0, gy, W, H - gy);
+    x.restore();
     const flat = gy;
     gy = ground(bx) + 1;
     const b = growBaobab(x, bx, k);
@@ -1161,23 +1220,11 @@ export function mountBunduScene(cvs, host, options = {}) {
     }
 
     /* the hive hangs from the baobab's limb nearest the other tree */
-    let hp = null;
-    const walk = (nd) => {
-      for (const p of nd.pts)
-        if (
-          p[0] < bx - b.bw * 1.5 - 34 * k &&
-          p[0] > bx - 190 * k &&
-          p[1] < gy - 150 * k &&
-          (!hp || p[1] > hp[1])
-        )
-          hp = p;
-      nd.kids.forEach(walk);
-    };
-    b.out.forEach(walk);
-    if (!hp) hp = b.out[0].pts[7];
+    /* the hive hangs from the long low bough on the side of the other tree */
+    const hp = b.out[0].pts[7];
     scene.hive = {
       x: hp[0],
-      y: hp[1] + 2 * k,
+      y: hp[1] + 3 * k,
       L: 30 * k,
       marks: Array.from({ length: 46 }, () => [
         R() * 2 - 1,
@@ -1187,10 +1234,20 @@ export function mountBunduScene(cvs, host, options = {}) {
       ]),
     };
     scene.grass = [];
-    for (let gx = W * 0.1; gx < W; gx += 2.7 * k)
+    for (let gx = W * 0.1; gx < W; gx += (1.6 + R() * 2.6) * k)
       scene.grass.push({
         x: gx + R() * 2.5 * k,
-        h: (9 + R() * 17) * k,
+        h:
+          (4 +
+            R() * 12 +
+            22 *
+              Math.pow(
+                0.5 +
+                  0.5 * Math.sin(gx / (29 * k) + 1.7) * Math.sin(gx / (11 * k)),
+                2,
+              ) *
+              (0.5 + R())) *
+          k,
         lean: (R() - 0.5) * 9 * k,
         ph: R() * TAU,
         tone: R() < 0.3 ? 2 : R() < 0.6 ? 1 : 0,
@@ -1209,7 +1266,7 @@ export function mountBunduScene(cvs, host, options = {}) {
     }
     for (const it of [...scene.grass, ...scene.flowers]) it.y0 = ground(it.x);
     scene.bees = [];
-    for (let i = 0; i < (P.night ? 4 : 13); i++) {
+    for (let i = 0; i < (P.night ? 5 : 19); i++) {
       const bee = {
         x: scene.hive.x + (R() - 0.5) * 90 * k,
         y: scene.hive.y + (R() - 0.2) * 70 * k,
@@ -1218,7 +1275,7 @@ export function mountBunduScene(cvs, host, options = {}) {
         wait: 0,
         ph: R() * TAU,
         sp: (95 + R() * 70) * k,
-        z: 0.62 + R() * 0.3,
+        z: 0.42 + R() * 0.3,
       };
       pick(bee);
       scene.bees.push(bee);
@@ -1419,8 +1476,8 @@ export function mountBunduScene(cvs, host, options = {}) {
      the entrance holes low on the long side */
     const hv = scene.hive,
       sw = Math.sin(t * 0.85) * 0.03,
-      hw = 30 * k,
-      bh = 16 * k,
+      hw = 26 * k,
+      bh = 15 * k,
       y0 = hv.L,
       wood = P.hive,
       tin = P.night
