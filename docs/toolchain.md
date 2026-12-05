@@ -46,6 +46,39 @@ that this repo does not control.
 Astro does not read `vite.config.ts`; it takes its Vite settings from
 `astro.config.mjs`. The override is what puts it on Vite+'s Vite.
 
+## CSS: Lightning CSS and Mzizi's tokens.css
+
+Mzizi builds its CSS with Lightning CSS, which works with Rust where Tailwind
+does not, around `tokens.css` (values only) and `floor.css` (accessibility
+minimums). This site is moving the same way (issue 153), in steps:
+
+1. **Done.** Vite+'s CSS pipeline runs on Lightning CSS (`css.transformer`
+   and `build.cssMinify` in `astro.config.mjs`), targeting Mzizi's browser
+   floor: Chrome and Edge 111, Firefox 113, Safari 16.2.
+2. **Done.** Mzizi's `tokens.css` is in `src/styles/mzizi/`, copied from
+   `mzizi-dev/mzizi-registry` at a pinned commit by
+   `vpx scripts/sync-mzizi-css.mjs`. CI checks the copy with `--check`. It is
+   imported into the lowest cascade layer, so it changes no value the site
+   already sets: a browser comparison of every page, in light and dark, at
+   phone and desktop width, found no change. It adds Mzizi's tokens the kit
+   does not have, such as `--measure` and `--ring-width`.
+3. **In progress.** Pages and components move from Tailwind utilities to
+   plain CSS that reads the tokens, one at a time, each checked with
+   `vp run qa` and a screenshot comparison. Done: the accessibility statement
+   (`src/styles/site/document.css`, which the legal pages will share).
+   `src/styles/site/tokens.css` holds the few values Mzizi's tokens do not
+   have (this site's fluid heading sizes and their letter-spacing), and
+   `tests/plain-css.test.ts` keeps a converted page off utility classes and
+   its stylesheet on tokens.
+   `floor.css` comes in with the first page on Mzizi's `data-slot` pattern.
+   Loaded now, it would size `@bundu/ui`'s buttons by the kit's 49px floor,
+   not Mzizi's.
+4. Last: Tailwind, `@tailwindcss/vite`, the typography plugin and
+   `tailwind.config.mjs` go.
+
+When Mzizi publishes the pattern stylesheets in a package, it replaces the
+copy and the sync script.
+
 ## Two formatters
 
 Prettier and Vite+'s formatter (Oxfmt, through `vp fmt`) both format this

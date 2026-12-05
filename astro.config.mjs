@@ -3,6 +3,16 @@ import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 
+/* Mzizi's browser floor (mzizi-css, mzizi-dev/mzizi-registry): the first
+   versions with color-mix(), nesting and :is(). Lightning CSS encodes a
+   version as major << 16 | minor << 8. */
+const MZIZI_TARGETS = {
+  chrome: 111 << 16,
+  edge: 111 << 16,
+  firefox: 113 << 16,
+  safari: (16 << 16) | (2 << 8),
+};
+
 export default defineConfig({
   site: "https://learning.nyuchi.com",
   /* Astro's HTML compression drops the space where a line break sits between
@@ -40,5 +50,15 @@ export default defineConfig({
       },
     }),
   ],
-  vite: { plugins: [tailwindcss()] },
+  vite: {
+    plugins: [tailwindcss()],
+    /* Lightning CSS (issue 153), as Mzizi builds its stylesheets: it
+       transforms and minifies the site's CSS, lowering nesting and
+       color-mix() for Mzizi's browser floor. */
+    css: {
+      transformer: "lightningcss",
+      lightningcss: { targets: MZIZI_TARGETS },
+    },
+    build: { cssMinify: "lightningcss" },
+  },
 });

@@ -1,0 +1,23 @@
+/*
+ * This site's own values (issue 153): the few the page CSS needs that
+ * Mzizi's tokens.css does not have. Each one is what the @bundu/ui preset
+ * gives the site today, so a page moved to plain CSS looks exactly as it did.
+ *
+ * Mzizi sets fixed heading sizes (--fs-h1 is 2rem on a desktop); this site's
+ * headings are fluid, and 48px at desktop width. Moving to Mzizi's scale is
+ * a visible change, for the owner to decide; until then these stay here, in
+ * one place, and nothing else writes a raw value.
+ */
+:root {
+  --site-fs-h1: clamp(2rem, 3vw + 1rem, 3rem);
+  /* the home hero's statement: 36px on a phone to 56px on a desktop */
+  --site-fs-hero: clamp(2.25rem, 2.5vw + 1.5rem, 3.5rem);
+  --site-lh-hero: 1.12;
+  /* the light in the Bundu scene's root network: Mzizi gold, dark value */
+  --site-scene-accent: #ffd740;
+  --site-fs-h3: clamp(1.5rem, 1.5vw + 1rem, 1.875rem);
+  --site-tracking-h1: -0.02em;
+  --site-tracking-h3: -0.01em;
+  /* list markers: the foreground at 40% */
+  --site-marker: color-mix(in oklab, var(--foreground) 40%, transparent);
+}

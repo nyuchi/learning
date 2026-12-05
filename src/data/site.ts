@@ -11,8 +11,14 @@ export const site = {
   wordmark: "Nyuchi Learning",
   url: "https://learning.nyuchi.com",
   parent: { name: "Nyuchi Africa", url: "https://www.nyuchi.com" },
+  /* The picture a shared link shows (issue 161): 1200 by 630, made by
+     scripts/og-image.mjs from the Bundu scene. */
+  shareImage: {
+    path: "/brand/og.jpg",
+    alt: "Nyuchi Learning: built for your school, not for every school. A baobab and an umbrella thorn at sunset, their roots joined underground.",
+  },
   description:
-    "The Nyuchi Learning surface: training programmes, the open Bundu Education frameworks, Mukoko Lingo for languages, and the classroom tools Nyuchi Web Services builds for schools.",
+    "Nyuchi Learning works inside schools and builds the tools each one needs: architected to the open Bundu frameworks and standards, published open source, and handed over for the school to run.",
 } as const;
 
 /**
@@ -62,17 +68,15 @@ export const legalPages: NavLink[] = [
   { label: "Legal notice", href: "/legal/notice" },
 ];
 
-/* The two products come first, side by side, so they read as Nyuchi
-   Learning's own; the ecosystem destinations follow. */
+/* Nyuchi Learning is forward-deployed for schools (issue 158): how it works,
+   its open apps (Mukoko Lingo, the Toddle extension and CampusPass, each with
+   equal weight, listed on the home page), the frameworks it builds on, and
+   the programmes. Four short items, so the row fits from 1024px. */
 export const primaryNav: NavLink[] = [
-  { label: "Toddle extension", href: "/toddle-enhancement-extension" },
-  { label: "Mukoko Lingo", href: "/mukoko-lingo" },
-  {
-    label: "Programmes",
-    href: "https://www.nyuchi.com/learning",
-    external: true,
-  },
-  { label: "Frameworks", href: "https://bundu.org/education", external: true },
+  { label: "How we work", href: "/#how-we-work" },
+  { label: "Apps", href: "/#apps" },
+  { label: "Frameworks", href: "/#frameworks" },
+  { label: "Programmes", href: "https://www.nyuchi.com/learning", external: true },
 ];
 
 /** The header's quieter link, beside the page's primary call to action. */
@@ -91,41 +95,35 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
   {
     title: "Learning",
     links: [
+      { label: "How we work", href: "/#how-we-work" },
+      { label: "Frameworks", href: "/#frameworks" },
       {
         label: "Programmes",
         href: "https://www.nyuchi.com/learning",
         external: true,
       },
-      {
-        label: "Frameworks",
-        href: "https://bundu.org/education",
-        external: true,
-      },
+      { label: "Send feedback", href: "/feedback" },
+      { label: "Get in touch", href: "mailto:support@nyuchi.com" },
     ],
   },
   {
-    title: "Products",
+    /* The open apps, with equal weight (issue 158). */
+    title: "Apps",
     links: [
+      { label: "Mukoko Lingo", href: "/mukoko-lingo" },
       {
         label: "Toddle Enhancement Extension",
         href: "/toddle-enhancement-extension",
       },
       {
-        label: "Deploy the extension",
-        href: "/toddle-enhancement-extension#install",
+        label: "CampusPass",
+        href: "https://www.nyuchi.com/campuspass",
+        external: true,
       },
       {
         label: "Extension releases",
         href: "/toddle-enhancement-extension/releases",
       },
-      {
-        label: "Extension source on GitHub",
-        href: "https://github.com/nyuchi/toddle-enhancement-extension",
-        external: true,
-      },
-      { label: "Mukoko Lingo", href: "/mukoko-lingo" },
-      { label: "Send feedback", href: "/feedback" },
-      { label: "Get in touch", href: "mailto:support@nyuchi.com" },
     ],
   },
   {
@@ -135,21 +133,13 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
   {
     title: "Company",
     links: [
-      {
-        label: "Nyuchi Africa",
-        href: "https://www.nyuchi.com",
-        external: true,
-      },
+      { label: "Nyuchi Africa", href: "https://www.nyuchi.com", external: true },
       {
         label: "Web Services",
         href: "https://www.nyuchi.com/products/web-services",
         external: true,
       },
-      {
-        label: "Contact",
-        href: "https://www.nyuchi.com/contact",
-        external: true,
-      },
+      { label: "Contact", href: "https://www.nyuchi.com/contact", external: true },
     ],
   },
   {
@@ -287,6 +277,75 @@ export const mukokoLingo = {
   languageCodes: ["sn", "nd", "en", "zh"],
   /** Enquiries from schools, businesses and government. */
   enquiry: "mailto:support@nyuchi.com?subject=Mukoko%20Lingo",
+} as const;
+
+/**
+ * The Bundu Education frameworks (issue 158): the forefront of Nyuchi
+ * Learning, which implements them for organisations that want help. Names,
+ * roles and summaries as bundu.org/education gives them; the frameworks
+ * themselves are the Foundation's, free and not for sale.
+ */
+export const frameworks = {
+  home: "https://bundu.org/education",
+  list: [
+    {
+      name: "K-12 Digital Campus",
+      role: "Core",
+      summary:
+        "A complete blueprint for digital transformation in K-12 schools: infrastructure, software, pedagogy, professional development and a phased rollout, for African contexts.",
+      points: [
+        "Mobile-first, low-bandwidth design",
+        "A free and open-source software stack",
+        "Budget scenarios from minimal to comprehensive",
+      ],
+      href: "https://bundu.org/education/k12-digital-campus",
+      mineral: "gold",
+    },
+    {
+      name: "Digital Literacy for Africa",
+      role: "Curriculum",
+      summary:
+        "Mobile-first digital literacy for students, teachers and parents: digital citizenship, lifelong learning and readiness for the 2050 digital landscape.",
+      points: [
+        "Designed for shared devices, not one each",
+        "Parallel pathways for students, teachers and parents",
+        "Progressions for ages 5 to 18 and beyond",
+      ],
+      href: "https://bundu.org/education/digital-literacy",
+      mineral: "malachite",
+    },
+    {
+      name: "K-12 Support Process",
+      role: "Support",
+      summary:
+        "A three-tier support system for digital campuses, balancing AI self-service, educational technology support and IT operations.",
+      points: [
+        "Tier 0: AI self-service",
+        "Tier 1: the EdTech team",
+        "Tier 2: IT operations, with playbooks and SLAs",
+      ],
+      href: "https://bundu.org/education/support-process",
+      mineral: "cobalt",
+    },
+  ],
+} as const;
+
+/**
+ * CampusPass (issue 158): one of Nyuchi Learning's products, beside Mukoko
+ * Lingo and the Toddle extension. Its home is nyuchi.com/campuspass; every
+ * word here comes from that page's facts (bundu-labs/marketing,
+ * apps/nyuchi/src/data/campuspass.ts), whose truth list is the ceiling:
+ * nothing here may claim more than the app does.
+ */
+export const campusPass = {
+  name: "CampusPass",
+  tagline: "Your student ID, in Apple Wallet.",
+  summary:
+    "Scan your student card, theme your pass and add it to Apple Wallet. No servers, no accounts and no network requests: nothing leaves your iPhone.",
+  url: "https://www.nyuchi.com/campuspass",
+  /** Public beta on TestFlight until the App Store release. */
+  status: "Beta",
+  beta: "https://testflight.apple.com/join/DHXyfmWu",
 } as const;
 
 /**

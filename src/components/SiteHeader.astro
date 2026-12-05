@@ -4,19 +4,24 @@
  * a single hairline border, and a 64/80px row.
  *
  * The right-hand side carries the page's one primary call to action (by
- * default, installing the extension: it is the product most visitors can act
- * on today), with "Talk to us" beside it as the quieter link from `xl` up.
+ * default, working with Nyuchi Learning, which is what the site is for:
+ * issue 158), with "Talk to us" beside it as the quieter link from
+ * `xl` up when the action goes elsewhere. A product's own pages pass their
+ * own action (the extension's pages, "Add to Chrome").
  */
 import Wordmark from "./Wordmark.astro";
-import { headerCta, primaryNav, toddleExtension, type HeaderAction } from "../data/site";
+import { headerCta, primaryNav, type HeaderAction } from "../data/site";
 
 interface Props {
   action?: HeaderAction;
 }
 
-const defaultAction: HeaderAction = toddleExtension.webStore
-  ? { label: "Add to Chrome", short: "Install", href: toddleExtension.webStore, external: true }
-  : { label: "Talk to us", href: toddleExtension.enquiry };
+const defaultAction: HeaderAction = {
+  label: "Work with us",
+  short: "Contact",
+  href: headerCta.href,
+  external: headerCta.external,
+};
 const { action = defaultAction } = Astro.props;
 
 const { pathname } = Astro.url;

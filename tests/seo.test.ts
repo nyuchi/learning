@@ -51,6 +51,36 @@ describe("every page", () => {
         );
       });
 
+      it("has a share image, on the production host, for every network (issue 161)", () => {
+        const image = /<meta property="og:image" content="([^"]+)"/.exec(
+          html,
+        )?.[1];
+        expect(image).toMatch(
+          /^https:\/\/learning\.nyuchi\.com\/.+\.(jpg|png)$/,
+        );
+        expect(existsSync(join(root, "dist", new URL(image!).pathname))).toBe(
+          true,
+        );
+        expect(html).toContain(
+          '<meta property="og:image:width" content="1200">',
+        );
+        expect(html).toContain(
+          '<meta property="og:image:height" content="630">',
+        );
+        expect(
+          /<meta property="og:image:alt" content="[^"]{20,}"/.test(html),
+        ).toBe(true);
+        expect(html).toContain(
+          `<meta name="twitter:image" content="${image}">`,
+        );
+        expect(/<meta name="twitter:title" content="[^"]+"/.test(html)).toBe(
+          true,
+        );
+        expect(
+          /<meta name="twitter:description" content="[^"]+"/.test(html),
+        ).toBe(true);
+      });
+
       it("emits a valid JSON-LD graph", () => {
         const match =
           /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(
@@ -414,22 +444,24 @@ describe("free and open source", () => {
 });
 
 describe("Mukoko Lingo", () => {
-  /* A partner app developed by Nyuchi Learning, part of Mukoko. It sits
-     beside the extension wherever the extension appears, so the two read as
-     Nyuchi Learning's products. */
+  /* A partner app developed by Nyuchi Learning, part of Mukoko. Nyuchi
+     Learning's open apps (Mukoko Lingo, the Toddle extension and
+     CampusPass) carry equal weight (issue 158): each is on the home page and
+     in the footer, and the header reaches them through "Apps". */
   const page = built("mukoko-lingo/index.html");
 
-  it("is in the header, the footer and on the home page", () => {
+  it("sits beside the other apps on the home page and in the footer, and the header reaches them", () => {
     const home = built("index.html");
     const header = home.split("<header")[1]?.split("</header>")[0] ?? "";
     const footer = home.split("<footer")[1] ?? "";
+    expect(header).toContain('href="/#apps"');
     for (const [where, html] of [
-      ["header", header],
       ["footer", footer],
       ["home page", home.split("<main")[1]?.split("</main>")[0] ?? ""],
     ]) {
       expect(html, where).toContain('href="/mukoko-lingo"');
       expect(html, where).toContain('href="/toddle-enhancement-extension"');
+      expect(html, where).toContain('href="https://www.nyuchi.com/campuspass"');
     }
   });
 
@@ -495,4 +527,29 @@ describe("which browsers the pages say", () => {
       expect(page).not.toMatch(/addons\.mozilla\.org/);
     }
   });
+});
+
+describe("the pages people search for", () => {
+  for (const page of [
+    "index.html",
+    "mukoko-lingo/index.html",
+    "toddle-enhancement-extension/index.html",
+    "accessibility/index.html",
+  ]) {
+    it(`${page} keeps its title within 60 characters and its description within 160 (issue 161)`, () => {
+      const html = built(page);
+      /* &amp; last, so "&amp;quot;" stays "&quot;" and is not unescaped twice */
+      const decode = (text: string) =>
+        text
+          .replace(/&#39;|&apos;/g, "'")
+          .replace(/&quot;/g, '"')
+          .replace(/&amp;/g, "&");
+      const title = decode(/<title>([^<]+)<\/title>/.exec(html)![1]);
+      const description = decode(
+        /<meta name="description" content="([^"]+)"/.exec(html)![1],
+      );
+      expect(title.length).toBeLessThanOrEqual(60);
+      expect(description.length).toBeLessThanOrEqual(160);
+    });
+  }
 });

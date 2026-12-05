@@ -1,0 +1,66 @@
+/*
+ * A document page: the accessibility statement, and the legal pages as they
+ * move (issue 153). Plain CSS reading tokens only, from Mzizi's tokens.css
+ * and src/styles/site/tokens.css: no utility classes.
+ *
+ * Each part has its own class rather than a tag selector, so the page's
+ * shared pieces (the eyebrow, the container) keep their own styles.
+ */
+.doc-title {
+  margin: 0;
+  font-family: var(--font-family-serif);
+  font-size: var(--site-fs-h1);
+  font-weight: var(--fw-h1);
+  line-height: var(--lh-h1);
+  letter-spacing: var(--site-tracking-h1);
+  color: var(--foreground);
+  text-wrap: balance;
+}
+
+.doc-meta {
+  margin: var(--space-base) 0 0;
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--muted-foreground);
+}
+
+.doc-heading {
+  margin: var(--space-2xl) 0 0;
+  font-family: var(--font-family-serif);
+  font-size: var(--site-fs-h3);
+  font-weight: var(--fw-h3);
+  line-height: var(--lh-h3);
+  letter-spacing: var(--site-tracking-h3);
+  color: var(--foreground);
+}
+
+.doc-text,
+.doc-list {
+  margin: var(--space-base) 0 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--muted-foreground);
+}
+
+.doc-text {
+  text-wrap: pretty;
+}
+
+.doc-list {
+  padding-inline-start: var(--space-base-plus);
+  list-style: disc outside;
+
+  & > li + li {
+    margin-block-start: var(--space-sm);
+  }
+
+  & > li::marker {
+    color: var(--site-marker);
+  }
+}
+
+/* The lead words of a paragraph or list item, in the foreground colour. */
+.doc-text strong,
+.doc-list strong {
+  color: var(--foreground);
+}
