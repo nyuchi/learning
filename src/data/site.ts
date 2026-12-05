@@ -71,7 +71,7 @@ export const legalPages: NavLink[] = [
 ];
 
 /* Nyuchi Learning is forward-deployed for schools (issue 158): how it works,
-   its open apps (Mukoko Lingo, the Toddle extension and CampusPass, each with
+   its open apps (Mukoko Lingo, the Toddle extension and Nyuchi Pass, each with
    equal weight, listed on the home page), the frameworks it builds on, and
    the programmes. Four short items, so the row fits from 1024px. */
 export const primaryNav: NavLink[] = [
@@ -122,7 +122,7 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
         href: "/toddle-enhancement-extension",
       },
       {
-        label: "CampusPass",
+        label: "Nyuchi Pass",
         href: "https://www.nyuchi.com/campuspass",
         external: true,
       },
@@ -345,14 +345,14 @@ export const frameworks = {
 } as const;
 
 /**
- * CampusPass (issue 158): one of Nyuchi Learning's products, beside Mukoko
+ * Nyuchi Pass (issue 158; formerly CampusPass, renamed in issue 169): one of Nyuchi Learning's products, beside Mukoko
  * Lingo and the Toddle extension. Its home is nyuchi.com/campuspass; every
  * word here comes from that page's facts (bundu-labs/marketing,
  * apps/nyuchi/src/data/campuspass.ts), whose truth list is the ceiling:
  * nothing here may claim more than the app does.
  */
 export const campusPass = {
-  name: "CampusPass",
+  name: "Nyuchi Pass",
   tagline: "Your access card, in Apple Wallet.",
   /* For any student or adult, on any campus or property that uses access
      cards (owner, issue 167). The pass carries the card's barcode, photo

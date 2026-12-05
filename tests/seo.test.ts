@@ -457,7 +457,7 @@ describe("free and open source", () => {
 describe("Mukoko Lingo", () => {
   /* A partner app developed by Nyuchi Learning, part of Mukoko. Nyuchi
      Learning's open apps (Mukoko Lingo, the Toddle extension and
-     CampusPass) carry equal weight (issue 158): each is on the home page and
+     Nyuchi Pass) carry equal weight (issue 158): each is on the home page and
      in the footer, and the header reaches them through "Apps". */
   const page = built("mukoko-lingo/index.html");
 
