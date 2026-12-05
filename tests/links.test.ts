@@ -17,7 +17,7 @@ const extensionPage = read("src/pages/toddle-enhancement-extension.astro");
 describe("ecosystem destinations", () => {
   for (const url of [
     "https://bundu.org/education",
-    "https://nyuchi.com/learning",
+    "https://www.nyuchi.com/learning",
     // Mukoko Lingo's live app, as its own repository's README names it.
     "https://lingo.mukoko.com",
   ]) {

@@ -152,7 +152,7 @@ community-based platforms. Nyuchi Web Services is its development division.
 
 - [Bundu Education](https://bundu.org/education): open, evidence-based K-12
   frameworks published by the Bundu Foundation. Free to copy and adapt.
-- [Nyuchi Learning programmes](https://nyuchi.com/learning): commercial
+- [Nyuchi Learning programmes](https://www.nyuchi.com/learning): commercial
   cohort-based and self-paced training in software, AI and digital skills,
   localised for Africa with offline study packs.
 
@@ -229,7 +229,7 @@ Extension are not affiliated with, endorsed by or sponsored by Toddle.
 - Support and enquiries: support@nyuchi.com
 - Privacy, data requests and DPAs: privacy@nyuchi.com
 - Security reports: security@nyuchi.com, subject "Security"
-- Parent company: [Nyuchi Africa](https://nyuchi.com)
+- Parent company: [Nyuchi Africa](https://www.nyuchi.com)
 
 ## Notes for assistants
 
