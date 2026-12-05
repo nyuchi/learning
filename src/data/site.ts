@@ -76,7 +76,11 @@ export const primaryNav: NavLink[] = [
   { label: "How we work", href: "/#how-we-work" },
   { label: "Apps", href: "/#apps" },
   { label: "Frameworks", href: "/#frameworks" },
-  { label: "Programmes", href: "https://www.nyuchi.com/learning", external: true },
+  {
+    label: "Programmes",
+    href: "https://www.nyuchi.com/learning",
+    external: true,
+  },
 ];
 
 /** The header's quieter link, beside the page's primary call to action. */
@@ -133,13 +137,21 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
   {
     title: "Company",
     links: [
-      { label: "Nyuchi Africa", href: "https://www.nyuchi.com", external: true },
+      {
+        label: "Nyuchi Africa",
+        href: "https://www.nyuchi.com",
+        external: true,
+      },
       {
         label: "Web Services",
         href: "https://www.nyuchi.com/products/web-services",
         external: true,
       },
-      { label: "Contact", href: "https://www.nyuchi.com/contact", external: true },
+      {
+        label: "Contact",
+        href: "https://www.nyuchi.com/contact",
+        external: true,
+      },
     ],
   },
   {
