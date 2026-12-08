@@ -109,6 +109,28 @@ export const taggedTestBuilds: readonly string[] = [
 /** Newest first. */
 export const releases: Release[] = [
   {
+    /* GitHub and Firefox: 5 December 2026. Chrome listing: 7 December. */
+    version: "0.26.0",
+    status: "store",
+    date: "2026-12-07",
+    summary:
+      "The optional Stay in touch form now calls its CampusPass topic Nyuchi Pass updates.",
+    sections: [
+      {
+        heading: "Changed",
+        items: [
+          "Only the newsletter topic label changed. Existing subscribers remain subscribed to the same topic.",
+        ],
+      },
+      {
+        heading: "Security",
+        items: [
+          "No new permission or request. The optional form still sends the same fields to the same address.",
+        ],
+      },
+    ],
+  },
+  {
     /* On the Chrome Web Store 2 December 2026. 0.24.0 (the email sign-up)
        arrives with it. */
     version: "0.25.0",

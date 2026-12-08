@@ -50,11 +50,9 @@ import feedbackShot from "../assets/screenshots/08-feedback.jpg";
    repository (`toddleExtension.source`) is linked for reading and
    contributing, never as a download.
 
-   Distribution is the Chrome Web Store and only the Chrome Web Store — there is
-   no download, no .zip and no Developer mode anywhere in this copy. That is a
-   deliberate constraint, not an omission: "unzip this and turn on Developer
-   mode" is where a teacher gives up, and a school's IT will not push a
-   self-hosted package when a store ID will do. */
+   The public distribution channels are the Chrome Web Store and Firefox
+   Add-ons. The product page links to both when available.
+ */
 const live = Boolean(toddleExtension.webStore);
 const primaryCta = live
   ? { label: "Add to Chrome", href: toddleExtension.webStore! }
@@ -196,7 +194,7 @@ const facts = [
 
 const title = "Toddle Enhancement Extension — Nyuchi Learning";
 const description =
-  "A free, open-source Chrome extension for the Toddle gradebook: per-criterion columns, Excel export, a student sidebar and a switch to conceal student flags.";
+  "Free, open-source Toddle extension for Chrome and Firefox: per-criterion grades, Excel and CSV export, a student sidebar and a switch to conceal flags.";
 
 /* The claims here are the ones a search result or an assistant will repeat, so
    they mirror the privacy policy rather than the marketing copy. */

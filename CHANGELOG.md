@@ -245,6 +245,9 @@ numbers below were the site's earlier, hand-kept numbering and are retired; the
 
 ### Fixed
 
+- Synced the Toddle product page and release notes to the verified 0.26.0
+  store release.
+- Clarified the Nyuchi Pass compatibility limit and TestFlight listing name.
 - **Dependency advisories.** `http-cache-semantics` takes its patched
   release (GHSA-ch52-4w7c-c8xp), so its dated exception in
   `scripts/audit.mjs` is gone. `postcss-selector-parser` is held at 7.1.6 or
