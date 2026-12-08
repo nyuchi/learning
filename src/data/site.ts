@@ -359,11 +359,12 @@ export const campusPass = {
      and details; it cannot open contactless doors, so nothing here says
      it does. */
   summary:
-    "For any student or adult whose campus, office or building uses access cards. Scan your card, theme your pass and add it to Apple Wallet. Nothing leaves your iPhone.",
+    "For compatible barcode readers and ID checks, not contactless doors or gates. Scan your card, theme your pass and add it to Apple Wallet. Nothing leaves your iPhone.",
   url: "https://pass.nyuchi.com",
   /** Public beta on TestFlight until the App Store release. */
   status: "Beta",
   beta: "https://testflight.apple.com/join/DHXyfmWu",
+  betaListingName: "CampusPass by Nyuchi",
 } as const;
 
 /**

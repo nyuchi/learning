@@ -1,9 +1,9 @@
 # Nyuchi Learning
 
-> learning.nyuchi.com — the Nyuchi Learning surface of Nyuchi Africa. It is
-> the home of Nyuchi Learning's two products, the Toddle Enhancement
-> Extension and Mukoko Lingo, and of signposts to where the learning content
-> moved.
+> Nyuchi Learning builds open tools alongside the systems schools already
+> use, then hands them over with training. The Bundu Education frameworks
+> define how the work is built. Schools can book a consultation; Nyuchi
+> Learning does not sell recurring support or maintenance tiers.
 
 Nyuchi Africa is a technology company in Zimbabwe building open-source and
 community-based platforms. Nyuchi Web Services is its development division.
@@ -104,20 +104,16 @@ community-based platforms. Nyuchi Web Services is its development division.
   schools can ask privacy@nyuchi.com for a copy. Schools deploy it from the Chrome Web Store by extension ID, with
   a Google Admin console force-install (or Group Policy, Intune or a macOS
   profile); there is no licence to set.
-  Teachers get each minor release (0.12.0 is the current one, on the Chrome
-  Web Store since 29 October 2026: an Excel export beside CSV, claim links
-  instead of keys in licence emails, a school's licence by Chrome policy,
-  and the Toddle compatibility check) from the Chrome Web Store; versions 0.8.3 to 0.8.13 were
-  test builds for schools piloting it, and their changes arrived together in
-  0.9.0. Release
-  notes for every version, in plain words:
+  The Chrome Web Store and Firefox Add-ons both list 0.26.0.
+  Release notes for every version, in plain words:
   https://learning.nyuchi.com/toddle-enhancement-extension/releases
   (each version at #v<version>, e.g. #v0.9.0). Install it from the Chrome
   Web Store or Firefox Add-ons. The extension is free and open source: its
   code is published by Nyuchi Web Services, part of Nyuchi Africa (Private)
   Limited, under the Apache License 2.0, at
   https://github.com/nyuchi/toddle-enhancement-extension, where anyone can
-  read it, report an issue or contribute. Support the project:
+  read it, report an issue or contribute. Optional donations unlock nothing.
+  Support the project:
   https://learning.nyuchi.com/toddle-enhancement-extension#support
   Terms: https://learning.nyuchi.com/legal/terms#ownership Help:
   https://support.nyuchi.com/en/collections/19764027-how-to-use-the-toddle-enhancement-extension
@@ -147,6 +143,12 @@ community-based platforms. Nyuchi Web Services is its development division.
   Open source under the MIT licence, (c) Nyuchi Learning:
   https://github.com/mukoko-dev/mukoko-lingo. Enquiries:
   support@nyuchi.com.
+
+- [Nyuchi Pass](https://pass.nyuchi.com/): creates a signed Apple Wallet
+  pass on your iPhone for compatible barcode readers and ID checks. It does
+  not replace contactless door or gate credentials. Available as an iPhone
+  beta on TestFlight, currently listed there as CampusPass by Nyuchi.
+  Android is in development, not on Google Play.
 
 ## Where the learning content went
 
