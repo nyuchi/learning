@@ -1,9 +1,10 @@
 ---
 /**
- * How Mukoko Lingo works, in two lanes: what a learner does, and what an
- * organisation running a programme does. Every step is a claim the Mukoko
- * Lingo page already makes from Lingo's own repository (see the comment at
- * the top of src/pages/mukoko-lingo.astro); nothing here is new.
+ * How Lingo works, in two lanes: what a learner does (Mukoko Lingo), and what
+ * a school or organisation running a programme does (Nyuchi Lingo, owner,
+ * 2026-12-11). Pass `lane` to show one of them; each page shows its own.
+ * Every step is a claim taken from Lingo's own repository (see the comment
+ * at the top of src/pages/mukoko-lingo.astro); nothing here is new.
  *
  * HTML, not a picture, from @bundu/ui tokens and the kit's Icon, so it reads
  * in both themes and reflows to a vertical list at phone width. Like
@@ -13,9 +14,18 @@ import Icon from "@bundu/ui/Icon.astro";
 import type { IconName } from "@bundu/ui/Icon.astro";
 
 type Step = { icon: IconName; title: string; body: string };
+type LaneId = "learner" | "organisation";
 
-const lanes: { label: string; badge: string; steps: Step[] }[] = [
+interface Props {
+  /** One lane only; both when left out. */
+  lane?: LaneId;
+}
+
+const { lane } = Astro.props;
+
+const allLanes: { id: LaneId; label: string; badge: string; steps: Step[] }[] = [
   {
+    id: "learner",
     label: "For a learner",
     badge: "badge-info",
     steps: [
@@ -37,13 +47,14 @@ const lanes: { label: string; badge: string; steps: Step[] }[] = [
     ],
   },
   {
-    label: "For an organisation",
+    id: "organisation",
+    label: "For a school or organisation",
     badge: "badge-accent",
     steps: [
       {
         icon: "users",
         title: "Set up classes and groups",
-        body: "In the console. Schools can sync rosters over OneRoster.",
+        body: "Schools can sync rosters over OneRoster.",
       },
       {
         icon: "clipboard",
@@ -58,9 +69,11 @@ const lanes: { label: string; badge: string; steps: Step[] }[] = [
     ],
   },
 ];
+
+const lanes = lane ? allLanes.filter((l) => l.id === lane) : allLanes;
 ---
 
-<div class="grid gap-8 lg:grid-cols-2 lg:gap-10">
+<div class:list={["grid gap-8 lg:gap-10", lanes.length > 1 ? "lg:grid-cols-2" : "max-w-2xl"]}>
   {
     lanes.map((lane) => (
       <div class="card p-5 md:p-7">

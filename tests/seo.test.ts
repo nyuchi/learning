@@ -22,6 +22,7 @@ const PAGES = [
   "toddle-enhancement-extension/index.html",
   "toddle-enhancement-extension/releases/index.html",
   "mukoko-lingo/index.html",
+  "nyuchi-lingo/index.html",
   "legal/privacy/index.html",
   "legal/terms/index.html",
   "legal/security/index.html",
@@ -461,10 +462,11 @@ describe("free and open source", () => {
 });
 
 describe("Mukoko Lingo", () => {
-  /* A partner app developed by Nyuchi Learning, part of Mukoko. Nyuchi
-     Learning's open apps (Mukoko Lingo, the Toddle extension and
-     Nyuchi Pass) carry equal weight (issue 158): each is on the home page and
-     in the footer, and the header reaches them through "Apps". */
+  /* A partner app developed by Nyuchi Learning, part of Mukoko, for
+     individual learners (owner, 2026-12-11). Nyuchi Learning's open apps
+     (Nyuchi Lingo, the Toddle extension and Nyuchi Pass) carry equal weight
+     (issue 158): each is on the home page and in the footer, and the header
+     reaches them through "Apps". Mukoko Lingo is in the footer too. */
   const page = built("mukoko-lingo/index.html");
 
   it("sits beside the other apps on the home page and in the footer, and the header reaches them", () => {
@@ -476,10 +478,11 @@ describe("Mukoko Lingo", () => {
       ["footer", footer],
       ["home page", home.split("<main")[1]?.split("</main>")[0] ?? ""],
     ]) {
-      expect(html, where).toContain('href="/mukoko-lingo"');
+      expect(html, where).toContain('href="/nyuchi-lingo"');
       expect(html, where).toContain('href="/toddle-enhancement-extension"');
       expect(html, where).toContain('href="https://pass.nyuchi.com"');
     }
+    expect(footer).toContain('href="/mukoko-lingo"');
   });
 
   it("says who developed it", () => {
@@ -489,9 +492,11 @@ describe("Mukoko Lingo", () => {
     expect(page).not.toContain("super app");
   });
 
-  it("is written for organisations and shows Swahili as beta", () => {
+  it("is written for individual learners, sends schools to Nyuchi Lingo, and shows Swahili as beta", () => {
+    expect(page).toContain("for individual learners");
+    expect(page).not.toContain("For schools, businesses and government");
     expect(page).toContain('id="organisations"');
-    expect(page).toContain("For schools, businesses and government");
+    expect(page).toContain('href="/nyuchi-lingo"');
     expect(page).toContain("Swahili is in beta");
   });
 
@@ -532,6 +537,40 @@ describe("Mukoko Lingo", () => {
   });
 });
 
+describe("Nyuchi Lingo", () => {
+  /* Lingo for schools and organisations, the other half of Mukoko Lingo
+     (owner, 2026-12-11). Coming: nothing is published under the name, so
+     the page links no app or console and claims no course. */
+  const page = built("nyuchi-lingo/index.html");
+  const main = page.split("<main")[1]?.split("</main>")[0] ?? "";
+
+  it("says it is coming, on its page and on the home page", () => {
+    expect(main).toContain("Coming");
+    const home = built("index.html");
+    const card =
+      home.split("Nyuchi Lingo</h3>")[0]?.split("<article").pop() ?? "";
+    expect(card).toContain("Coming");
+  });
+
+  it("links no app and no console while it is coming", () => {
+    expect(main).not.toContain("lingo.nyuchi.com");
+    expect(main).not.toContain("/console");
+  });
+
+  it("says no course is published yet", () => {
+    expect(main).toContain("No course is published yet");
+  });
+
+  it("points a single learner to Mukoko Lingo", () => {
+    expect(main).toContain('href="/mukoko-lingo"');
+  });
+
+  it("is in llms.txt as coming", () => {
+    const llms = built("llms.txt");
+    expect(llms).toContain("https://learning.nyuchi.com/nyuchi-lingo): coming");
+  });
+});
+
 describe("which browsers the pages say", () => {
   it("says Firefox is coming, and offers no Firefox install, until the listing is set", () => {
     const page = built("toddle-enhancement-extension/index.html");
@@ -550,6 +589,7 @@ describe("the pages people search for", () => {
   for (const page of [
     "index.html",
     "mukoko-lingo/index.html",
+    "nyuchi-lingo/index.html",
     "toddle-enhancement-extension/index.html",
     "accessibility/index.html",
   ]) {

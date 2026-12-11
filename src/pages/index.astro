@@ -10,8 +10,9 @@
  * go-between only for a smaller or rural school that can't run it alone. It grew from its founder's career inside schools (bryanfawcett.com),
  * told here without naming the schools.
  *
- * The apps carry equal weight: Mukoko Lingo, the Toddle Enhancement
- * Extension and Nyuchi Pass. Each has its own page, which carries the detail;
+ * The apps carry equal weight: Nyuchi Lingo (Lingo for schools, coming;
+ * owner, 2026-12-11), the Toddle Enhancement Extension and Nyuchi Pass.
+ * Mukoko Lingo, Lingo for a single learner, has its own page. Each has its own page, which carries the detail;
  * no one product leads this page.
  *
  * The page's own sections are plain CSS reading tokens
@@ -33,14 +34,14 @@ import {
   campusPass,
   frameworks,
   headerCta,
-  mukokoLingo,
+  nyuchiLingo,
   toddleExtension,
 } from "../data/site";
 import lingoIcon from "../assets/lingo/icon.png";
 
 const title = "Nyuchi Learning: software built for your school";
 const description =
-  "We work inside schools and build the open tools each one needs, to the Bundu standards, then hand them over. Makers of Mukoko Lingo and the Toddle extension.";
+  "We work inside schools and build the open tools each one needs, to the Bundu standards, then hand them over. Makers of Lingo and the Toddle extension.";
 
 const extensionLive = Boolean(toddleExtension.webStore);
 
@@ -92,12 +93,12 @@ const contrast = [
 /* The open apps so far, with equal weight. */
 const products = [
   {
-    name: mukokoLingo.name,
-    kind: "Languages",
-    status: "Live",
-    body: "Language training for schools, businesses and government. Shona, Ndebele, English and Chinese (Swahili in beta), five phrases a day, with Shamwari, an AI tutor that adapts to each learner.",
-    primary: { text: "Start learning", href: mukokoLingo.url, external: true },
-    more: { text: "Learn more", href: "/mukoko-lingo", external: false },
+    name: nyuchiLingo.name,
+    kind: "Courses and languages",
+    status: nyuchiLingo.status,
+    body: "Lingo for schools and organisations: courses on the Bundu frameworks, and language practice in Shona, Ndebele, English and Chinese that your teachers set and measure. For one learner, Mukoko Lingo is live now.",
+    primary: { text: "Talk to us", href: nyuchiLingo.enquiry, external: false },
+    more: { text: "Learn more", href: "/nyuchi-lingo", external: false },
     mineral: "malachite",
     icon: true,
   },
@@ -234,7 +235,7 @@ const faq = [
     <SectionHeader
       eyebrow="What we've built"
       title="Open tools for real school needs."
-      description="Three so far, each for a need we found inside schools, each with its own page. Open source, and built to sit beside the systems a school already runs."
+      description="Three so far, each for a need we found inside schools, each with its own page, and Nyuchi Lingo is still coming. Open source, and built to sit beside the systems a school already runs."
     />
     <div class="home-grid">
       {

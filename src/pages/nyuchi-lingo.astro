@@ -1,0 +1,241 @@
+---
+/**
+ * The page for Nyuchi Lingo: the other half of Mukoko Lingo, for schools and
+ * other organisations (owner, 2026-12-11: "Mukoko Lingo other half is Nyuchi
+ * Lingo, this is where the courses on the frameworks will live and where
+ * schools will use the lingo product. Mukoko is consumer for individuals
+ * Nyuchi is for schools etc").
+ *
+ * It is coming, and the page says so everywhere (see `nyuchiLingo` in
+ * src/data/site.ts): no app link, no console link, no course list, no price.
+ * The classroom tools it describes are the ones Lingo's own repository
+ * already has (mukoko-dev/mukoko-lingo), and which the Mukoko Lingo page
+ * described for organisations until this page took them over. The course
+ * areas are the three nyuchi.com/learning lists; no course in them is
+ * published yet, and the page does not say otherwise.
+ */
+import Hero from "@bundu/ui/Hero.astro";
+import Section from "@bundu/ui/Section.astro";
+import SectionHeader from "@bundu/ui/SectionHeader.astro";
+import Icon from "@bundu/ui/Icon.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FactStrip from "../components/FactStrip.astro";
+import LingoFlow from "../components/LingoFlow.astro";
+import Faq from "../components/Faq.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { frameworks, mukokoLingo, nyuchiLingo } from "../data/site";
+
+const languageList = "Shona, Ndebele, English and Chinese";
+
+/* The classroom tools, as Lingo's repository describes them. */
+const classroom = [
+  "Create classes and learner groups, or sync rosters over OneRoster from Clever, ClassLink or PowerSchool.",
+  "Set assignments against specific phrases and skills.",
+  "See each learner's progress, skill by skill.",
+  "Use diagnostic, formative and summative assessments, graded on the server, so the score you see is the score the learner earned.",
+];
+
+const facts = [
+  { label: "Status", value: "Coming. Nothing is published under this name yet. Write to us to be among the first schools." },
+  { label: "Languages", value: `${languageList}, with Swahili in beta, as in Mukoko Lingo.` },
+  { label: "Courses", value: `Courses on the Bundu frameworks, in ${nyuchiLingo.courseAreas.join(", ").toLowerCase()}. None is published yet.` },
+  { label: "Class rosters", value: "OneRoster, from Clever, ClassLink and PowerSchool." },
+  { label: "Moderation", value: "Three layers on what learners type to the AI tutor: rule-based guardrails, an AI check, and detection of attempts to manipulate it." },
+  { label: "Source code", value: "Lingo is open source, under the MIT licence." },
+];
+
+const title = "Nyuchi Lingo — Lingo for schools — Nyuchi Learning";
+const description =
+  "Nyuchi Lingo, coming: Lingo for schools and organisations. Courses on the Bundu frameworks, and language practice your teachers can set and measure.";
+
+const schema = [
+  {
+    "@type": "WebPage",
+    "@id": "https://learning.nyuchi.com/nyuchi-lingo#webpage",
+    url: "https://learning.nyuchi.com/nyuchi-lingo",
+    name: title,
+    description,
+    about: {
+      "@type": "Brand",
+      name: nyuchiLingo.name,
+      description: nyuchiLingo.tagline,
+    },
+    publisher: { "@id": "https://learning.nyuchi.com/#organization" },
+  },
+];
+
+const faq = [
+  {
+    q: "Can our school use it today?",
+    a: `<p>Not yet: ${nyuchiLingo.name} is coming. <a href="${nyuchiLingo.enquiry}" class="link">Write to us</a> and we will tell you where it stands for your school, and when you can start.</p>`,
+  },
+  {
+    q: "How is it different from Mukoko Lingo?",
+    a: `<p><a href="/mukoko-lingo" class="link">Mukoko Lingo</a> is the app for one learner, free to start at <a href="${mukokoLingo.url}" rel="noopener noreferrer" class="link">lingo.mukoko.com</a>. ${nyuchiLingo.name} is its other half, for schools and organisations: the same language practice, plus the classroom tools and the courses on the Bundu frameworks.</p>`,
+  },
+  {
+    q: "Which courses will it have?",
+    a: `<p>Courses on the Bundu Foundation's open frameworks, in three areas: ${nyuchiLingo.courseAreas.join(", ").toLowerCase()}. They are not published yet. The frameworks themselves are free to read now at <a href="${frameworks.home}" rel="noopener noreferrer" class="link">bundu.org/education</a>.</p>`,
+  },
+  {
+    q: "Is it for schools only?",
+    a: `<p>Schools first, and other organisations too: a business training its staff, or a department whose people serve the public in their own languages.</p>`,
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical="/nyuchi-lingo"
+  schema={schema}
+  action={{ label: "Talk to us", short: "Talk", href: nyuchiLingo.enquiry }}
+>
+  <Hero
+    layout="split"
+    variant="showcase"
+    badge="Coming · for schools and organisations"
+    subtitle="Lingo for schools · Nyuchi Learning"
+    title={nyuchiLingo.name}
+    description="The other half of Mukoko Lingo, for schools and organisations. It is where the courses on the Bundu frameworks will live, and where your teachers will set language practice and see who is keeping up."
+    primaryCTA={{ text: "Talk to us", href: nyuchiLingo.enquiry }}
+    secondaryCTA={{ text: "What it will hold", href: "#inside" }}
+    mediaLabel="Nyuchi Lingo at a glance"
+  >
+    <div slot="media" class="card p-6 md:p-8">
+      <div class="flex items-center gap-4">
+        <div class="min-w-0">
+          <p class="font-serif text-h4 text-foreground">{nyuchiLingo.name}</p>
+          <p class="text-body-sm text-muted-foreground">For schools and organisations</p>
+        </div>
+        <span class="badge-info ml-auto shrink-0">{nyuchiLingo.status}</span>
+      </div>
+
+      <ul class="mt-6 divide-y divide-border border-t border-border">
+        <li class="flex items-center gap-3 py-3 text-body-sm text-foreground">
+          <Icon name="book" class="h-4 w-4 shrink-0 text-muted-foreground" />
+          Courses on the Bundu frameworks
+        </li>
+        <li class="flex items-center gap-3 py-3 text-body-sm text-foreground">
+          <Icon name="globe" class="h-4 w-4 shrink-0 text-muted-foreground" />
+          Language practice in {languageList}
+        </li>
+        <li class="flex items-center gap-3 py-3 text-body-sm text-foreground">
+          <Icon name="chart" class="h-4 w-4 shrink-0 text-muted-foreground" />
+          Classes, assignments and assessments
+        </li>
+      </ul>
+
+      <p class="mt-4 text-body-sm text-muted-foreground text-pretty">
+        For one learner, there is
+        <a href="/mukoko-lingo" class="link">Mukoko Lingo</a>, live now and free to start.
+      </p>
+    </div>
+  </Hero>
+
+  <FactStrip
+    label="Nyuchi Lingo, in short"
+    facts={["Coming", "For schools and organisations", "Courses on the Bundu frameworks", "Open source, MIT licence"]}
+  />
+
+  <!-- What it will hold: the courses, and the classroom tools. -->
+  <Section id="inside" class="scroll-mt-24">
+    <SectionHeader
+      eyebrow="What it will hold"
+      title="Courses on open frameworks, and practice you can set."
+      description="Two things in one place for a school: courses built on the Bundu Foundation's open frameworks, and Lingo's language practice with the tools a teacher needs."
+    />
+    <div class="mt-10 grid gap-6 md:grid-cols-2 md:gap-8">
+      <article class="card p-6 md:p-8">
+        <span aria-hidden="true" class="mb-4 inline-block h-2 w-2 rounded-full" style="background-color: var(--color-gold);"></span>
+        <h3 class="font-serif text-h4 text-foreground">Courses on the Bundu frameworks</h3>
+        <p class="mt-3 text-body-sm text-muted-foreground text-pretty">
+          Nyuchi Learning's training areas will live here as courses, built on the open
+          Bundu frameworks. No course is published yet.
+        </p>
+        <ul class="mt-4 space-y-3">
+          {
+            nyuchiLingo.courseAreas.map((area) => (
+              <li class="flex gap-2.5 text-body-sm text-muted-foreground">
+                <Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-malachite" />
+                <span class="text-pretty">{area}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <a class="link mt-4 inline-block text-body-sm" href={frameworks.home} rel="noopener noreferrer"
+          >Read the frameworks</a
+        >
+      </article>
+
+      <article class="card p-6 md:p-8">
+        <span aria-hidden="true" class="mb-4 inline-block h-2 w-2 rounded-full" style="background-color: var(--color-malachite);"></span>
+        <h3 class="font-serif text-h4 text-foreground">Language practice you can set and measure</h3>
+        <p class="mt-3 text-body-sm text-muted-foreground text-pretty">
+          The five-a-day practice and the Shamwari tutor of Mukoko Lingo, with the classroom tools
+          Lingo already has.
+        </p>
+        <ul class="mt-4 space-y-3">
+          {
+            classroom.map((item) => (
+              <li class="flex gap-2.5 text-body-sm text-muted-foreground">
+                <Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-malachite" />
+                <span class="text-pretty">{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </article>
+    </div>
+  </Section>
+
+  <Section bg="secondary" id="how-it-works" class="scroll-mt-24">
+    <SectionHeader
+      eyebrow="How it will work"
+      title="You set the work. Learners practise. You see it land."
+      description="Your learners practise as they would in Mukoko Lingo. The difference is the teacher's side."
+    />
+    <div class="mt-10">
+      <LingoFlow lane="organisation" />
+    </div>
+  </Section>
+
+  <Section>
+    <SectionHeader eyebrow="For whoever has to sign this off" title="The facts, plainly." />
+    <dl class="mt-8 grid gap-x-8 gap-y-6 md:grid-cols-2 lg:grid-cols-3">
+      {
+        facts.map((fact) => (
+          <div>
+            <dt class="text-caption font-semibold uppercase tracking-wider text-muted-foreground">
+              {fact.label}
+            </dt>
+            <dd class="mt-2 text-body-sm text-foreground/90 text-pretty">{fact.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </Section>
+
+  <Section bg="secondary" class="border-y border-border">
+    <SectionHeader eyebrow="Questions" title="Frequently asked." align="center" />
+    <div class="mt-10">
+      <Faq items={faq} />
+    </div>
+  </Section>
+
+  <CtaBand
+    eyebrow="Be among the first"
+    title="Tell us about your school."
+    description="Nyuchi Lingo is coming. Write to us and we will tell you where it stands for your school."
+    primary={{ text: "Talk to us", href: nyuchiLingo.enquiry }}
+    secondary={{ text: "Mukoko Lingo, for one learner", href: "/mukoko-lingo" }}
+  >
+    <p class="mx-auto mt-10 max-w-2xl text-center text-body-sm text-muted-foreground text-pretty">
+      <strong class="text-foreground">Who makes it.</strong> Nyuchi Lingo is made by Nyuchi
+      Learning, part of <a href="https://www.nyuchi.com" rel="noopener noreferrer" class="link"
+        >Nyuchi Africa</a
+      >. Its other half, <a href="/mukoko-lingo" class="link">Mukoko Lingo</a>, is part of Mukoko by
+      Nyuchi.
+    </p>
+  </CtaBand>
+</BaseLayout>
