@@ -1,0 +1,38 @@
+---
+/**
+ * Icon: the site's icons, in Lucide's shapes (src/data/icons.ts). The same
+ * props as @bundu/ui's Icon, which it replaces here, and the same stroke:
+ * 1.75 weight, round caps and joins, currentColor, 1em unless `class` sizes it.
+ */
+import { ICONS, type IconName } from "../data/icons";
+
+export type { IconName };
+
+interface Props {
+  name: IconName;
+  /** Accessible label; omitted → decorative (aria-hidden). */
+  title?: string;
+  class?: string;
+}
+
+const { name, title, class: className } = Astro.props;
+const decorative = !title;
+---
+
+<svg
+  class={["inline-block h-[1em] w-[1em]", className].filter(Boolean).join(" ")}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  data-slot="icon"
+  data-icon={name}
+  role={decorative ? undefined : "img"}
+  aria-hidden={decorative ? "true" : undefined}
+  aria-label={decorative ? undefined : title}
+>
+  {title && <title>{title}</title>}
+  <Fragment set:html={ICONS[name]} />
+</svg>
