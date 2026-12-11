@@ -119,30 +119,34 @@ community-based platforms. Nyuchi Web Services is its development division.
   https://support.nyuchi.com/en/collections/19764027-how-to-use-the-toddle-enhancement-extension
   Security: https://learning.nyuchi.com/legal/security
 
+- [Nyuchi Lingo](https://learning.nyuchi.com/nyuchi-lingo): coming, not
+  yet published. The other half of Mukoko Lingo, for schools and other
+  organisations: where the courses on the Bundu frameworks will live
+  (software and engineering, AI and data, digital skills; no course is
+  published yet), and where teachers will set and measure Lingo's language
+  practice. The classroom tools are Lingo's own: classes and groups, rosters
+  over OneRoster from Clever, ClassLink and PowerSchool, assignments against
+  specific phrases and skills, per-learner progress, and diagnostic,
+  formative and summative assessments graded on the server. Made by Nyuchi
+  Learning. Enquiries: support@nyuchi.com.
+
 - [Mukoko Lingo](https://learning.nyuchi.com/mukoko-lingo): a partner app
-  developed by Nyuchi Learning. Part of Mukoko by Nyuchi. Language
-  training for schools, businesses and government, and for individual
-  learners: AI-assisted, skills-based language learning across Africa. Use it in a web browser at
-  https://lingo.mukoko.com; organisations and their admins use the console
-  at https://lingo.nyuchi.com/console. It teaches Shona, Ndebele, Chinese
-  and English, with Swahili in beta. A learner gets five phrases a day, drilled with
-  flash cards and a short quiz, with spaced repetition scheduling what comes
-  back and when. Shamwari ("friend" in Shona), the AI tutor, answers
-  questions in chat and adapts to the learner's measured proficiency rather
-  than a level they picked; Shamwari never claims to be human. Pronunciation
-  guides, cultural context, and progress tracking (streaks, XP, bookmarks,
-  skill proficiency). For schools, businesses and government: teachers and trainers create classes, set assignments
-  against specific phrases and skills, and see progress per student;
-  assessments are diagnostic, formative and summative, graded on the server;
-  rosters sync over OneRoster from Clever, ClassLink and PowerSchool;
-  organisation admins manage users, content, moderation, guardrails,
-  analytics and API keys. Moderation runs in three layers: rule-based
-  guardrails, an AI-based check, and prompt-injection detection on anything
-  a learner types to the tutor. Sign-in is WorkOS AuthKit; the tutor runs on
+  developed by Nyuchi Learning. Part of Mukoko by Nyuchi. For individual
+  learners (schools use Nyuchi Lingo, above): AI-assisted, skills-based
+  language learning. Use it in a web browser at https://lingo.mukoko.com.
+  It teaches Shona, Ndebele, Chinese and English, with Swahili in beta. A
+  learner gets five phrases a day, drilled with flash cards and a short
+  quiz, with spaced repetition scheduling what comes back and when.
+  Shamwari ("friend" in Shona), the AI tutor, answers questions in chat and
+  adapts to the learner's measured proficiency rather than a level they
+  picked; Shamwari never claims to be human. Pronunciation guides, cultural
+  context, and progress tracking (streaks, XP, bookmarks, skill
+  proficiency). Moderation runs in three layers: rule-based guardrails, an
+  AI-based check, and prompt-injection detection on anything a learner
+  types to the tutor. Sign-in is WorkOS AuthKit; the tutor runs on
   Cloudflare Workers AI, called from Lingo's servers. Starting is free.
   Open source under the MIT licence, (c) Nyuchi Learning:
-  https://github.com/mukoko-dev/mukoko-lingo. Enquiries:
-  support@nyuchi.com.
+  https://github.com/mukoko-dev/mukoko-lingo.
 
 - [Nyuchi Pass](https://pass.nyuchi.com/): creates a signed Apple Wallet
   pass on your iPhone for compatible barcode readers and ID checks. It does

@@ -71,7 +71,7 @@ export const legalPages: NavLink[] = [
 ];
 
 /* Nyuchi Learning is forward-deployed for schools (issue 158): how it works,
-   its open apps (Mukoko Lingo, the Toddle extension and Nyuchi Pass, each with
+   its open apps (Nyuchi Lingo, the Toddle extension and Nyuchi Pass, each with
    equal weight, listed on the home page), the frameworks it builds on, and
    the programmes. Four short items, so the row fits from 1024px. */
 export const primaryNav: NavLink[] = [
@@ -116,6 +116,7 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
     /* The open apps, with equal weight (issue 158). */
     title: "Apps",
     links: [
+      { label: "Nyuchi Lingo", href: "/nyuchi-lingo" },
       { label: "Mukoko Lingo", href: "/mukoko-lingo" },
       {
         label: "Toddle Enhancement Extension",
@@ -271,26 +272,47 @@ export const browsersLine = toddleExtension.firefoxStore
  * exist. The source link lives on the page itself (src/pages/mukoko-lingo.astro):
  * tests/links.test.ts allows only the extension's own repository in this file.
  *
- * Positioning (owner, 2026-10-15): Nyuchi Learning leads with organisations,
- * business (B2B) and government (B2G) as well as schools, so the page and
- * the enquiry are written for them first.
+ * Positioning (owner, 2026-12-11): "Mukoko is consumer for individuals,
+ * Nyuchi is for schools etc." Mukoko Lingo is the app for a single learner;
+ * its other half for schools and organisations is Nyuchi Lingo (below).
+ * This replaces the organisations-first positioning of 2026-10-15.
  */
 export const mukokoLingo = {
   name: "Mukoko Lingo",
   tagline:
-    "AI-assisted, skills-based language learning for individuals, schools, businesses and government across Africa.",
+    "AI-assisted, skills-based language learning for individual learners.",
   /** The live app, as the repository's README names it. */
   url: "https://lingo.mukoko.com",
-  /** The console for organisations: schools, businesses, government and admins. */
-  console: "https://lingo.nyuchi.com/console",
   /** The four languages the repository calls canonical. */
   languages: ["Shona", "Ndebele", "English", "Chinese"],
   /** Languages in beta (owner, 2026-10-15): in the app, shown as beta. */
   betaLanguages: ["Swahili"],
   /** BCP 47 codes for the four supported languages, for structured data. */
   languageCodes: ["sn", "nd", "en", "zh"],
-  /** Enquiries from schools, businesses and government. */
-  enquiry: "mailto:support@nyuchi.com?subject=Mukoko%20Lingo",
+} as const;
+
+/**
+ * Nyuchi Lingo: the other half of Mukoko Lingo (owner, 2026-12-11), for
+ * schools and other organisations. It is where the courses on the Bundu
+ * frameworks will live, and where schools use Lingo.
+ *
+ * Coming, not live: nothing named Nyuchi Lingo is published yet, and no
+ * course is. lingo.nyuchi.com/console redirects to Mukoko Lingo's console
+ * (checked 11 December 2026). So the pages say "Coming", link no app and
+ * no console, and promise nothing it does not have. The classroom tools
+ * they describe (classes, assignments, OneRoster rosters, assessments,
+ * moderation) are the ones Lingo's own repository already has. Set
+ * `status` to "Live" and add a `url` when it opens.
+ */
+export const nyuchiLingo = {
+  name: "Nyuchi Lingo",
+  status: "Coming",
+  tagline:
+    "Lingo for schools and organisations: courses on the Bundu frameworks, and language practice you can set and measure.",
+  /** The training areas whose courses will live in it (nyuchi.com/learning). */
+  courseAreas: ["Software and engineering", "AI and data", "Digital skills"],
+  /** Enquiries from schools and organisations. */
+  enquiry: "mailto:support@nyuchi.com?subject=Nyuchi%20Lingo",
 } as const;
 
 /**
@@ -345,7 +367,7 @@ export const frameworks = {
 } as const;
 
 /**
- * Nyuchi Pass (issue 158; formerly CampusPass, renamed in issue 169): one of Nyuchi Learning's products, beside Mukoko
+ * Nyuchi Pass (issue 158; formerly CampusPass, renamed in issue 169): one of Nyuchi Learning's products, beside Nyuchi
  * Lingo and the Toddle extension. Its home is pass.nyuchi.com; every
  * word here comes from that page's facts (bundu-labs/marketing,
  * apps/nyuchi/src/data/campuspass.ts), whose truth list is the ceiling:
