@@ -22,7 +22,7 @@ jobs:
   version:
     # Only main: a manual run started from another branch tags nothing.
     if: github.ref == 'refs/heads/main'
-    uses: nyuchi/.github/.github/workflows/reusable-auto-tag.yml@2c325ee3106eea96400cfd14c920249beb8097ea  # v0.44.0
+    uses: nyuchi/.github/.github/workflows/reusable-auto-tag.yml@66379fec670f810b90e5ac143de6c3f77721660c  # v0.53.0
     with:
       # Empty: the version is computed from the tags (package.json's version
       # is not the release version).
