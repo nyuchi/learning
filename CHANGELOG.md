@@ -69,6 +69,9 @@ numbers below were the site's earlier, hand-kept numbering and are retired; the
 
 ### Changed
 
+- The Worker's logs, traces and issues are on. A trace covers one request in
+  ten, and stored addresses keep no query, because one can carry a sign-in
+  code or an email.
 - **@bundu/ui 0.9.0** (was 0.5.0), for the latest Nyuchi branding and
   styling. `globals.css` now brings in Bundu's density rules, which the
   site already imports. Nothing the site uses was removed. The one new
