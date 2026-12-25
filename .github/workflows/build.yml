@@ -28,7 +28,7 @@ jobs:
 
       # Vite+ (issue 152): Node from .node-version, the package manager,
       # `vp install` (npm ci from package-lock.json) and its cache.
-      - uses: voidzero-dev/setup-vp@12ac3887d08942687c0a9b09c59b320aacd7bf11 # v1.22.1
+      - uses: voidzero-dev/setup-vp@18364cd6654b7cbd8e66ce9e864c858e19681f28 # v1.23.1
         with:
           node-version-file: ".node-version"
           cache: true
@@ -65,7 +65,7 @@ jobs:
 
       # Vite+ (issue 152): Node from .node-version, the package manager,
       # `vp install` (npm ci from package-lock.json) and its cache.
-      - uses: voidzero-dev/setup-vp@12ac3887d08942687c0a9b09c59b320aacd7bf11 # v1.22.1
+      - uses: voidzero-dev/setup-vp@18364cd6654b7cbd8e66ce9e864c858e19681f28 # v1.23.1
         with:
           node-version-file: ".node-version"
           cache: true
