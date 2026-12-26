@@ -29,6 +29,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Faq from "../components/Faq.astro";
 import CtaBand from "../components/CtaBand.astro";
 import BunduScene from "../components/BunduScene.astro";
+import Photo from "../components/Photo.astro";
+import PhotoCredits from "../components/PhotoCredits.astro";
 import {
   browsersLine,
   campusPass,
@@ -37,7 +39,11 @@ import {
   nyuchiLingo,
   toddleExtension,
 } from "../data/site";
+import { PHOTOS } from "../data/photos";
 import lingoIcon from "../assets/lingo/icon.png";
+import phraseCard from "../assets/lingo/phrase-card.png";
+import gradebookShot from "../assets/screenshots/01-gradebook.jpg";
+import passShot from "../assets/pass/pass-indigo-dusk.webp";
 
 const title = "Nyuchi Learning: software built for your school";
 const description =
@@ -64,10 +70,12 @@ const questions = [
 /* Handover is the goal (owner): schools run what we build. */
 const run = [
   {
+    photo: PHOTOS.kigali,
     title: "Your IT team runs it",
     body: "The default. Every project is published open source and handed over with training: deploy it on your own systems, change it to suit you, and keep it. You don't need us afterwards.",
   },
   {
+    photo: PHOTOS.kopjes,
     title: "A smaller or rural school",
     body: "If your school can't run it alone yet, we act as the go-between: we stand it up and keep it going while your people learn to, then hand it over.",
   },
@@ -90,7 +98,9 @@ const contrast = [
   },
 ];
 
-/* The open apps so far, with equal weight. */
+/* The open apps so far, with equal weight. Each opens with a picture of the
+   app itself, showing made-up data only: Lingo opened as a guest, the
+   extension's store screenshot (test data), a pass for a fictional campus. */
 const products = [
   {
     name: nyuchiLingo.name,
@@ -101,6 +111,10 @@ const products = [
     more: { text: "Learn more", href: "/nyuchi-lingo", external: false },
     mineral: "malachite",
     icon: true,
+    shot: {
+      src: phraseCard,
+      alt: "A phrase in Lingo, as it is in Mukoko Lingo today: “Hello, how are you?” with its Shona, “Mhoro, makadii?”, and a button to hear it.",
+    },
   },
   {
     name: toddleExtension.name,
@@ -113,6 +127,10 @@ const products = [
     more: { text: "Learn more", href: "/toddle-enhancement-extension", external: false },
     mineral: "gold",
     icon: false,
+    shot: {
+      src: gradebookShot,
+      alt: "The Toddle gradebook with each assessment expanded into a column per criterion and every student's result in its own cell, under the headline “Every criterion, in its own column.” Test data.",
+    },
   },
   {
     name: campusPass.name,
@@ -123,6 +141,10 @@ const products = [
     more: { text: "Learn more", href: campusPass.url, external: true },
     mineral: "cobalt",
     icon: false,
+    shot: {
+      src: passShot,
+      alt: "A Nyuchi Pass in the Indigo Dusk theme, for a fictional campus: a deep indigo card with the campus name, an ID number, the holder's name beside their initials, and a validity date.",
+    },
   },
 ];
 
@@ -195,21 +217,22 @@ const faq = [
         title="We have run school technology. That is why we build this way."
         description="Nyuchi Learning was founded by Bryan Fawcett, who has spent his career inside schools: in the classroom and as an assistant principal, then running school IT, networks, privacy, governance and technology innovation at international schools in Zimbabwe, South Africa, Japan and Singapore. He has built tools for the schools he worked in, and knows what the big platforms leave out."
       />
-      <div class="card home-card home-questions">
-        <p class="eyebrow">Four questions before we build anything</p>
-        <ol class="home-steps">
-          {
-            questions.map((q, i) => (
-              <li class="home-step">
-                <span class="home-step-n" aria-hidden="true">
-                  {i + 1}
-                </span>
-                <span class="home-step-title">{q}</span>
-              </li>
-            ))
-          }
-        </ol>
-      </div>
+      <Photo photo={PHOTOS.classroom} sizes="(min-width: 64rem) 44rem, 92vw" />
+    </div>
+    <div class="card home-card home-questions">
+      <p class="eyebrow">Four questions before we build anything</p>
+      <ol class="home-steps home-questions-list">
+        {
+          questions.map((q, i) => (
+            <li class="home-step">
+              <span class="home-step-n" aria-hidden="true">
+                {i + 1}
+              </span>
+              <span class="home-step-title">{q}</span>
+            </li>
+          ))
+        }
+      </ol>
     </div>
   </Section>
 
@@ -242,6 +265,16 @@ const faq = [
         products.map((p) => (
           <article class="card home-card">
             <span class="home-card-rule" aria-hidden="true" style={`--home-dot: var(--mineral-${p.mineral});`} />
+            <div class="card-media">
+              <Picture
+                src={p.shot.src}
+                alt={p.shot.alt}
+                formats={["avif", "webp"]}
+                widths={[400, 640, 820]}
+                sizes="(min-width: 64rem) 26rem, 92vw"
+                loading="lazy"
+              />
+            </div>
             <div class="home-card-head">
               <p class="eyebrow">{p.kind}</p>
               <span class:list={["badge", p.status === "Live" ? "home-badge-live" : "home-badge-soon"]}>
@@ -287,12 +320,16 @@ const faq = [
       {
         run.map((item) => (
           <article class="card home-card">
+            <div class="card-media">
+              <Photo photo={item.photo} aspect="card" bare sizes="(min-width: 48rem) 40rem, 92vw" />
+            </div>
             <h3 class="home-card-title">{item.title}</h3>
             <p class="home-card-body">{item.body}</p>
           </article>
         ))
       }
     </div>
+    <PhotoCredits photos={run.map((item) => item.photo)} />
     <div class="home-actions home-actions-band">
       <a class="btn-primary" href={headerCta.href} {...ext(Boolean(headerCta.external))}>Work with us</a>
       <a class="btn-ghost" href="https://www.nyuchi.com/learning" rel="noopener noreferrer">

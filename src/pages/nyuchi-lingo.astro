@@ -23,6 +23,9 @@ import FactStrip from "../components/FactStrip.astro";
 import LingoFlow from "../components/LingoFlow.astro";
 import Faq from "../components/Faq.astro";
 import CtaBand from "../components/CtaBand.astro";
+import Photo from "../components/Photo.astro";
+import AppScreen from "../components/AppScreen.astro";
+import { PHOTOS } from "../data/photos";
 import { frameworks, mukokoLingo, nyuchiLingo } from "../data/site";
 
 const languageList = "Shona, Ndebele, English and Chinese";
@@ -100,36 +103,9 @@ const faq = [
     description="The other half of Mukoko Lingo, for schools and organisations. It is where the courses on the Bundu frameworks will live, and where your teachers will set language practice and see who is keeping up."
     primaryCTA={{ text: "Talk to us", href: nyuchiLingo.enquiry }}
     secondaryCTA={{ text: "What it will hold", href: "#inside" }}
-    mediaLabel="Nyuchi Lingo at a glance"
   >
-    <div slot="media" class="card p-6 md:p-8">
-      <div class="flex items-center gap-4">
-        <div class="min-w-0">
-          <p class="font-serif text-h4 text-foreground">{nyuchiLingo.name}</p>
-          <p class="text-body-sm text-muted-foreground">For schools and organisations</p>
-        </div>
-        <span class="badge-info ml-auto shrink-0">{nyuchiLingo.status}</span>
-      </div>
-
-      <ul class="mt-6 divide-y divide-border border-t border-border">
-        <li class="flex items-center gap-3 py-3 text-body-sm text-foreground">
-          <Icon name="book" class="h-4 w-4 shrink-0 text-muted-foreground" />
-          Courses on the Bundu frameworks
-        </li>
-        <li class="flex items-center gap-3 py-3 text-body-sm text-foreground">
-          <Icon name="globe" class="h-4 w-4 shrink-0 text-muted-foreground" />
-          Language practice in {languageList}
-        </li>
-        <li class="flex items-center gap-3 py-3 text-body-sm text-foreground">
-          <Icon name="chart" class="h-4 w-4 shrink-0 text-muted-foreground" />
-          Classes, assignments and assessments
-        </li>
-      </ul>
-
-      <p class="mt-4 text-body-sm text-muted-foreground text-pretty">
-        For one learner, there is
-        <a href="/mukoko-lingo" class="link">Mukoko Lingo</a>, live now and free to start.
-      </p>
+    <div slot="media">
+      <Photo photo={PHOTOS.accraStudents} sizes="(min-width: 64rem) 42rem, 92vw" priority />
     </div>
   </Hero>
 
@@ -195,8 +171,13 @@ const faq = [
       title="You set the work. Learners practise. You see it land."
       description="Your learners practise as they would in Mukoko Lingo. The difference is the teacher's side."
     />
-    <div class="mt-10">
+    <div class="with-screen mt-10">
       <LingoFlow lane="organisation" />
+      <AppScreen screen="phrase">
+        What learners practise with, shown in
+        <a href="/mukoko-lingo">Mukoko Lingo</a>, the app for one learner, live now and free to
+        start. The teacher's side is still coming.
+      </AppScreen>
     </div>
   </Section>
 

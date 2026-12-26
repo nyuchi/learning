@@ -1,0 +1,24 @@
+---
+/**
+ * The credit line for one or more photographs from src/data/photos.ts: that
+ * they are stock photos, who took each, and where, when the photographer
+ * says. Under the photo itself (Photo.astro), or once under a row of cards.
+ */
+import type { Photo } from "../data/photos";
+
+interface Props {
+  photos: Photo[];
+}
+const { photos } = Astro.props;
+---
+
+<p class="photo-credit">
+  {photos.length > 1 ? "Stock photos on Unsplash by" : "Stock photo on Unsplash by"}
+  {
+    photos.map((photo, i) => (
+      <span>
+        <a href={photo.profileUrl} rel="noopener noreferrer">{photo.photographer}</a> (<a href={photo.photoUrl} rel="noopener noreferrer">{photo.place ?? "see photo"}</a>){i < photos.length - 1 ? "," : "."}
+      </span>
+    ))
+  }
+</p>

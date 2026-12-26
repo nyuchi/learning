@@ -18,22 +18,21 @@
  * that the repository does not say: no app store link. Swahili is listed as beta, by the owner's decision. Add the rest
  * when they exist.
  *
- * The icon is the app's own (assets/images/icon.png in that repository, MIT
- * licensed). Its PNG wordmarks still read "Nyuchi Lingo", the old name, so
- * they are not used.
+ * The screens are the live app's own, opened as a guest (AppScreen.astro).
  */
-import { Image } from "astro:assets";
 import Hero from "@bundu/ui/Hero.astro";
 import Section from "@bundu/ui/Section.astro";
 import SectionHeader from "@bundu/ui/SectionHeader.astro";
-import Icon from "../components/Icon.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import FactStrip from "../components/FactStrip.astro";
 import LingoFlow from "../components/LingoFlow.astro";
 import Faq from "../components/Faq.astro";
 import CtaBand from "../components/CtaBand.astro";
+import AppScreen from "../components/AppScreen.astro";
+import Photo from "../components/Photo.astro";
+import PhotoCredits from "../components/PhotoCredits.astro";
+import { PHOTOS } from "../data/photos";
 import { mukokoLingo, nyuchiLingo } from "../data/site";
-import lingoIcon from "../assets/lingo/icon.png";
 
 /* The repository is public, so linking to it is safe (unlike the extension's,
    which is private and must never be linked). */
@@ -82,18 +81,21 @@ const features = [
 const audiences = [
   {
     badge: "badge badge-info",
+    photo: PHOTOS.victoriaFalls,
     label: "Travelling",
     title: "Get by from the first day",
     body: "Greetings, getting around, shopping and emergencies: the phrases you need before you arrive.",
   },
   {
     badge: "badge badge-success",
+    photo: PHOTOS.kopjes,
     label: "Living somewhere new",
     title: "Learn the language around you",
     body: "For people living and working somewhere new, with phrases for real situations at home and at work.",
   },
   {
     badge: "badge badge-accent",
+    photo: PHOTOS.farmersGreens,
     label: "Building on what you have",
     title: "Go further in a language you know",
     body: "For locals who already speak some of a language and want to build on it, at the level the app measures.",
@@ -207,65 +209,12 @@ const faq = [
     description="Learn Shona, Ndebele, English or Chinese, five phrases a day, with an AI tutor that meets you at your level. Mukoko Lingo is for individual learners; schools use Nyuchi Lingo."
     primaryCTA={{ text: "Start learning", href: mukokoLingo.url, external: true }}
     secondaryCTA={{ text: "For schools", href: "/nyuchi-lingo" }}
-    mediaLabel="Mukoko Lingo at a glance"
   >
-    <div slot="media" class="card p-6 md:p-8">
-      <div class="flex items-center gap-4">
-        <Image
-          src={lingoIcon}
-          alt=""
-          width={64}
-          height={64}
-          densities={[1, 2]}
-          loading="eager"
-          class="h-14 w-14 shrink-0 rounded-xl md:h-16 md:w-16"
-        />
-        <div class="min-w-0">
-          <p class="font-serif text-h4 text-foreground">{mukokoLingo.name}</p>
-          <a href={mukokoLingo.url} rel="noopener noreferrer" class="text-body-sm text-muted-foreground underline-offset-4 hover:underline">
-            {mukokoLingo.url.replace("https://", "")}
-          </a>
-        </div>
-        <span class="badge-success ml-auto shrink-0">Live</span>
-      </div>
-
-      <p class="eyebrow mt-6">Languages</p>
-      <ul class="flex flex-wrap gap-2">
-        {
-          mukokoLingo.languages.map((language) => (
-            <li class="badge border border-border bg-card text-foreground">{language}</li>
-          ))
-        }
-        {
-          mukokoLingo.betaLanguages.map((language) => (
-            <li class="badge-info">{language} · beta</li>
-          ))
-        }
-      </ul>
-
-      <ul class="mt-6 divide-y divide-border border-t border-border">
-        <li class="flex items-center gap-3 py-3 text-body-sm text-foreground">
-          <Icon name="book" class="h-4 w-4 shrink-0 text-muted-foreground" />
-          Five phrases a day, with spaced repetition
-        </li>
-        <li class="flex items-center gap-3 py-3 text-body-sm text-foreground">
-          <Icon name="message" class="h-4 w-4 shrink-0 text-muted-foreground" />
-          Shamwari, the AI tutor
-        </li>
-        <li class="flex items-center gap-3 py-3 text-body-sm text-foreground">
-          <Icon name="chart" class="h-4 w-4 shrink-0 text-muted-foreground" />
-          Streaks, XP and progress you can see
-        </li>
-      </ul>
-
-      <p class="mt-4 text-body-sm text-muted-foreground text-pretty">
+    <div slot="media">
+      <AppScreen screen="phrase" priority>
         A partner app developed by Nyuchi Learning. Part of
-        <a href="https://mukoko.com" rel="noopener noreferrer" class="link">Mukoko</a> by
-        Nyuchi.
-      </p>
-      <!-- TODO(owner): a real screenshot of the app (lesson and console), made
-           with test data the way the extension's are, would be the strongest
-           visual here. None is in the repo yet. -->
+        <a href="https://mukoko.com" rel="noopener noreferrer">Mukoko</a> by Nyuchi.
+      </AppScreen>
     </div>
   </Hero>
 
@@ -286,8 +235,11 @@ const faq = [
       title="Open it, practise, ask."
       description="Three steps, a few minutes a day."
     />
-    <div class="mt-10">
+    <div class="with-screen mt-10">
       <LingoFlow lane="learner" />
+      <AppScreen screen="shamwari">
+        Shamwari, the AI tutor, waiting for a first question.
+      </AppScreen>
     </div>
   </Section>
 
@@ -326,14 +278,20 @@ const faq = [
     <div class="mt-10 grid gap-6 md:grid-cols-3 md:gap-6 lg:gap-8">
       {
         audiences.map((audience) => (
-          <article class="card p-6 md:p-8">
-            <p class:list={[audience.badge, "mb-4"]}>{audience.label}</p>
-            <h3 class="font-serif text-h4 text-foreground text-balance">{audience.title}</h3>
-            <p class="mt-3 text-body-sm text-muted-foreground text-pretty">{audience.body}</p>
+          <article class="card overflow-hidden">
+            <div class="card-media">
+              <Photo photo={audience.photo} aspect="card" bare sizes="(min-width: 48rem) 26rem, 92vw" />
+            </div>
+            <div class="p-6 md:p-8">
+              <p class:list={[audience.badge, "mb-4"]}>{audience.label}</p>
+              <h3 class="font-serif text-h4 text-foreground text-balance">{audience.title}</h3>
+              <p class="mt-3 text-body-sm text-muted-foreground text-pretty">{audience.body}</p>
+            </div>
           </article>
         ))
       }
     </div>
+    <PhotoCredits photos={audiences.map((audience) => audience.photo)} />
   </Section>
 
   <!-- For schools: the other half of Lingo. The id stays, so old links to

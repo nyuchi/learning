@@ -6,7 +6,8 @@
  * The right-hand side carries the page's one primary call to action (by
  * default, working with Nyuchi Learning, which is what the site is for:
  * issue 158), with "Talk to us" beside it as the quieter link from
- * `xl` up when the action goes elsewhere. A product's own pages pass their
+ * `xl` up when the action goes elsewhere and does not already say "Talk to
+ * us" itself. A product's own pages pass their
  * own action (the extension's pages, "Add to Chrome").
  */
 import Wordmark from "./Wordmark.astro";
@@ -92,7 +93,7 @@ const isCurrent = (href: string) =>
           </button>
 
           {
-            action.href !== headerCta.href && (
+            action.href !== headerCta.href && action.label !== headerCta.label && (
               <a
                 href={headerCta.href}
                 rel="noopener noreferrer"

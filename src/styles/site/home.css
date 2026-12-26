@@ -377,20 +377,41 @@
   margin-block-start: var(--space-xl-plus);
 }
 
-/* Built from inside schools: the story beside the four questions. */
+/* Built from inside schools: the story beside a photograph. */
 .home-founder {
   display: grid;
   gap: var(--space-xl);
-  align-items: start;
+  align-items: center;
 
   @media (min-width: 64rem) {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
     gap: var(--space-2xl);
   }
 }
 
-.home-questions .home-step {
-  align-items: center;
+.home-questions {
+  margin-block-start: var(--space-xl);
+
+  @media (min-width: 64rem) {
+    margin-block-start: var(--space-2xl);
+  }
+
+  & .home-step {
+    align-items: center;
+  }
+}
+
+/* The four questions, two by two under the story and its picture. */
+.home-questions-list {
+  @media (min-width: 48rem) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-2xl);
+
+    & > .home-step:nth-child(2) {
+      border-block-start: 0;
+    }
+  }
 }
 
 /* Two equal columns from 48rem: the two ways to run it. */

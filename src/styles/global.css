@@ -31,6 +31,7 @@
 @import "./site/tokens.css";
 @import "./site/document.css";
 @import "./site/home.css";
+@import "./site/media.css";
 
 @config "../../tailwind.config.mjs";
 

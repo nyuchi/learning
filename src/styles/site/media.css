@@ -1,0 +1,99 @@
+/*
+ * Pictures: the credited photographs (src/components/Photo.astro), the app
+ * screens (AppScreen.astro), and a picture across the top of a card. Plain
+ * CSS reading tokens only (issue 153). Every image keeps its own ratio from
+ * its width and height, so nothing shifts as it loads.
+ */
+.photo,
+.app-screen {
+  margin: 0;
+}
+
+.photo-image {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--r-xl);
+}
+
+/* Inside a card, which has the border and the corners already. */
+.photo-image-bare {
+  border: 0;
+  border-radius: 0;
+}
+
+.photo-credit,
+.app-screen-caption {
+  margin: var(--space-md) 0 0;
+  color: var(--muted-foreground);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  text-wrap: pretty;
+
+  & a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: var(--space-xs);
+  }
+
+  & a:hover {
+    color: var(--foreground);
+  }
+}
+
+/* A phone screen: no wider than it reads well, centred in its column. */
+.app-screen {
+  max-inline-size: 26rem;
+  margin-inline: auto;
+}
+
+.app-screen-image {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--r-xl);
+}
+
+/* The steps beside a screen of the app: one column, then two from 64rem. */
+.with-screen {
+  display: grid;
+  gap: var(--space-2xl);
+  align-items: center;
+
+  @media (min-width: 64rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* The picture across the top of a card, edge to edge. */
+.card-media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-block-end: var(--border-width) solid var(--border);
+  background-color: var(--muted);
+
+  & img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+}
+
+.card-media .photo {
+  block-size: 100%;
+}
+
+/* The home page's cards pad themselves: the picture reaches past it. */
+.home-card > .card-media {
+  margin: calc(-1 * var(--space-lg));
+  margin-block-end: var(--space-lg);
+
+  @media (min-width: 48rem) {
+    margin: calc(-1 * var(--space-xl));
+    margin-block-end: var(--space-xl);
+  }
+}

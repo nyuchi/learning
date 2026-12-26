@@ -1,0 +1,48 @@
+---
+/**
+ * AppScreen: a real screen of Lingo, framed, with what it shows underneath.
+ *
+ * Taken on 26 December 2026 from the live app at lingo.mukoko.com, opened as
+ * a guest: no account, no learner's name and no progress is in either one.
+ */
+import { Picture } from "astro:assets";
+import phrase from "../assets/lingo/phrase.png";
+import shamwari from "../assets/lingo/shamwari.png";
+
+const SCREENS = {
+  /* One phrase with its own translation. Not the lesson: its cards sit side by
+     side, each a different phrase, so one turned over beside one that is not
+     reads as a wrong translation. */
+  phrase: {
+    src: phrase,
+    alt: "One phrase in Mukoko Lingo: “Hello, how are you?” with its Shona, “Mhoro, makadii?”, a button to hear it, how to say it, and a choice of Shona, Ndebele, Swahili and Chinese.",
+  },
+  shamwari: {
+    src: shamwari,
+    alt: "Mukoko Lingo's tutor screen: Shamwari, a cartoon bee holding a honey pot, says “Mhoro!” and asks what the learner would like to practise, with two suggested questions above.",
+  },
+};
+
+interface Props {
+  screen: keyof typeof SCREENS;
+  /** Above the fold: load at once, at high priority. */
+  priority?: boolean;
+}
+const { screen, priority = false } = Astro.props;
+const { src, alt } = SCREENS[screen];
+---
+
+<figure class="app-screen">
+  <Picture
+    src={src}
+    alt={alt}
+    formats={["avif", "webp"]}
+    widths={[400, 640, 947]}
+    sizes="(min-width: 32rem) 26rem, 90vw"
+    loading={priority ? "eager" : "lazy"}
+    fetchpriority={priority ? "high" : undefined}
+    decoding="async"
+    class="app-screen-image"
+  />
+  <figcaption class="app-screen-caption"><slot /></figcaption>
+</figure>

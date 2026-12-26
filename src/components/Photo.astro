@@ -1,0 +1,52 @@
+---
+/**
+ * Photo: one credited photograph from src/data/photos.ts, as bundu.org shows
+ * its own (bundu-labs/marketing, apps/bundu/src/components/Photo.astro).
+ *
+ * Built for weak connections: cropped to its frame at build time, served from
+ * this site as AVIF and WebP at a few widths, lazy unless `priority`, with its
+ * size reserved so nothing shifts. No client JavaScript. The styles are plain
+ * CSS (src/styles/site/media.css, issue 153).
+ *
+ * `bare` leaves the credit out; show it nearby with PhotoCredits.astro.
+ */
+import { Picture } from "astro:assets";
+import PhotoCredits from "./PhotoCredits.astro";
+import type { Photo } from "../data/photos";
+
+interface Props {
+  photo: Photo;
+  /** Frame shape; the photo is cropped to it at build time. */
+  aspect?: "landscape" | "card";
+  bare?: boolean;
+  /** The browser's `sizes` hint. */
+  sizes: string;
+  /** Above the fold: load at once, at high priority. */
+  priority?: boolean;
+}
+
+const { photo, aspect = "landscape", bare = false, sizes, priority = false } = Astro.props;
+
+const width = 1600;
+const height = aspect === "card" ? 1000 : 1067;
+---
+
+<figure class="photo">
+  <Picture
+    src={photo.src}
+    alt={photo.alt}
+    width={width}
+    height={height}
+    fit="cover"
+    position={photo.focus}
+    formats={["avif", "webp"]}
+    widths={[400, 720, 1080, 1600]}
+    sizes={sizes}
+    quality={58}
+    loading={priority ? "eager" : "lazy"}
+    fetchpriority={priority ? "high" : undefined}
+    decoding="async"
+    class:list={["photo-image", bare && "photo-image-bare"]}
+  />
+  {!bare && <figcaption><PhotoCredits photos={[photo]} /></figcaption>}
+</figure>
