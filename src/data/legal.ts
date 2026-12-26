@@ -79,8 +79,8 @@ export const updatedLabel = new Date(
  * (0.9.0, …) is released from the extension's `main` branch and published to
  * the store. Teachers get minors.
  *
- * `current` is what teachers have from the Chrome Web Store and Firefox
- * Add-ons: 0.26.0 (the Nyuchi Pass newsletter label). 0.25.0
+ * Store releases differ: current is Chrome, firefox is Firefox Add-ons.
+ * The historical security baseline remains 0.26.0. 0.25.0
  * (2 December 2026: tab icons, one icon-button standard, the gradebook's
  * toggles and export) followed 0.23.0 the same day (the week's timetable,
  * finer switches, the settings page); 0.22.0 (2 December 2026), free and
@@ -110,7 +110,8 @@ export const updatedLabel = new Date(
  * wording again.
  */
 export const extensionVersions = {
-  current: "0.26.0",
+  current: "0.38.0",
+  firefox: "0.39.1",
   previous: "0.8.2",
   /** The release that moved the licence host and renamed the flags key. */
   changedIn: "0.9.0",
@@ -166,19 +167,19 @@ export const flags = {
  */
 export const extensionDataFacts = [
   {
-    claim: "It runs only on Toddle.",
+    claim: "Toddle by default.",
     detail:
-      "The extension is declared against https://web.toddleapp.com only. It has no access to any other website, and takes no action anywhere else.",
+      "Its Toddle features run on https://web.toddleapp.com. Firefox 0.39.1 declares scripting and identity permissions and optional classroom.google.com access for a Google Classroom read-only integration; sign-in is not configured in that release. Chrome 0.38.0 does not include this integration.",
   },
   {
-    claim: "It reads; it does not write.",
+    claim: "Read-only by default.",
     detail:
-      "It reads what Toddle already lets you see, through Toddle's own interface, reusing the session you are already signed in with. Every request it may send is listed word for word in the extension, and anything else is refused. Write operations are blocked outright rather than merely avoided, so it cannot change your gradebook even by accident. On the home page and the Attendance dashboard it adds a few fields to Toddle's own request instead of sending a second one, and takes them out again before Toddle's page sees the answer. Its message buttons open Toddle's own chat window and send nothing themselves: a message is sent, if at all, by you, through Toddle, under your school's messaging rules.",
+      "It reads what Toddle already lets you see, through Toddle's own interface, reusing the session you are already signed in with. Toddle read queries and permitted grade writes are separately allowlisted. Chrome 0.38.0 is read-only. Firefox 0.39.1 includes Edit grades, off by default. Teachers can enable it if school policy permits, then review and confirm a save to Toddle, or choose Undo after saving. School policy can keep gradebookEdit off. On the home page and the Attendance dashboard it adds a few fields to Toddle's own request instead of sending a second one, and takes them out again before Toddle's page sees the answer. Its message buttons open Toddle's own chat window and send nothing themselves: a message is sent, if at all, by you, through Toddle, under your school's messaging rules.",
   },
   {
     claim: "What it reads, feature by feature.",
     detail:
-      "Toddle answers with what the signed-in teacher's own account may see, and no more. The gradebook tools, when a teacher expands an assessment: its assessment tools as Toddle defines them (rubric criteria, descriptors and levels, grade scales and their colours, checklist items, scores, standards and learning goals), and each assigned student's name, email, student ID, submission status and results, including written responses and comments. No descriptor or level is written in the extension. The home page: each class's staff, to show its primary teacher and the My classes filter. A student's profile page: the teachers of each of the student's classes. The Attendance dashboard: each student's year group and the names of the periods, from Toddle's own request, and the primary teacher of the class each student is in now, for the “Now: class · teacher” line. The student sidebar, when a teacher opens a student or a class: the student's name, photo, year group and age (the date of birth is used to work out the age and is never shown), email, student ID and enrolment date; their family accounts and contacts, with names, relationships, phone numbers and emails; their homeroom advisor; the school's additional profile fields, of which only Student Group and Room number are ever shown; today's timetable and attendance marks; their active flags (see the next point); and the teachers of each class, of today's blocks and of the homeroom, with their display titles, roles and emails, and their photos where Toddle gives them, which the sidebar's staff view shows when a teacher's name is clicked (it asks Toddle for nothing more).",
+      "Toddle answers with what the signed-in teacher's own account may see, and no more. The gradebook tools, when a teacher expands an assessment: its assessment tools as Toddle defines them (rubric criteria, descriptors and levels, grade scales and their colours, checklist items, scores, standards and learning goals), and each assigned student's name, email, student ID, submission status and results, including written responses and comments. Assessment definitions are not edited. In Firefox 0.39.1, a teacher may save supported grades when Edit grades is enabled. The grades and identifiers needed for that save go to Toddle using the existing session. The home page: each class's staff, to show its primary teacher and the My classes filter. A student's profile page: the teachers of each of the student's classes. The Attendance dashboard: each student's year group and the names of the periods, from Toddle's own request, and the primary teacher of the class each student is in now, for the “Now: class · teacher” line. The student sidebar, when a teacher opens a student or a class: the student's name, photo, year group and age (the date of birth is used to work out the age and is never shown), email, student ID and enrolment date; their family accounts and contacts, with names, relationships, phone numbers and emails; their homeroom advisor; the school's additional profile fields, of which only Student Group and Room number are ever shown; today's timetable and attendance marks; their active flags (see the next point); and the teachers of each class, of today's blocks and of the homeroom, with their display titles, roles and emails, and their photos where Toddle gives them, which the sidebar's staff view shows when a teacher's name is clicked (it asks Toddle for nothing more).",
   },
   {
     claim:
@@ -193,12 +194,12 @@ export const extensionDataFacts = [
   {
     claim: "Exactly what leaves your device.",
     detail:
-      "Nothing it reads from Toddle goes anywhere but back to Toddle. There is no account, no licence, no analytics, no telemetry, no tracking, no advertising and no remote code. The extension makes these requests and no others: read-only requests to Toddle's own interface, with your Toddle session; student photos, loaded from the address Toddle gives for each one, wherever Toddle serves them, as Toddle's own page does; and the feedback form, only when you press Send (and a Toddle compatibility report, the same way, only when you press Send report or have switched on sending them automatically), described below. It never contacts our licence server. Anything else happens only when you do it: saving an Excel or CSV file, opening an email or phone link, or sending a message in Toddle's own chat. Like any web request, each one lets the server that receives it see your IP address and browser type.",
+      "Nothing it reads from Toddle goes anywhere but back to Toddle. There is no account, no licence, no analytics, no telemetry, no tracking, no advertising and no remote code. The extension makes these requests and no others: read requests to Toddle's own interface and, in Firefox 0.39.1 with Edit grades enabled, a confirmed grade save or deliberate Undo, with your Toddle session; student photos, loaded from the address Toddle gives for each one, wherever Toddle serves them, as Toddle's own page does; and the feedback form, only when you press Send (and a Toddle compatibility report, the same way, only when you press Send report or have switched on sending them automatically), described below. It never contacts our licence server. Anything else happens only when you do it: saving an Excel or CSV file, opening an email or phone link, or sending a message in Toddle's own chat. Like any web request, each one lets the server that receives it see your IP address and browser type.",
   },
   {
-    claim: "Its one outside connection, only when you choose it: feedback.",
+    claim: "Optional feedback outside Toddle.",
     detail:
-      "The toolbar menu has a Send feedback form. Press Send and it sends what you typed — a topic, your message, and an email address only if you enter one — plus the extension's version number, to our feedback form, processed by Formspree. Nothing from Toddle is ever included: no student data and no page address. If you never press Send, nothing is ever sent. The detail is below.",
+      "The toolbar menu has a Send feedback form. Press Send and it sends what you typed — a topic, your message, and an email address only if you enter one — plus the extension's version number, to our feedback form, processed by Formspree. Nothing from Toddle is ever included: no student data and no page address. Compatibility reports are separately optional, as described below. The detail is below.",
   },
   {
     claim:
@@ -243,8 +244,8 @@ export const extensionDataFacts = [
  * changes with it.
  */
 export const security = {
-  /** The published version these statements describe. */
-  version: extensionVersions.current,
+  /** Historical security review baseline, not the current store version. */
+  version: "0.26.0",
   supportedFrom: extensionVersions.supportedFrom,
   /** The adversarial reviews, oldest first. */
   reviews: [

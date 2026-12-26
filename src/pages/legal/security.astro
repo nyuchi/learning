@@ -33,21 +33,21 @@ const [firstReview, secondReview] = security.reviews;
 
 /* The summary box. A busy IT lead should be able to stop reading after this. */
 const glance = [
-  { label: "Runs on", value: "web.toddleapp.com only. No access to any other site." },
+  { label: "Runs on", value: "Toddle features run on web.toddleapp.com. Firefox 0.39.1 declares optional Classroom access." },
   {
     label: "Permissions",
-    value: "storage, and Toddle's own site. Nothing else.",
+    value: "Chrome 0.38.0: storage and Toddle host. Firefox 0.39.1: also scripting, identity and optional Classroom host.",
   },
   {
     label: "Reads",
     value:
       "Toddle, through an exact list of read-only queries, for the teacher at the screen, with what that teacher's account can already see.",
   },
-  { label: "Writes", value: "Nothing. Write operations are refused outright." },
+  { label: "Writes", value: "Chrome 0.38.0 is read-only. Firefox 0.39.1 includes Edit grades, off by default. Teachers can enable it if school policy permits, then review and confirm a save to Toddle, or choose Undo after saving. School policy can keep gradebookEdit off." },
   {
     label: "Sends",
     value:
-      "Nothing it reads, to anyone but Toddle. Besides Toddle itself (its own interface, and student photos from wherever Toddle serves them), one outside connection, carrying no Toddle data: feedback, when a person presses Send (Toddle compatibility reports, masked and with no student data, go the same way, only when sent or switched on). No licence server: there are no licences.",
+      "Toddle data returns only to Toddle; student photos load where Toddle serves them. Optional feedback carries what the teacher types, not Toddle data; masked compatibility reports are sent only when sent or switched on. No licence server: there are no licences.",
   },
   {
     label: "Stores",
@@ -194,10 +194,8 @@ const severityClass: Record<string, string> = {
     <p class="eyebrow">Legal</p>
     <h1 class="font-serif text-h1 text-foreground text-balance">Security</h1>
     <p class="mt-4 text-body-sm text-muted-foreground">
-      Last updated {updatedLabel}. Describes the
-      <strong class="text-foreground">{toddleExtension.name}</strong>: version {security.version},
-      the one on the Chrome Web Store. Between store releases, fixes are tested as patch
-      releases, which do not go to the store. For schools, and for the privacy, legal and
+      Grade editing and browser permissions disclosure updated 26 December 2026. Earlier policy date: {updatedLabel}. Describes the
+      <strong class="text-foreground">{toddleExtension.name}</strong>: Chrome {extensionVersions.current}, Firefox {extensionVersions.firefox}. Historical review baseline: {security.version}. Future test patches are distributed outside the stores; Firefox 0.39.1 was already published. For schools, and for the privacy, legal and
       IT colleagues who review software on their behalf.
     </p>
 
@@ -246,21 +244,17 @@ const severityClass: Record<string, string> = {
     </h2>
     <p class="mt-4 text-body text-muted-foreground text-pretty">
       The extension is a closed loop: it reads Toddle, for the teacher at the screen, and
-      puts what it reads back on that same screen. Each of the following is a statement
-      about how the software is built, and each is held in place by a test.
+      puts what it reads back on that same screen. The following describes the version-specific behaviour and preserves the earlier review history. The newer grade-editing path is not covered by the October adversarial reviews.
     </p>
 
-    <h3 class="font-serif text-h5 text-foreground mt-8">It runs only on Toddle</h3>
+    <h3 class="font-serif text-h5 text-foreground mt-8">Toddle by default</h3>
     <p class="mt-2 text-body text-muted-foreground text-pretty">
-      The extension is declared against <code>https://web.toddleapp.com</code> and
-      nothing else. It has no access to any other website, and takes no action anywhere
-      else.
+      Toddle features run on <code>https://web.toddleapp.com</code>. Firefox 0.39.1 declares scripting and identity permissions and optional classroom.google.com access for a Google Classroom read-only integration; sign-in is not configured in that release. Chrome 0.38.0 does not include this integration.
     </p>
 
-    <h3 class="font-serif text-h5 text-foreground mt-8">Two permissions</h3>
+    <h3 class="font-serif text-h5 text-foreground mt-8">Permissions by browser version</h3>
     <p class="mt-2 text-body text-muted-foreground text-pretty">
-      It asks Chrome for <code>storage</code>, to keep its settings, and for Toddle's own
-      site. Nothing more: no access to tabs, history, downloads or other sites, no pages
+      Chrome 0.38.0 asks for <code>storage</code> and Toddle’s host. Firefox 0.39.1 also requests <code>scripting</code> and <code>identity</code> and declares optional <code>https://classroom.google.com/*</code> access. The Chrome release has no access to tabs, history, downloads or other sites, no pages
       that websites can reach or frame, and no loosening of Chrome's own content security
       policy for extensions. With licences gone, no outside page or other extension may
       send it a message: earlier versions let one page, Nyuchi's licence claim page, hand
@@ -272,14 +266,12 @@ const severityClass: Record<string, string> = {
       itself. It no longer checks licences or contacts our licence server.
     </p>
 
-    <h3 class="font-serif text-h5 text-foreground mt-8">Read-only, by an exact list</h3>
+    <h3 class="font-serif text-h5 text-foreground mt-8">Read-only by default, with guarded grade editing</h3>
     <p class="mt-2 text-body text-muted-foreground text-pretty">
       Every query the extension may send to Toddle is written out, word for word, in one
       file. The channel that sends them refuses anything that is not on that list
       exactly, with variables of the expected shape, and sends only to Toddle's own API,
-      checked again immediately before each request. None of the queries writes, and any
-      write is refused, so the extension cannot change a gradebook, a record or a setting
-      even by accident. On the home page and the Attendance dashboard it adds a few fields
+      checked again immediately before each request. Chrome 0.38.0 is read-only. Firefox 0.39.1 includes Edit grades, off by default. Teachers can enable it if school policy permits, then review and confirm a save to Toddle, or choose Undo after saving. School policy can keep gradebookEdit off. The gradebook write path is separately allowlisted, uses its private channel, and checks whether writing is enabled. On the home page and the Attendance dashboard it adds a few fields
       to Toddle's own request instead of sending a second one, and takes them out again
       before Toddle's page sees the answer.
     </p>
@@ -294,14 +286,13 @@ const severityClass: Record<string, string> = {
     </p>
 
     <h3 class="font-serif text-h5 text-foreground mt-8">
-      Nothing it reads leaves, and one outside connection
+      Toddle data and optional feedback
     </h3>
     <p class="mt-2 text-body text-muted-foreground text-pretty">
       There is no account, no analytics, no telemetry, no tracking, no advertising and no
       remote code. What the extension reads from Toddle goes back to Toddle's own screen
       and nowhere else. Besides Toddle itself (its own interface, with the teacher's
-      session, and student photos from the address Toddle gives for each one), it makes
-      one kind of connection, and it carries nothing it reads from Toddle:
+      session, and student photos from the address Toddle gives for each one), optional feedback and compatibility reports carry nothing it reads from Toddle:
     </p>
     <ul
       class="mt-4 space-y-2 text-body text-muted-foreground list-disc list-outside pl-5 marker:text-foreground/40"
@@ -517,7 +508,7 @@ const severityClass: Record<string, string> = {
       medium-severity issues and two low (findings {secondReview.findings}). All were fixed
       in version {secondReview.version}, and the fixes are in every release after it,
       including {security.version}. None was in version 0.8.2. Each later
-      step of the rebuild (the student sidebar, the home page, the gradebook's toolbar and
+      step of the rebuild through that historical baseline (the student sidebar, the home page, the gradebook's toolbar and
       the Attendance dashboard's details) was reviewed the same way as
       it was made, and what those reviews found about the page's limits is set out below.
     </p>
@@ -576,7 +567,7 @@ const severityClass: Record<string, string> = {
       can remove it. What the extension does is make sure it adds nothing such a script
       could use that it did not already have, and widens no access: it adds no new script
       sources, does not change Toddle's own security settings, answers only its own fixed
-      list of read-only queries, and sends nothing it reads anywhere but Toddle. A school
+      list of reads and permitted grade writes, and sends no Toddle data to Nyuchi. A school
       that wants that risk reduced further should raise it with Toddle.
     </p>
     <p class="mt-4 text-body text-muted-foreground text-pretty">
@@ -621,10 +612,7 @@ const severityClass: Record<string, string> = {
       </li>
     </ul>
     <p class="mt-4 text-body text-muted-foreground text-pretty">
-      None of this lets anything leave the browser, write to Toddle, or reach the
-      extension's own pages or storage. The fix is the rebuild under way, which is
-      moving every decision and every piece of the interface out of Toddle's page into the
-      extension's own, leaving there only what has to read the page.
+      These were findings about the earlier read-only design. They are not a claim that the newer optional grade-write path has undergone the same adversarial audit. The rebuild moved interface and decision logic into the extension’s isolated world; the page-world adapter still handles permitted Toddle requests.
     </p>
 
     <!-- Reporting -->
