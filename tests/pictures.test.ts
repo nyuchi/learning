@@ -86,9 +86,9 @@ describe("addresses from the old site", () => {
       expect(from).toContain(path);
   });
 
-  it("redirects permanently, and never hides a page that exists", () => {
+  it("only redirects, and never hides a page that exists", () => {
     for (const [source, , status] of rules) {
-      expect(status, source).toBe("301");
+      expect(["301", "302"], source).toContain(status);
       const page = join(root, "dist", "client", source!, "index.html");
       expect(existsSync(page), source).toBe(false);
     }

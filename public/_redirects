@@ -1,9 +1,11 @@
 # Addresses from the site before May 2026, which Google and old links still
 # ask for (Search Console, 24 December 2026: "Not found (404)"). Each goes to
 # where its subject lives now. Cloudflare applies the first match.
-/blog /news 301
-/blog/* /news 301
-/rss.xml /news 301
+# The old blog goes home, and only for now (302): /news has no post yet. Once it
+# has one, send these three to /news with a 301.
+/blog / 302
+/blog/* / 302
+/rss.xml / 302
 /about /#from-inside 301
 /team /#from-inside 301
 /pricing /#handover 301
