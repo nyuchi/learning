@@ -6,13 +6,16 @@
  * a guest: no account, no learner's name and no progress is in either one.
  */
 import { Picture } from "astro:assets";
-import lesson from "../assets/lingo/lesson.png";
+import phrase from "../assets/lingo/phrase.png";
 import shamwari from "../assets/lingo/shamwari.png";
 
 const SCREENS = {
-  lesson: {
-    src: lesson,
-    alt: "Mukoko Lingo's Today's Lesson screen: a phrase card turned over to its Shona side, “Izvi zviri pasale here?”, with how to say it, beside an English card, “What do you recommend?”. Below, a choice of Shona, Ndebele, Swahili and Chinese.",
+  /* One phrase with its own translation. Not the lesson: its cards sit side by
+     side, each a different phrase, so one turned over beside one that is not
+     reads as a wrong translation. */
+  phrase: {
+    src: phrase,
+    alt: "One phrase in Mukoko Lingo: “Hello, how are you?” with its Shona, “Mhoro, makadii?”, a button to hear it, how to say it, and a choice of Shona, Ndebele, Swahili and Chinese.",
   },
   shamwari: {
     src: shamwari,
