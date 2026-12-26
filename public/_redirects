@@ -1,0 +1,22 @@
+# Addresses from the site before May 2026, which Google and old links still
+# ask for (Search Console, 24 December 2026: "Not found (404)"). Each goes to
+# where its subject lives now. Cloudflare applies the first match.
+/blog /news 301
+/blog/* /news 301
+/rss.xml /news 301
+/about /#from-inside 301
+/team /#from-inside 301
+/pricing /#handover 301
+/consultation https://www.nyuchi.com/contact 301
+/community https://bundu.org/education 301
+/global-reach https://bundu.org/education 301
+/framework https://bundu.org/education/k12-digital-campus 301
+/digital-literacy-framework https://bundu.org/education/digital-literacy 301
+/support-framework https://bundu.org/education/support-process 301
+/resources https://bundu.org/education/resources 301
+/resources/* https://bundu.org/education/resources 301
+/frameworks /#frameworks 301
+/frameworks/k12-digital-campus-framework.pdf https://bundu.org/education/frameworks/k12-digital-campus-framework.pdf 301
+/frameworks/digital-literacy-framework.pdf https://bundu.org/education/frameworks/digital-literacy-framework.pdf 301
+/frameworks/k12-support-process-framework.pdf https://bundu.org/education/frameworks/k12-support-process-framework.pdf 301
+/frameworks/* https://bundu.org/education/resources 301
