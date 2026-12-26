@@ -182,7 +182,7 @@ const subprocessors = [
       </li>
     </ul>
     <p class="mt-4 text-body text-muted-foreground text-pretty">
-      Every query it can send is on a fixed, read-only list; it never writes to Toddle. On
+      Chrome 0.38.0 is read-only. Firefox 0.39.1 includes Edit grades, off by default. Teachers can enable it if school policy permits, then review and confirm a save to Toddle, or choose Undo after saving. School policy can keep gradebookEdit off. Reads and grade writes are separately allowlisted. On
       the home page and the Attendance dashboard it adds a few fields to Toddle's own
       request instead of sending a second one, and takes them out again before Toddle's
       page sees the answer.
@@ -239,15 +239,14 @@ const subprocessors = [
 
     <h2 class="font-serif text-h3 text-foreground mt-12">What leaves the browser</h2>
     <p class="mt-4 text-body text-muted-foreground text-pretty">
-      Nothing it reads from Toddle, except back to Toddle. These are the only requests it
-      makes:
+      Nothing it reads from Toddle is sent to Nyuchi. Firefox 0.39.1 declares scripting and identity permissions and optional classroom.google.com access for a Google Classroom read-only integration; sign-in is not configured in that release. Chrome 0.38.0 does not include this integration. Current Toddle-related connections are:
     </p>
     <ul
       class="mt-4 space-y-2 text-body text-muted-foreground list-disc list-outside pl-5 marker:text-foreground/40"
     >
       <li>
         <strong class="text-foreground">Toddle's own interface,</strong> with the teacher's
-        Toddle session: its read-only queries, carrying only ids, one date and fixed values.
+        Toddle session: read queries, and in Firefox 0.39.1, supported grade changes and associated identifiers on a confirmed save or deliberate Undo.
       </li>
       <li>
         <strong class="text-foreground">Student photos,</strong> loaded from the address
