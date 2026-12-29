@@ -163,7 +163,7 @@ const facts = [
   {
     label: "Where it runs",
     value:
-      "Only on web.toddleapp.com. It has no access to any other site. The flag switch, the student sidebar, the home page's additions, the gradebook's toolbar and controls, and the Attendance dashboard's details run in the extension's own isolated part of the browser, drawn inside closed shadow roots that no script on Toddle's page can read or click into.",
+      "Toddle features run on web.toddleapp.com. Firefox 0.39.1 declares scripting and identity permissions and optional classroom.google.com access for a Google Classroom read-only integration; sign-in is not configured in that release. Chrome 0.38.0 does not include this integration. The flag switch, the student sidebar, the home page's additions, the gradebook's toolbar and controls, and the Attendance dashboard's details run in the extension's own isolated part of the browser, drawn inside closed shadow roots that no script on Toddle's page can read or click into.",
   },
   {
     label: "What it reads",
@@ -173,7 +173,7 @@ const facts = [
   {
     label: "What it writes",
     value:
-      "Nothing. Every request it makes is a read, and writes are blocked outright. Message buttons open Toddle's own chat; the extension sends no message itself.",
+      "Chrome 0.38.0 is read-only. Firefox 0.39.1 includes Edit grades, off by default. Teachers can enable it if school policy permits, then review and confirm a save to Toddle, or choose Undo after saving. School policy can keep gradebookEdit off. Message buttons open Toddle's own chat; the extension sends no message itself.",
   },
   {
     label: "What it sends",
@@ -181,7 +181,7 @@ const facts = [
       "Nothing it reads, anywhere but back to Toddle. No account, no licence, no analytics, no tracking, no remote code. Student photos load from wherever Toddle serves them, as on Toddle's own page. The welcome page it opens on install is part of the extension and contacts nothing.",
   },
   {
-    label: "Its one outside connection",
+    label: "Optional feedback",
     value:
       "The Send feedback form, only when you press Send: what you typed and the version number, to our feedback form, processed by Formspree; a Toddle compatibility report goes the same way, masked and with no student data, only when you press Send report or have switched on sending them automatically. It never contacts our licence server: there are no licences.",
   },
@@ -342,8 +342,8 @@ const installAction = toddleExtension.webStore
   <FactStrip
     label="What it promises a school"
     facts={[
-      "Runs only on web.toddleapp.com",
-      "Reads, never writes",
+      "Toddle by default",
+      "Read-only by default",
       "Nothing from Toddle leaves your browser",
       "Free and open source (Apache-2.0)",
     ]}
@@ -485,7 +485,7 @@ const installAction = toddleExtension.webStore
           as a substitute for your school's safeguarding practice.
         </p>
         <p class="mt-3 text-body-sm text-pretty">
-          This describes version {extensionVersions.current}, on the Chrome Web Store.
+          Chrome {extensionVersions.current}; Firefox {extensionVersions.firefox}.
         </p>
       </div>
     </div>
@@ -495,8 +495,8 @@ const installAction = toddleExtension.webStore
   <Section bg="secondary" class="border-y border-border scroll-mt-24" id="how-it-works">
     <SectionHeader
       eyebrow="How it works"
-      title="Nothing from Toddle leaves your browser."
-      description="It reads the gradebook you already have open, using the session you are already signed in with, and redraws it on your screen. This is everything it touches."
+      title="Toddle data stays between your browser and Toddle."
+      description="It reads the gradebook you already have open, using your existing session. Supported grade changes go back to Toddle only through the optional Edit grades controls."
     />
     <div class="mt-10 md:mt-14">
       <DataFlow />
@@ -606,6 +606,9 @@ const installAction = toddleExtension.webStore
           <code class="text-foreground break-all"
             >{toddleExtension.extensionId};{toddleExtension.storeUpdateUrl}</code
           >.
+        </p>
+        <p class="mt-4 text-body-sm text-muted-foreground text-pretty">
+          <strong class="text-foreground">Grade editing policy.</strong> To keep supported versions read-only, set the managed <code>gradebookEdit</code> setting to false before rollout. Chrome 0.38.0 does not include Edit grades; Firefox 0.39.1 does, off by default. Verify the policy on a managed test profile before deployment.
         </p>
         <p class="mt-4 text-body-sm text-muted-foreground text-pretty">
           <strong class="text-foreground">No licence to set.</strong> Every feature is free

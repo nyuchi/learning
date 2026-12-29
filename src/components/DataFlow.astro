@@ -36,13 +36,13 @@ const steps: { icon: IconName; label: string; title: string; body: string }[] = 
     icon: "globe",
     label: "1",
     title: "Toddle, in your tab",
-    body: "You sign in to Toddle as usual. The extension runs on web.toddleapp.com and nowhere else.",
+    body: "You sign in to Toddle as usual. Toddle features run on web.toddleapp.com.",
   },
   {
     icon: "layers",
     label: "2",
     title: "The extension, on your machine",
-    body: "It reads what Toddle already lets you see, through read-only queries and the session you are signed in with. It never asks for your password, and writes are blocked outright.",
+    body: "It reads what Toddle already lets you see, through read-only queries and the session you are signed in with. It never asks for your password, and optional grade editing is off by default.",
   },
   {
     icon: "grid",
@@ -57,7 +57,7 @@ const crossings: { icon: IconName; tag: string; title: string; body: string }[] 
     icon: "server",
     tag: "Back to Toddle",
     title: "Toddle's own servers",
-    body: "The queries go to Toddle with your own sign-in, as Toddle's page does. What comes back goes nowhere else.",
+    body: "Reads and supported grade saves go to Toddle with your existing sign-in. A teacher must enable Edit grades and confirm a save, or choose Undo, in versions that include it.",
   },
   {
     icon: "message",
@@ -147,8 +147,7 @@ const crossings: { icon: IconName; tag: string; title: string; body: string }[] 
     <Icon name="shield-check" class="mt-0.5 h-4 w-4 shrink-0 text-malachite" />
     <span>
       No account, no analytics, no tracking and no remote code. Nothing it reads from
-      Toddle is sent anywhere but back to Toddle. Version {extensionVersions.current},
-      as on the Chrome Web Store.
+      Toddle is sent anywhere but back to Toddle. Chrome {extensionVersions.current}; Firefox {extensionVersions.firefox}. Classroom is optional and sign-in is not configured in Firefox {extensionVersions.firefox}.
     </span>
   </figcaption>
 </figure>

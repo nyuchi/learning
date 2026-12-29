@@ -21,13 +21,13 @@ const { class: className } = Astro.props;
 const points: { icon: IconName; title: string; body: string }[] = [
   {
     icon: "globe",
-    title: "Runs only on Toddle",
-    body: "It has no access to any other website.",
+    title: "Toddle by default",
+    body: "Toddle features run on Toddle; newer builds can declare optional Classroom access.",
   },
   {
     icon: "shield-check",
-    title: "Reads, never writes",
-    body: "Every request is a read. Writes are blocked outright.",
+    title: "Read-only by default",
+    body: "Optional grade editing requires opt-in and confirmation; school policy can keep it off.",
   },
   {
     icon: "activity",

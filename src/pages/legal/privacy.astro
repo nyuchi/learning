@@ -30,7 +30,7 @@ const description =
     <p class="eyebrow">Legal</p>
     <h1 class="font-serif text-h1 text-foreground text-balance">Privacy policy</h1>
     <p class="mt-4 text-body-sm text-muted-foreground">
-      Last updated {updatedLabel}. Applies to
+      Grade editing and browser permissions disclosure updated 26 December 2026. Earlier policy date: {updatedLabel}. Applies to
       <strong class="text-foreground">learning.nyuchi.com</strong> and to the
       <strong class="text-foreground">{toddleExtension.name}</strong>.
     </p>
@@ -39,8 +39,7 @@ const description =
       <p class="text-body text-pretty">
         <strong>The short version.</strong> The extension reads Toddle inside your own
         browser, for you at the screen, and sends it nowhere. It is free and open source:
-        there is no account, no licence, no analytics and no tracking. It makes two kinds of
-        connection outside Toddle, both only when you choose: feedback you write in its
+        there is no Nyuchi account, no licence, no analytics and no tracking. Chrome 0.38.0 is read-only. Firefox 0.39.1 includes Edit grades, off by default. Teachers can enable it if school policy permits, then review and confirm a save to Toddle, or choose Undo after saving. School policy can keep gradebookEdit off. Firefox 0.39.1 declares scripting and identity permissions and optional classroom.google.com access for a Google Classroom read-only integration; sign-in is not configured in that release. Chrome 0.38.0 does not include this integration. Optional connections include: feedback you write in its
         menu and send (and Toddle compatibility reports, which go the same way, only when
         you send them or switch that on), and your email address if you sign up for
         updates. That never includes student data or anything else the extension
@@ -276,12 +275,11 @@ const description =
     <p class="mt-4 text-body text-muted-foreground text-pretty">
       The statements above are enforced in the software and held in place by tests that
       fail if the extension asks for a new permission, sends anything anywhere it is not
-      meant to, or sends a query that is not on its fixed, read-only list. It has had two
+      meant to, or sends a Toddle request not on its allowed read or grade-write list. It has had two
       adversarial reviews. Every finding of the first, on {security.reviews[0].label}, was
       fixed in version {security.reviews[0].version}; every finding of the second, on {security.reviews[1].label},
       of the code for version {security.reviews[1].version}, a test release, was fixed in
-      that release, and the fixes are in version {security.version}, on the Chrome Web
-      Store.
+      that release. The review history is not a new adversarial audit of the current browser-store releases.
       The <a class="link" href="/legal/security">Security page</a> sets out the security model, how it is tested, what the reviews found, the limits
       no extension can remove, and how to report a vulnerability.
     </p>
@@ -292,8 +290,7 @@ const description =
     <p class="mt-4 text-body text-muted-foreground text-pretty">
       No. A data processor receives personal data and does something with it on the
       controller's behalf. We receive none: the extension reads what your browser has
-      already loaded from Toddle, renders it differently on that same screen, and
-      transmits none of it. Feedback a teacher chooses to send from the extension's menu
+      already loaded from Toddle, renders it differently on that same screen and sends supported grade saves back to Toddle when enabled and confirmed; Nyuchi receives none of that grade data. Feedback a teacher chooses to send from the extension's menu
       carries only what they typed, never anything from Toddle; a Toddle compatibility
       report carries only the masked structure of Toddle's page, never student data; and
       there is no licence check at all. Your school remains the controller of its data, and Toddle

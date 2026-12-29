@@ -380,8 +380,22 @@ describe("the releases page", () => {
     expect(release("0.26.0")).toContain('datetime="2026-12-07"');
     expect(release("0.26.0")).toContain("Nyuchi Pass updates");
     expect(built("toddle-enhancement-extension/index.html")).toContain(
-      "version 0.26.0",
+      "version 0.38.0",
     );
+    for (const page of [
+      "toddle-enhancement-extension/index.html",
+      "legal/security/index.html",
+      "legal/privacy/index.html",
+      "legal/data/index.html",
+      "legal/terms/index.html",
+    ]) {
+      const html = built(page);
+      expect(html).toContain("0.39.1");
+      expect(html).toContain("off by default");
+      expect(html).toContain("gradebookEdit");
+      expect(html).toContain("sign-in is not configured");
+      expect(html).not.toContain("Reads, never writes");
+    }
     expect(release("0.25.0")).toContain("On the Chrome Web Store");
     expect(release("0.25.0")).toContain('datetime="2026-12-02"');
     /* 0.24.0 arrives with 0.25.0 */
