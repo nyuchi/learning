@@ -56,9 +56,9 @@
     "path-to-regexp": "^6.3.0",
     "postcss-selector-parser": "^7.1.6",
     "tar": "^8.0.5",
-    "ws": "^8.23.0",
+    "ws": "^8.23.4",
     "zod": "^4.6.6",
-    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8000"
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.5000"
   },
   "packageManager": "npm@11.12.1",
   "engines": {
